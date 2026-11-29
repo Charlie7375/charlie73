@@ -452,6 +452,13 @@ html.theme-dark{--chart-accent:#F0B429;--chart-pos:#2FBF71;--chart-neg:#FF4D5E;-
 .reveal.visible{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 @media(max-width:720px){.panel{padding:22px 16px 18px}.panel .cbox{min-height:320px}}
+
+/* 장 머리 결론 — 2026-08-24. 훑는 사람이 처음 만나는 문단이다. */
+.pclaim{border-left:3px solid var(--accent);padding:2px 0 2px 15px;
+ margin:18px 0 20px;text-align:left}
+.pclaim .h{font-size:.72rem;font-weight:800;letter-spacing:.05em;
+ color:var(--accent);margin-bottom:5px}
+.pclaim p{margin:0;line-height:1.8;font-size:1.0rem}
 /*TOCCSS:BEGIN*/
 /* 글머리 목차 — 2026-08-24. 본문보다 작고 조용하게. 읽기 전에 지도를 준다. */
 
@@ -472,14 +479,7 @@ h2[id],h3[id],[id]:target{scroll-margin-top:92px}
 .ptoc a{color:var(--text);text-decoration:none;border-bottom:1px solid transparent}
 .ptoc a:hover{border-bottom-color:var(--text-secondary)}
 @media(min-width:900px){.ptoc ol{columns:2;column-gap:30px}.ptoc li{break-inside:avoid}}
-/*TOCCSS:END*/
-/* 장 머리 결론 — 2026-08-24. 훑는 사람이 처음 만나는 문단이다. */
-.pclaim{border-left:3px solid var(--accent);padding:2px 0 2px 15px;
- margin:18px 0 20px;text-align:left}
-.pclaim .h{font-size:.72rem;font-weight:800;letter-spacing:.05em;
- color:var(--accent);margin-bottom:5px}
-.pclaim p{margin:0;line-height:1.8;font-size:1.0rem}
-/* PAPER:BEGIN */
+/*TOCCSS:END*//* PAPER:BEGIN */
 /* ── 논문 판형 ─────────────────────────────────────────────── */
 
 :root{
@@ -821,7 +821,7 @@ html body > footer{max-width:calc(var(--w-col) - 64px);width:calc(100% - 64px);
 <div class="eyebrow">오늘의 시장 · 나스닥 종합</div>
 <h1>나스닥 종합</h1>
 <p class="sub">나스닥 종합을 코스피와 같은 잣대로 본다. 고점 대비 하락률, 20일선·20주선·20개월선, 분산일, 추세 템플릿, 반등 일차를 매일 다시 계산한다. S&amp;P 500은 <a href="sp500.html">S&amp;P 500 페이지</a>에서, 코스피는 <a href="kospi-skhynix.html">코스피 페이지</a>에서 본다.</p>
-<p class="pauth">기준일 2026-11-27 · FRED 나스닥 종합지수 일별 종가 · 매일 갱신</p>
+<p class="pauth">기준일 2026-11-29 · FRED 나스닥 종합지수 일별 종가 · 매일 갱신</p>
 <!--PCLAIM:BEGIN--><div class="pclaim"><div class="h">이 글의 결론</div><p>나스닥 종합지수를 코스피와 같은 잣대로 본다. 고점 대비 하락률로 지금 하락이 공황인지 가린다. 거래량 자료가 없어 분산일은 S&amp;P 500 페이지에서 본다.</p></div><!--PCLAIM:END--><!--TOC:BEGIN--><div class="ptoc"><div class="h">이 글의 차례</div><ol><li><a href="#지금-국면">지금 국면</a></li><li><a href="#고점-대비-하락률-공황의-크기">고점 대비 하락률: 공황의 크기</a></li><li><a href="#분산일-매도의-흔적">분산일: 매도의 흔적</a></li><li><a href="#추세-템플릿-8조건">추세 템플릿 8조건</a></li><li><a href="#이-페이지의-한계">이 페이지의 한계</a></li><li><a href="#이-페이지의-용어">이 페이지의 용어</a></li></ol></div><!--TOC:END--></header>
 <div class="kpis"><div class="kpi hl"><div class="k">종가 · 11/27</div><div class="v">24,130</div><div class="s">+2.31%</div></div><div class="kpi"><div class="k">고점 대비</div><div class="v">−12.6%</div><div class="s">공황 아님(20% 미만) · 고점 10/6</div></div><div class="kpi"><div class="k">분산일 · 25거래일</div><div class="v">—</div><div class="s">거래량 자료 없음</div></div><div class="kpi"><div class="k">추세 템플릿</div><div class="v">3/8</div><div class="s">8개 조건 중 충족 수</div></div><div class="kpi"><div class="k">반등</div><div class="v">5일차</div><div class="s">저점 11/20</div></div><div class="kpi"><div class="k">20주선</div><div class="v neg">아래</div><div class="s">종가 대비 −6.6%</div></div></div>
 <h2 id="지금-국면">지금 국면</h2>
