@@ -72,7 +72,7 @@ table.sortable thead th.sort-asc::after{border-bottom:5px solid var(--accent);op
 table.sortable thead th.sort-desc::after{border-top:5px solid var(--accent);opacity:1}
 tbody td{padding:10px;border-bottom:1px solid var(--border)} tbody tr:last-child td{border-bottom:none}
 td.c,th:nth-child(4),th:nth-child(8){text-align:center} td.n{text-align:right;font-variant-numeric:tabular-nums}
-td.nm{font-weight:600} td.pos{color:#059669} td.neg{color:#e11d48}
+td.nm{font-weight:600} td.nm a{color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px} td.pos{color:#059669} td.neg{color:#e11d48}
 .rs{display:inline-block;min-width:34px;padding:2px 8px;border-radius:999px;font-weight:800;font-size:.82rem;color:#fff;background:var(--accent)}
 .gd{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:6px}
 .g1{color:#fff;background:var(--accent)}
@@ -313,63 +313,7 @@ a.card:focus-visible,.lst-i:focus-visible{
 .site-group>a.solo:hover,.mg>a.solo:hover{color:var(--text);
   background:color-mix(in srgb,var(--text) 6%,transparent)}
 .site-group>a.solo.here,.mg>a.solo.here{color:var(--text);font-weight:600}
-/*NAVCSS:END*/
-.dim{color:var(--mut,#94a3b8)}
-.b-pri,.b-upd{display:inline-block;padding:2px 9px;border-radius:999px;
-  font-size:.74rem;font-weight:700;white-space:nowrap;vertical-align:2px}
-/* 판정 5색(b-on 로즈·b-wa 앰버·b-ob 슬레이트·b-sf 에메랄드·b-rf 회색)과 겹치지 않는 색을 쓴다.
-   기존 배지처럼 다크 대응 없이 한 색으로 양쪽에서 읽히게 채도를 높인다. */
-.b-pri{background:#4f46e5;color:#fff}
-.b-upd{background:#c7d2fe;color:#312e81}   /* b-pri 의 옅은 형제 — 둘 다 인디고 계열로 묶어
-                                              「강의 대조」 어휘임을 드러낸다. 윤곽선은 라이트
-                                              모드에서 대비 2.56 이라 채움으로 바꿨다. */
-.bg{display:inline-block;min-width:44px;text-align:center;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:800;color:#fff}
-.b-on{background:#e11d48}.b-wa{background:#f59e0b}.b-ob{background:#64748b}.b-sf{background:#059669}.b-rf{background:#94a3b8}
-.gr{display:inline-block;font-size:.68rem;font-weight:800;padding:1px 6px;border-radius:5px;margin-left:6px;
-  color:#e11d48;background:color-mix(in srgb,#e11d48 13%,transparent);vertical-align:middle}
-.chg{font-size:.7rem;font-weight:700;color:var(--accent);margin-left:6px;white-space:nowrap}
-.star{color:#e11d48;font-weight:800}
-td.no{font-size:.85rem;color:var(--text-secondary);line-height:1.6}
-td.no .back{display:inline-block;margin-top:4px;padding-left:8px;border-left:2px solid var(--line,#cbd5e1);color:var(--text)}
-.chl{margin:12px 0 0 18px;font-size:.92rem;line-height:1.9}
-.g1box{margin-top:12px;font-size:.9rem;line-height:1.85;color:var(--text-secondary)}
-.g1box ol{margin:8px 0 0 20px} .g1box li{color:var(--text);font-weight:600}
-.stats5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:30px}
-@media(max-width:720px){.stats5{grid-template-columns:repeat(2,1fr)}}
-
-/* 주차별 히스토리 */
-.hist{position:relative;padding-left:26px;margin-top:18px}
-.hist::before{content:'';position:absolute;left:7px;top:14px;bottom:14px;width:2px;background:var(--border)}
-.hw{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:14px;
-  padding:20px 22px;margin-bottom:16px}
-.hw::before{content:'';position:absolute;left:-24px;top:26px;width:12px;height:12px;border-radius:50%;
-  background:var(--border);border:3px solid var(--bg)}
-.hw.cur{border-color:color-mix(in srgb,var(--accent) 45%,var(--border));
-  box-shadow:0 1px 14px color-mix(in srgb,var(--accent) 10%,transparent)}
-.hw.cur::before{background:var(--accent)}
-.hh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.hwk{font-size:1.02rem;font-weight:900;letter-spacing:-.02em}
-.hdt{font-size:.82rem;color:var(--text-secondary);font-variant-numeric:tabular-nums}
-.hnow{font-size:.68rem;font-weight:800;padding:2px 8px;border-radius:999px;color:#fff;background:var(--accent)}
-.htitle{margin-top:8px;font-size:1.12rem;font-weight:800;letter-spacing:-.02em;line-height:1.4}
-.htone{margin-top:6px;font-size:.86rem;color:var(--text-secondary);font-style:italic}
-.hpills{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap}
-.hp{font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
-.hp.on{color:#e11d48;background:color-mix(in srgb,#e11d48 12%,transparent)}
-.hp.wa{color:#b45309;background:color-mix(in srgb,#f59e0b 15%,transparent)}
-.hp.ob{color:#475569;background:color-mix(in srgb,#64748b 14%,transparent)}
-.hp.sf{color:#047857;background:color-mix(in srgb,#059669 13%,transparent)}
-.hp.g1{color:#fff;background:#e11d48}
-.hbody{margin-top:13px;font-size:.93rem;line-height:1.78;color:var(--text-secondary)}
-.hbody b{color:var(--text)}
-.hchg{margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}
-.hct{font-size:.76rem;font-weight:800;letter-spacing:.02em;color:var(--accent);text-transform:none}
-.hchg ul{margin:8px 0 0 16px;font-size:.87rem;line-height:1.85;color:var(--text-secondary)}
-.hchg li b{color:var(--text)}
-.hchg .ar{white-space:nowrap}
-.to-b-on{color:#e11d48}.to-b-wa{color:#b45309}.to-b-ob{color:#475569}.to-b-sf{color:#047857}
-@media(max-width:720px){.hist{padding-left:18px}.hw{padding:16px 16px}.hw::before{left:-17px}}
-/* BAR:BEGIN */
+/*NAVCSS:END*//* BAR:BEGIN */
 /* 상단바 2줄 — 1행 제목, 2행 메뉴. 둘 다 가운데.
    flex-wrap + 브랜드 100% 폭이면 마크업을 안 바꾸고도 행이 갈린다. */
 html body .site-bar-in{max-width:none;height:auto;flex-wrap:wrap;justify-content:center;
@@ -451,6 +395,69 @@ html body .site-srch>a.srch-nav:hover{color:var(--text);background:color-mix(in 
 @media(max-width:760px){.srch-box{top:12px} html body .site-srch>a.srch-nav{padding:8px 8px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.srch-btn:hover{transform:none}}
 /* SEARCH:END */
+
+/* KB 판 (2026-11-20) */
+.kbp{margin:14px 0}
+.kbp>.s{font-weight:700;font-size:.92em;color:var(--text-secondary,#6e6e73);margin:0 0 3px}
+.kbp>div>p{margin:0 0 8px}
+.kb-note{font-size:.88em;color:var(--text-secondary,#6e6e73);line-height:1.7;margin:4px 0}
+.kb-cap{font-weight:700;margin:18px 0 6px}
+.pclaim .kb-t{font-weight:800;margin-top:12px}
+.dim{color:var(--mut,#94a3b8)}
+.b-pri,.b-upd{display:inline-block;padding:2px 9px;border-radius:999px;
+  font-size:.74rem;font-weight:700;white-space:nowrap;vertical-align:2px}
+/* 판정 5색(b-on 로즈·b-wa 앰버·b-ob 슬레이트·b-sf 에메랄드·b-rf 회색)과 겹치지 않는 색을 쓴다.
+   기존 배지처럼 다크 대응 없이 한 색으로 양쪽에서 읽히게 채도를 높인다. */
+.b-pri{background:#4f46e5;color:#fff}
+.b-upd{background:#c7d2fe;color:#312e81}   /* b-pri 의 옅은 형제 — 둘 다 인디고 계열로 묶어
+                                              「강의 대조」 어휘임을 드러낸다. 윤곽선은 라이트
+                                              모드에서 대비 2.56 이라 채움으로 바꿨다. */
+.bg{display:inline-block;min-width:44px;text-align:center;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:800;color:#fff}
+.b-on{background:#e11d48}.b-wa{background:#f59e0b}.b-ob{background:#64748b}.b-sf{background:#059669}.b-rf{background:#94a3b8}
+.gr{display:inline-block;font-size:.68rem;font-weight:800;padding:1px 6px;border-radius:5px;margin-left:6px;
+  color:#e11d48;background:color-mix(in srgb,#e11d48 13%,transparent);vertical-align:middle}
+.chg{font-size:.7rem;font-weight:700;color:var(--accent);margin-left:6px;white-space:nowrap}
+.star{color:#e11d48;font-weight:800}
+td.no{font-size:.85rem;color:var(--text-secondary);line-height:1.6}
+td.no .back{display:inline-block;margin-top:4px;padding-left:8px;border-left:2px solid var(--line,#cbd5e1);color:var(--text)}
+.chl{margin:12px 0 0 18px;font-size:.92rem;line-height:1.9}
+.g1box{margin-top:12px;font-size:.9rem;line-height:1.85;color:var(--text-secondary)}
+.g1box ol{margin:8px 0 0 20px} .g1box li{color:var(--text);font-weight:600}
+.stats5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:30px}
+@media(max-width:720px){.stats5{grid-template-columns:repeat(2,1fr)}}
+
+/* 주차별 히스토리 */
+.hist{position:relative;padding-left:26px;margin-top:18px}
+.hist::before{content:'';position:absolute;left:7px;top:14px;bottom:14px;width:2px;background:var(--border)}
+.hw{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:20px 22px;margin-bottom:16px}
+.hw::before{content:'';position:absolute;left:-24px;top:26px;width:12px;height:12px;border-radius:50%;
+  background:var(--border);border:3px solid var(--bg)}
+.hw.cur{border-color:color-mix(in srgb,var(--accent) 45%,var(--border));
+  box-shadow:0 1px 14px color-mix(in srgb,var(--accent) 10%,transparent)}
+.hw.cur::before{background:var(--accent)}
+.hh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hwk{font-size:1.02rem;font-weight:900;letter-spacing:-.02em}
+.hdt{font-size:.82rem;color:var(--text-secondary);font-variant-numeric:tabular-nums}
+.hnow{font-size:.68rem;font-weight:800;padding:2px 8px;border-radius:999px;color:#fff;background:var(--accent)}
+.htitle{margin-top:8px;font-size:1.12rem;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.htone{margin-top:6px;font-size:.86rem;color:var(--text-secondary);font-style:italic}
+.hpills{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap}
+.hp{font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.hp.on{color:#e11d48;background:color-mix(in srgb,#e11d48 12%,transparent)}
+.hp.wa{color:#b45309;background:color-mix(in srgb,#f59e0b 15%,transparent)}
+.hp.ob{color:#475569;background:color-mix(in srgb,#64748b 14%,transparent)}
+.hp.sf{color:#047857;background:color-mix(in srgb,#059669 13%,transparent)}
+.hp.g1{color:#fff;background:#e11d48}
+.hbody{margin-top:13px;font-size:.93rem;line-height:1.78;color:var(--text-secondary)}
+.hbody b{color:var(--text)}
+.hchg{margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}
+.hct{font-size:.76rem;font-weight:800;letter-spacing:.02em;color:var(--accent);text-transform:none}
+.hchg ul{margin:8px 0 0 16px;font-size:.87rem;line-height:1.85;color:var(--text-secondary)}
+.hchg li b{color:var(--text)}
+.hchg .ar{white-space:nowrap}
+.to-b-on{color:#e11d48}.to-b-wa{color:#b45309}.to-b-ob{color:#475569}.to-b-sf{color:#047857}
+@media(max-width:720px){.hist{padding-left:18px}.hw{padding:16px 16px}.hw::before{left:-17px}}
 /*TOCCSS:BEGIN*/
 /* 글머리 목차 — 2026-08-24. 본문보다 작고 조용하게. 읽기 전에 지도를 준다. */
 
@@ -845,7 +852,7 @@ html body > footer{max-width:calc(var(--w-col) - 64px);width:calc(100% - 64px);
 <div class="eyebrow">방법론 · 투자심리</div>
 <h1>투자심리</h1>
 <p class="pauth">행동재무학 원논문 · 이야기꾼 강의 · 고정 자료 · 시장 데이터로 갱신되지 않는다</p>
-<!--TOC:BEGIN--><div class="ptoc"><div class="h">이 글의 차례</div><ol><li><a href="#왜-알면서도-못-하는가">왜 알면서도 못 하는가?</a></li><li><a href="#투자자를-무너뜨리는-10가지">투자자를 무너뜨리는 10가지</a></li><li><a href="#액티브-투자의-한계">액티브 투자의 한계</a></li><li><a href="#감정을-다스려도-전제가-틀리면-진다-구조를-읽는-태도">감정을 다스려도 전제가 틀리면 진다. 구조를 읽는 태도</a></li><li><a href="#그래서-무엇을-할-것인가">그래서 무엇을 할 것인가</a></li><li><a href="#결론-의지가-아니라-장치로-막는다">결론: 의지가 아니라 장치로 막는다</a></li><li><a href="#이-글의-한계">이 글의 한계</a></li><li><a href="#출처">출처</a></li></ol></div><!--TOC:END--></header>
+<!--TOC:BEGIN--><div class="ptoc"><div class="h">이 글의 차례</div><ol><li><a href="#왜-알면서도-못-하는가">왜 알면서도 못 하는가</a></li><li><a href="#투자자를-무너뜨리는-10가지">투자자를 무너뜨리는 10가지</a></li><li><a href="#액티브-투자의-한계">액티브 투자의 한계</a></li><li><a href="#감정을-다스려도-전제가-틀리면-진다-구조를-읽는-태도">감정을 다스려도 전제가 틀리면 진다. 구조를 읽는 태도</a></li><li><a href="#그래서-무엇을-할-것인가">그래서 무엇을 할 것인가</a></li><li><a href="#결론-의지가-아니라-장치로-막는다">결론: 의지가 아니라 장치로 막는다</a></li><li><a href="#이-글의-한계">이 글의 한계</a></li><li><a href="#출처">출처</a></li></ol></div><!--TOC:END--></header>
 
 <p>방법이 아무리 좋아도 실행하는 것은 뇌다. 그 뇌가 주식 투자에는 반대로 설계돼 있다.</p>
 <p>시장에는 '원칙만 알면 된다'는 말이 있다. 행동재무학이 밝힌 것은 반대다. 그래서 이 글은 투자자를 무너뜨리는 편향 10가지와 그것을 막는 장치 5가지를 정리했다.</p>
@@ -888,25 +895,27 @@ html body > footer{max-width:calc(var(--w-col) - 64px);width:calc(100% - 64px);
 
 <h2 id="감정을-다스려도-전제가-틀리면-진다-구조를-읽는-태도">감정을 다스려도 전제가 틀리면 진다. 구조를 읽는 태도</h2>
 
-<div class="kbp"><div class="s">전제가 틀리면 진다</div><div><p>위의 10가지는 마음의 문제다. 월스트리트 채권 트레이딩 현장을 기록한 이용준의 『인사이더 인사이트』(2025)는 거기서 한 걸음 더 간다. 프롤로그의 결론은 마음을 평온하게 유지해도 전략의 전제가 틀리면 손실을 피할 수 없다는 것이다.</p><p>2장에서 그가 본 프로의 우위는 미래를 맞히는 능력이 아니다. 조건이 바뀌었을 때 돈이 어느 통로로 움직이는지 읽는 능력이다. 이 사이트의 자리와 닿는 곳은 아래 5곳이다.</p></div></div>
+<div class="kbp"><div class="s">전제가 틀리면 진다</div><div><p>위의 10가지는 마음의 문제다. 이용준의 『인사이더 인사이트』(2025)는 거기서 한 걸음 더 간다. 저자는 시티그룹 뉴욕 본사의 채권 알고리즘 트레이더였다. 책은 트레이딩 플로어 동료들의 이야기로 시장의 구조를 설명한다.</p><p>프롤로그의 결론은 이렇다. 마음을 평온하게 유지해도 전략의 전제가 틀리면 손실을 피할 수 없다. 저자가 말하는 틀린 전제는 시장과 종목의 단기 등락을 예측하려는 시도다. 이 페이지와 닿는 대목은 아래 5가지다.</p></div></div>
 
-<div class="kbp"><div class="s">1) 「모른다」는 위험 관리다</div><div><p>「모른다」는 말은 무능이 아니라 위험 관리다. 방향은 몰라도 손실 한도는 정할 수 있다. 그리고 확신의 크기와 베팅의 크기를 일치시켜야 한다(10장). <a href="bottom-top.html">바닥·천장 추적 분석</a>이 판정마다 확신도를 따로 적는 이유다.</p></div></div>
-<div class="kbp"><div class="s">2) 손실 종목의 이름을 바꾸지 않는다</div><div><p>단기 상승을 노리고 샀다가 내리면 「장기 투자」라고 이름을 바꾸는 행동은 처분 효과의 다른 얼굴이다. 가설과 시간축을 바꿔 손실 인정을 미루면 위험 관리는 불가능해진다(4장).</p></div></div>
+<div class="kbp"><div class="s">1) 맞혀도 벌지 못한다</div><div><p>10장의 베테랑 트레이더는 시장 방향을 물으면 '모르겠다'고 답했다. 그 이유는 이렇다. 사건의 결과를 정확히 예측해도 수익이 나지 않는 일이 많다. 가격은 사건 자체가 아니라 사건과 기대의 차이에 반응한다. 그리고 시장의 기대를 정확히 담은 숫자는 지금 가격 하나뿐이다.</p><p>2016년 미국 대선 다음 날이 그랬다. 트럼프 당선이 확정되자 시장은 주가 하락을 예상했다. 그날 S&amp;P 500은 약 1.1% 상승 마감했다. 이 사이트의 글이 국면은 판정해도 다음 방향은 전망하지 않는 이유다.</p></div></div>
+<div class="kbp"><div class="s">2) 트레이딩과 투자는 다르다</div><div><p>4장은 트레이딩과 투자를 보유 기간으로 구분하지 않는다. 차이는 수익의 원천이다. 트레이딩은 시장의 비효율에서 수익을 낸다. 그 수익의 크기는 시간이 아니라 불균형의 크기에 비례한다. 투자는 위험을 보유한 대가로 수익을 얻는다. 그 대가는 위험이 시간이 지나며 풀릴 때 생긴다.</p><p>저자는 많은 개인 투자자가 단기 투자를 하면서 트레이딩을 한다고 착각한다고 본다. 트레이딩으로 수익을 내려면 논리로 설명할 수 있는 비효율을 찾아야 한다. 그래서 내가 트레이더인지 투자자인지 먼저 묻는 것이 시장에서 살아남는 최소 조건이라고 말한다.</p></div></div>
 
-<div class="kbp"><div class="s">3) 위기는 충격과 구조의 결합</div><div><p>위기는 외부 충격과 취약한 구조의 결합이다. 13장의 변동성 매도 상품 XIV는 평온한 날의 작은 수익이 반복되자 위험이 사라진 듯한 착각을 만들었다. 그리고 2018년 하루 만에 대부분의 가치를 잃었다. <a href="deleveraging.html">강제청산</a>과 <a href="flow-crashes.html">폭락의 구조</a>가 청산일과 레버리지를 같이 보는 이유가 이것이다.</p></div></div>
-<div class="kbp"><div class="s">4) 시장이 멈출 때의 통제</div><div><p>평상시 수익률은 시장이 기능하지 않을 때도 포지션을 통제할 수 있는가를 묻지 않는다. 현금, 손실 한도, 헤지 창구는 위기가 시작된 뒤에는 만들기 어렵다(12장).</p></div></div>
-<div class="kbp"><div class="s">5) 좋은 판단과 좋은 결과는 다르다</div><div><p>좋은 판단과 좋은 결과는 같은 말이 아니다. 결과만 보고 판단의 질을 평가하면 운을 실력으로 오해한다(3장). 이 사이트의 검증 로그가 「그때는 몰랐다」를 따로 적는 이유다.</p></div></div>
+<div class="kbp"><div class="s">3) 같은 포지션이 쌓이면 출구가 막힌다</div><div><p>13장의 XIV는 VIX 선물을 계속 매도하는 상장지수증권(ETN)이었다. 2013년부터 2017년까지 연평균 약 110%의 수익률을 냈다. 다만 하루 손실이 80%를 넘으면 강제 청산된다는 조건이 붙어 있었다.</p><p>2018년 2월 5일 VIX가 하루에 115.6% 급등했다. XIV는 그날 장 마감 뒤 80% 넘게 더 하락했다. 다음 날 청산이 알려졌다.</p><p>그 이유는 이렇다. 변동성 매도가 유행하면서 같은 포지션이 너무 많이 쌓였다. 변동성이 상승하자 연쇄 청산이 나왔다. 청산은 다시 변동성을 키웠다. <a href="deleveraging.html">강제청산</a>과 <a href="flow-crashes.html">폭락의 구조</a>가 청산과 레버리지를 같이 보는 이유다.</p></div></div>
+<div class="kbp"><div class="s">4) 위기에는 유동성 공급이 먼저 멈춘다</div><div><p>12장은 2020년 3월 코로나 폭락 때의 트레이딩 플로어다. 위기에 유동성이 마른 것은 돈이 사라져서가 아니었다. 모두가 유동성을 공급하지 않기로 했기 때문이다. 그 결과 유동성이 가장 높은 미국 국채의 호가도 끊겼다.</p><p>저자가 얻은 교훈은 3가지다.</p><ol><li>시장 분위기의 반전은 단계로 나뉘지 않고 이어져 온다. 그래서 '이 단계가 오면 이렇게 한다'는 전략은 성공하기 어렵다.</li><li>최악을 상상해 대비해도 그보다 더한 일이 온다. 그래서 대비의 목표는 모든 것을 한 번에 잃지 않는 것이다.</li><li>고통의 기간은 유한하다. 다만 반등 시점을 맞히려는 시도는 의미가 없다.</li></ol><p class="kb-note">※ 1)은 국면을 단계로 나누는 판정 모두에 대한 경고로도 읽힌다. 이 사이트의 단계 판정도 이 경고 밖에 있지 않다.</p></div></div>
+<div class="kbp"><div class="s">5) 마음 관리는 투자의 본질이 아니다</div><div><p>15장에서 저자는 '투자는 멘털 관리 싸움'이라는 말을 경계한다. 질 낮은 조언으로 손실을 본 사람이 원인을 자기 마음에서 찾게 만든다는 것이다. 저자가 말하는 좋은 투자는 단순하다. 가치를 만드는 자산을 매수하는 것이다. 그리고 포트폴리오를 다각화해 위험을 분산하는 것이다.</p><p>이 페이지의 결론과 같은 방향이다. 마음은 의지로 다스리기 어렵다. 그래서 전제와 장치를 먼저 바로 세운다.</p></div></div>
 
 <figure class="fig"><div class="tblwrap"><table class="tw">
-<thead><tr><th>책이 남기는 질문(에필로그)</th><th>이 사이트에서 답하는 자리</th></tr></thead>
+<thead><tr><th>위험 점검 질문(13장)</th><th>무엇을 보나</th><th>책의 예</th></tr></thead>
 <tbody>
-<tr><td>누가 사고팔 수밖에 없는가</td><td><a href="flow-extremes.html">개인과 외국인의 대량 매매</a> · <a href="deleveraging.html">강제청산</a></td></tr>
-<tr><td>내 판단이 틀렸다고 알려줄 사실은 무엇인가</td><td>아카이브마다 「아직 불확실한 곳은 어디인가」 절</td></tr>
-<tr><td>최악의 경우 얼마를 잃고도 남을 수 있는가</td><td>표마다 놓는 고통의 숫자(구간 안 최대 낙폭·회복 일수)</td></tr>
-<tr><td>환경이 바뀌면 내 우위는 사라지는가</td><td>불확실 절의 「이 문턱이 늙는 날」</td></tr>
-<tr><td>이 가격 차이가 생긴 이유는 무엇인가</td><td>아직 칸이 없다. 개별 종목의 값과 값어치는 이 사이트가 다루지 않는다</td></tr>
+<tr><td>1) 내가 지는 위험은 선형인가, 비선형인가</td><td>가격 변화와 성과가 일정한 비율로 움직이는가</td><td>주식 직접 투자는 선형이다. 같은 종목의 옵션은 비선형이다</td></tr>
+<tr><td>2) 시간에 따른 비용이 있는가</td><td>보유만 해도 나가는 비용</td><td>파생상품에 기대는 레버리지 ETF</td></tr>
+<tr><td>3) 시장 베타에 꼭 노출돼야 하는가</td><td>종목을 매수하면 시장 전체의 움직임도 함께 진다</td><td>종목 강세에 걸었다면 시장 대비 상대수익률로 판단한다</td></tr>
+<tr><td>4) 강제 청산 위험이 있는가</td><td>원치 않는 때에 손실이 확정된다</td><td>레버리지 투자 · 레버리지 ETF와 ETN · XIV</td></tr>
+<tr><td>5) 거래 상대방 위험이 있는가</td><td>자산을 맡긴 곳이 파산하면 손실이 난다</td><td>2023년 3월 실리콘밸리은행 파산 같은 자금 경색</td></tr>
+<tr><td>6) 유동성 위험이 있는가</td><td>장부상 수익이어도 매수 호가가 비면 확정할 수 없다</td><td>중소형주 · 비상장주식</td></tr>
+<tr><td>7) 빌린 돈인가</td><td>상환 요구나 만기에 투자가 강제로 끝난다</td><td>대출로 마련한 투자금</td></tr>
 </tbody></table></div>
-<figcaption>그의 다섯 질문 가운데 넷은 이 사이트의 뼈대에 이미 자리가 있고 하나는 없다. 인용은 하지 않았다. 노트에 옮긴 문장이 없어 풀어 쓰고 장만 붙였다.</figcaption></figure>
+<figcaption>13장이 개인 투자자에게 권한 점검표다. 점검을 마쳐도 수익이 보장되지는 않는다. 다만 한 번의 실수로 전부를 잃는 일을 막는 최소한의 장치다. 4)와 7)은 이 사이트의 <a href="deleveraging.html">강제청산</a>으로 이어진다.</figcaption></figure>
 
 <h2 id="그래서-무엇을-할-것인가">그래서 무엇을 할 것인가</h2>
 <div class="mcard"><h3>사전 부검 (pre-mortem)</h3><p>사기 전에 "이 투자가 실패했다고 치고, 왜 실패했을까"를 적어 둔다</p><p class="link">실패 시나리오를 미리 글로 남기면 사후확신 편향이 끼어들 틈이 줄어든다. 손절 기준이 자연히 따라 나온다. 적어 둔 이유가 현실이 되면 파는 것이다.</p></div><div class="mcard"><h3>매수가를 잊는다</h3><p>"오늘 이 가격이라면 살 것인가"만 묻는다</p><p class="link">앵커링을 끊는 가장 단순한 방법이다. 내 매수가는 시장과 무관한 숫자다. 지금 사지 않을 종목이라면, 이미 갖고 있어도 파는 것이 일관된다.</p></div><div class="mcard"><h3>차트를 덜 본다</h3><p>자주 볼수록 손실을 자주 확인하게 된다</p><p class="link">손실 회피는 확인 횟수에 비례해 작동한다. 매일 보면 매일 아픈다. 기계적 원칙을 세우고 정해진 때에만 본다.</p></div><div class="mcard"><h3>규칙을 숫자로 못 박는다</h3><p>판단이 아니라 규칙으로 만든다</p><p class="link">오닐의 −7~8% 손절, 미너비니의 포지션 사이징, 이야기꾼의 20주선이 모두 같은 장치다. 그 순간의 감정이 개입할 틈을 없애는 것이 목적이다.</p></div><div class="mcard"><h3>기록한다</h3><p>살 때의 이유를 적어 둔다</p><p class="link">매수 사유가 소멸하면 파는 것이 이야기꾼 매도 1원칙이다. 적어 두지 않으면 사유가 소멸했는지조차 알 수 없다.</p></div>
@@ -926,7 +935,8 @@ html body > footer{max-width:calc(var(--w-col) - 64px);width:calc(100% - 64px);
 <ol>
 <li>편향의 크기(손실 회피 2~2.5배 등)는 실험과 미국 계좌 연구에서 나온 값이다. 한국 투자자에게 같은 크기인지는 따로 확인하지 않았다.</li>
 <li>편향 10가지는 행동재무학의 대표 항목을 고른 것이다. 전부가 아니다.</li>
-<li>『인사이더 인사이트』는 풀어 쓰고 장만 붙였다. 문장을 옮기지 않았다.</li>
+<li>『인사이더 인사이트』는 풀어 쓰고 장만 붙였다. 옮긴 말은 짧은 구절뿐이다.</li>
+<li>책의 사례는 저자가 본 월가 트레이딩 플로어의 일화다. 통계로 확인한 것이 아니다.</li>
 </ol>
 
 <h2 id="출처">출처</h2>
@@ -971,7 +981,7 @@ html body > footer{max-width:calc(var(--w-col) - 64px);width:calc(100% - 64px);
 <li>Fischhoff, B. (1975). Hindsight ≠ Foresight.
 <i>Journal of Experimental Psychology: Human Perception and Performance</i> 1(3), 288–299.</li>
 
-<li>이용준 (2025). 『인사이더 인사이트』. 에프엔미디어. 월스트리트 채권 트레이딩 현장의 인물과 사건으로 예측보다 구조, 확신보다 위험 관리를 말한 책.
+<li>이용준 (2025). 『인사이더 인사이트』. 에프엔미디어. 시티그룹 뉴욕 본사 채권 알고리즘 트레이더였던 저자가 트레이딩 플로어 동료들의 이야기로 쓴 책. 프로는 단기 방향을 예측하지 않고 시장의 비효율에서 수익을 낸다고 말한다.
 본문을 옮기지 않았고 장 번호만 붙였다. 독서 노트는 볼트에 있다.</li>
 
 <li>Wason, P. (1960). On the Failure to Eliminate Hypotheses in a Conceptual Task.
