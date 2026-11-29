@@ -54,7 +54,8 @@ function shade(c){
   if (!dark()) return c;                       /* 흰 바탕이면 페이지 색 그대로 */
   var v = _hsl(c);
   if (!v) return c;
-  var h = v[0], s = Math.min(.92, Math.max(v[1], .55)), l = Math.max(v[2], .62);
+  /* 2026-11-29 — 회색(채도 .25 미만)은 채도를 올리지 않는다. 올리면 회색 막대·선이 파랗게 됐다(us-panic-rates 다크) */
+  var h = v[0], s = v[1] < .25 ? v[1] : Math.min(.92, Math.max(v[1], .55)), l = Math.max(v[2], .62);
   return 'hsl(' + Math.round(h) + ',' + Math.round(s*100) + '%,' + Math.round(l*100) + '%)';
 }
 function grid(){ return dark() ? 'rgba(255,255,255,.075)' : 'rgba(15,23,42,.07)'; }
