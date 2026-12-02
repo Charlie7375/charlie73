@@ -1,6 +1,6 @@
 # NBER 미국 경기침체 (1=침체 · 0=확장, 월별)
 # Series: USREC | Source: FRED (fredgraph.csv)
-# Range: 1854-12 ~ 2026-10 (2063개월) | scripts/fred_fed_us.py
+# Range: 1854-12 ~ 2026-11 (2064개월) | scripts/fred_fed_us.py
 date,value
 1854-12,1.0000
 1855-01,0.0000
@@ -2065,3 +2065,4 @@ date,value
 2026-08,0.0000
 2026-09,0.0000
 2026-10,0.0000
+2026-11,0.0000
