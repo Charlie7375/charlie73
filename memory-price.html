@@ -313,7 +313,89 @@ a.card:focus-visible,.lst-i:focus-visible{
 .site-group>a.solo:hover,.mg>a.solo:hover{color:var(--text);
   background:color-mix(in srgb,var(--text) 6%,transparent)}
 .site-group>a.solo.here,.mg>a.solo.here{color:var(--text);font-weight:600}
-/*NAVCSS:END*/
+/*NAVCSS:END*//* BAR:BEGIN */
+/* 상단바 2줄 — 1행 제목, 2행 메뉴. 둘 다 가운데.
+   flex-wrap + 브랜드 100% 폭이면 마크업을 안 바꾸고도 행이 갈린다. */
+html body .site-bar-in{max-width:none;height:auto;flex-wrap:wrap;justify-content:center;
+  align-items:center;gap:2px;padding:11px 22px 9px}
+html body .site-brand{flex:0 0 100%;text-align:center;font-size:16px;font-weight:700;
+  letter-spacing:-.025em;line-height:1.2}
+html body .site-brand .feat{font-weight:500;color:var(--text2,#6e6e73);font-size:.8em;
+  margin-left:7px;letter-spacing:-.01em}
+html body .site-nav{margin:0;justify-content:center;flex-wrap:wrap}
+
+/* ⚠⚠ 2026-09-10 상수님 «작은 해상도에서는 제목을 누를 수 없네».
+   아카이브가 29장이 되면서 드롭다운이 1,254px 로 자랐다. 상단바는 sticky 라
+   드롭다운은 화면 위에서 72px 자리에 열리는데, 390px 화면의 보이는 높이가 915px 이니
+   **아래 411px 는 화면 밖이고 스크롤이 없어 닿을 방법이 아예 없었다.**
+   → 화면 높이만큼만 열고 넘치면 그 안에서 스크롤한다.
+   · dvh 를 뒤에 한 번 더 적는다 — 모바일 주소창이 접혔다 펴질 때 100vh 는 화면보다 크다.
+     dvh 를 모르는 브라우저는 앞줄(vh)만 읽고 지나간다.
+   · overscroll-behavior:contain — 목록 끝에서 계속 밀어도 뒤 본문이 따라 스크롤되지 않게.
+   · 120px 은 상단바(2줄, 96px)와 아래 여백 16px 이다. 아카이브·원자료는 메뉴 2번째 줄에
+     달려 있어 104px 자리에서 열린다 — 92px 로 뺐더니 12px 이 화면 밖으로 나갔다. */
+html body .site-dd{max-height:calc(100vh - 120px);max-height:calc(100dvh - 120px);
+  overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+
+/* ★ 2026-09-14 상수님 «가로 CSS 가 째지지 않게». 숨은 펼침 메뉴(visibility:hidden)가 자리를 차지해 375px 화면에서
+   scrollWidth 427 로 가로 스크롤이 생겼다(전 페이지). 메뉴 폭을 화면 안에 묶고 문서의 가로 넘침을 자른다.
+   ⚠ 상단바 CSS 를 전 페이지에 미치게 하는 자리는 **여기(CENTER)뿐**이다. nav2.py 를 고쳐도 원자료 장에만 닿는다. */
+html body .site-dd{max-width:calc(100vw - 24px)}
+html,body{overflow-x:hidden}
+
+@media(max-width:760px){
+  html body .site-brand{font-size:14px}
+  /* 더 좁아지면 'feat. 이야기꾼'을 제목 아래로 */
+  html body .site-brand .feat{display:block;margin-left:0;font-size:.78em;margin-top:1px}
+  html body .site-bar-in{padding:9px 14px 7px}
+}
+/* BAR:END */
+/* 장 머리 결론 — 2026-08-24. 훑는 사람이 처음 만나는 문단이다. */
+.pclaim{border-left:3px solid var(--accent);padding:2px 0 2px 15px;
+ margin:18px 0 20px;text-align:left}
+.pclaim .h{font-size:.72rem;font-weight:800;letter-spacing:.05em;
+ color:var(--accent);margin-bottom:5px}
+.pclaim p{margin:0;line-height:1.8;font-size:1.0rem}
+
+/* SEARCH:BEGIN */
+.srch-btn{position:fixed;top:auto;bottom:18px;right:68px;z-index:130;width:42px;height:42px;border-radius:50%;
+  background:var(--surface,#F6F7F9);border:1px solid var(--border,rgba(15,23,42,.12));color:var(--text,#0f172a);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;
+  box-shadow:0 2px 14px rgba(0,0,0,.10);transition:transform .12s,box-shadow .12s}
+.srch-btn:hover{transform:translateY(-2px);box-shadow:0 5px 18px rgba(0,0,0,.16)}
+.srch-btn:focus-visible,.srch-in:focus-visible,.srch-r a:focus-visible{outline:2px solid var(--accent,#2563eb);outline-offset:2px}
+.srch-bg{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.38);display:none}
+.srch-bg.on{display:block}
+.srch-box{position:fixed;z-index:201;top:72px;left:50%;transform:translateX(-50%);width:min(680px,calc(100vw - 24px));
+  max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);display:none;flex-direction:column;
+  background:var(--bg,#fff);color:var(--text,#0f172a);border:1px solid var(--border,rgba(15,23,42,.12));
+  border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.28);overflow:hidden}
+.srch-box.on{display:flex}
+.srch-top{display:flex;gap:8px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--border,rgba(15,23,42,.12))}
+.srch-in{flex:1;min-width:0;font:inherit;font-size:16px;padding:9px 11px;border-radius:9px;
+  border:1px solid var(--border,rgba(15,23,42,.12));background:var(--surface,#F6F7F9);color:var(--text,#0f172a)}
+.srch-x{font:inherit;font-size:13px;padding:8px 10px;border-radius:9px;border:0;background:none;color:var(--text2,#6e6e73);cursor:pointer}
+.srch-meta{padding:8px 16px 0;font-size:12.5px;color:var(--text2,#6e6e73)}
+.srch-r{list-style:none;margin:0;padding:6px 8px 12px;overflow-y:auto;overscroll-behavior:contain}
+.srch-r li{margin:0}
+.srch-r a{display:block;padding:10px 10px;border-radius:9px;color:inherit;text-decoration:none}
+.srch-r a:hover,.srch-r a.cur{background:var(--surface,#F6F7F9)}
+.srch-k{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:1px 6px;border-radius:5px;
+  margin-right:6px;vertical-align:1px;border:1px solid var(--border,rgba(15,23,42,.12));color:var(--text2,#6e6e73)}
+.srch-t{font-weight:700;font-size:14.5px;line-height:1.4}
+.srch-h{font-size:13px;color:var(--text2,#6e6e73);margin-top:2px;line-height:1.4}
+.srch-s{font-size:13px;line-height:1.55;margin-top:4px;color:var(--text,#0f172a);opacity:.86}
+.srch-s mark,.srch-h mark,.srch-t mark{background:rgba(37,99,235,.18);color:inherit;border-radius:3px;padding:0 1px}
+/* 상단 메뉴 «검색» — 드롭다운 버튼(.site-group>button)과 같은 글자로.
+   ⚠ site-group 이 아니라 site-srch 로 감싼다 — 상단바 토글 JS 가 site-group 마다 버튼을 찾다 오류가 났다(2026-10-06). */
+html body .site-srch{position:relative;display:flex;align-items:center}
+html body .site-srch>a.srch-nav{display:flex;align-items:center;font-size:13px;font-weight:600;letter-spacing:-.01em;
+  line-height:normal;color:var(--text-secondary,#475569);padding:8px 12px;border-radius:9px;text-decoration:none}
+html body .site-srch>a.srch-nav:hover{color:var(--text);background:color-mix(in srgb,var(--text) 6%,transparent)}
+@media(max-width:760px){.srch-box{top:12px} html body .site-srch>a.srch-nav{padding:8px 8px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.srch-btn:hover{transform:none}}
+/* SEARCH:END */
+
 /* KB 판 (2026-11-20) */
 .kbp{margin:14px 0}
 .kbp>.s{font-weight:700;font-size:.92em;color:var(--text-secondary,#6e6e73);margin:0 0 3px}
@@ -376,43 +458,7 @@ td.no .back{display:inline-block;margin-top:4px;padding-left:8px;border-left:2px
 .hchg .ar{white-space:nowrap}
 .to-b-on{color:#e11d48}.to-b-wa{color:#b45309}.to-b-ob{color:#475569}.to-b-sf{color:#047857}
 @media(max-width:720px){.hist{padding-left:18px}.hw{padding:16px 16px}.hw::before{left:-17px}}
-/* BAR:BEGIN */
-/* 상단바 2줄 — 1행 제목, 2행 메뉴. 둘 다 가운데.
-   flex-wrap + 브랜드 100% 폭이면 마크업을 안 바꾸고도 행이 갈린다. */
-html body .site-bar-in{max-width:none;height:auto;flex-wrap:wrap;justify-content:center;
-  align-items:center;gap:2px;padding:11px 22px 9px}
-html body .site-brand{flex:0 0 100%;text-align:center;font-size:16px;font-weight:700;
-  letter-spacing:-.025em;line-height:1.2}
-html body .site-brand .feat{font-weight:500;color:var(--text2,#6e6e73);font-size:.8em;
-  margin-left:7px;letter-spacing:-.01em}
-html body .site-nav{margin:0;justify-content:center;flex-wrap:wrap}
 
-/* ⚠⚠ 2026-09-10 상수님 «작은 해상도에서는 제목을 누를 수 없네».
-   아카이브가 29장이 되면서 드롭다운이 1,254px 로 자랐다. 상단바는 sticky 라
-   드롭다운은 화면 위에서 72px 자리에 열리는데, 390px 화면의 보이는 높이가 915px 이니
-   **아래 411px 는 화면 밖이고 스크롤이 없어 닿을 방법이 아예 없었다.**
-   → 화면 높이만큼만 열고 넘치면 그 안에서 스크롤한다.
-   · dvh 를 뒤에 한 번 더 적는다 — 모바일 주소창이 접혔다 펴질 때 100vh 는 화면보다 크다.
-     dvh 를 모르는 브라우저는 앞줄(vh)만 읽고 지나간다.
-   · overscroll-behavior:contain — 목록 끝에서 계속 밀어도 뒤 본문이 따라 스크롤되지 않게.
-   · 120px 은 상단바(2줄, 96px)와 아래 여백 16px 이다. 아카이브·원자료는 메뉴 2번째 줄에
-     달려 있어 104px 자리에서 열린다 — 92px 로 뺐더니 12px 이 화면 밖으로 나갔다. */
-html body .site-dd{max-height:calc(100vh - 120px);max-height:calc(100dvh - 120px);
-  overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-
-/* ★ 2026-09-14 상수님 «가로 CSS 가 째지지 않게». 숨은 펼침 메뉴(visibility:hidden)가 자리를 차지해 375px 화면에서
-   scrollWidth 427 로 가로 스크롤이 생겼다(전 페이지). 메뉴 폭을 화면 안에 묶고 문서의 가로 넘침을 자른다.
-   ⚠ 상단바 CSS 를 전 페이지에 미치게 하는 자리는 **여기(CENTER)뿐**이다. nav2.py 를 고쳐도 원자료 장에만 닿는다. */
-html body .site-dd{max-width:calc(100vw - 24px)}
-html,body{overflow-x:hidden}
-
-@media(max-width:760px){
-  html body .site-brand{font-size:14px}
-  /* 더 좁아지면 'feat. 이야기꾼'을 제목 아래로 */
-  html body .site-brand .feat{display:block;margin-left:0;font-size:.78em;margin-top:1px}
-  html body .site-bar-in{padding:9px 14px 7px}
-}
-/* BAR:END */
 /* ── 닷컴 대시보드 형식 (scripts/dotcom_panel.py) ── */
 /* 값은 kospi-dotcom-1998-2000.html 에서 그대로 옮겼다 — 눈맛의 정본이다 */
 html.theme-light{--chart-accent:#B7791F;--chart-pos:#0F8A53;--chart-neg:#D62839;--chart-mute:#8a8f98;
@@ -814,45 +860,6 @@ html body > footer{max-width:calc(var(--w-col) - 64px);width:calc(100% - 64px);
  border:1px solid currentColor;opacity:.85}
 .freq.d{color:#1161c4}.freq.w{color:#0f7b8a}.freq.m{color:#b45309}
 .freq.q{color:#6d28d9}.freq.y{color:#7c7a73}
-
-/* SEARCH:BEGIN */
-.srch-btn{position:fixed;top:auto;bottom:18px;right:68px;z-index:130;width:42px;height:42px;border-radius:50%;
-  background:var(--surface,#F6F7F9);border:1px solid var(--border,rgba(15,23,42,.12));color:var(--text,#0f172a);
-  cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;
-  box-shadow:0 2px 14px rgba(0,0,0,.10);transition:transform .12s,box-shadow .12s}
-.srch-btn:hover{transform:translateY(-2px);box-shadow:0 5px 18px rgba(0,0,0,.16)}
-.srch-btn:focus-visible,.srch-in:focus-visible,.srch-r a:focus-visible{outline:2px solid var(--accent,#2563eb);outline-offset:2px}
-.srch-bg{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.38);display:none}
-.srch-bg.on{display:block}
-.srch-box{position:fixed;z-index:201;top:72px;left:50%;transform:translateX(-50%);width:min(680px,calc(100vw - 24px));
-  max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);display:none;flex-direction:column;
-  background:var(--bg,#fff);color:var(--text,#0f172a);border:1px solid var(--border,rgba(15,23,42,.12));
-  border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.28);overflow:hidden}
-.srch-box.on{display:flex}
-.srch-top{display:flex;gap:8px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--border,rgba(15,23,42,.12))}
-.srch-in{flex:1;min-width:0;font:inherit;font-size:16px;padding:9px 11px;border-radius:9px;
-  border:1px solid var(--border,rgba(15,23,42,.12));background:var(--surface,#F6F7F9);color:var(--text,#0f172a)}
-.srch-x{font:inherit;font-size:13px;padding:8px 10px;border-radius:9px;border:0;background:none;color:var(--text2,#6e6e73);cursor:pointer}
-.srch-meta{padding:8px 16px 0;font-size:12.5px;color:var(--text2,#6e6e73)}
-.srch-r{list-style:none;margin:0;padding:6px 8px 12px;overflow-y:auto;overscroll-behavior:contain}
-.srch-r li{margin:0}
-.srch-r a{display:block;padding:10px 10px;border-radius:9px;color:inherit;text-decoration:none}
-.srch-r a:hover,.srch-r a.cur{background:var(--surface,#F6F7F9)}
-.srch-k{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:1px 6px;border-radius:5px;
-  margin-right:6px;vertical-align:1px;border:1px solid var(--border,rgba(15,23,42,.12));color:var(--text2,#6e6e73)}
-.srch-t{font-weight:700;font-size:14.5px;line-height:1.4}
-.srch-h{font-size:13px;color:var(--text2,#6e6e73);margin-top:2px;line-height:1.4}
-.srch-s{font-size:13px;line-height:1.55;margin-top:4px;color:var(--text,#0f172a);opacity:.86}
-.srch-s mark,.srch-h mark,.srch-t mark{background:rgba(37,99,235,.18);color:inherit;border-radius:3px;padding:0 1px}
-/* 상단 메뉴 «검색» — 드롭다운 버튼(.site-group>button)과 같은 글자로.
-   ⚠ site-group 이 아니라 site-srch 로 감싼다 — 상단바 토글 JS 가 site-group 마다 버튼을 찾다 오류가 났다(2026-10-06). */
-html body .site-srch{position:relative;display:flex;align-items:center}
-html body .site-srch>a.srch-nav{display:flex;align-items:center;font-size:13px;font-weight:600;letter-spacing:-.01em;
-  line-height:normal;color:var(--text-secondary,#475569);padding:8px 12px;border-radius:9px;text-decoration:none}
-html body .site-srch>a.srch-nav:hover{color:var(--text);background:color-mix(in srgb,var(--text) 6%,transparent)}
-@media(max-width:760px){.srch-box{top:12px} html body .site-srch>a.srch-nav{padding:8px 8px;font-size:12px}}
-@media(prefers-reduced-motion:reduce){.srch-btn:hover{transform:none}}
-/* SEARCH:END */
 </style>
 </head><body>
 <div class="site-bar"><div class="site-bar-in">
@@ -1075,7 +1082,7 @@ D램 1개가 몇 달러인지는 이 자료로 알 수 없다. 변화율만 읽�
 </details>
 
 </div>
-<div class="wrap"><!--TOPICNEWS:BEGIN--><style id="tnewscss">.tnews{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px 10px;margin:34px 0 10px}.tnews h3{margin:0 0 10px;font-size:1.02rem}.tnews table{width:100%;border-collapse:collapse;font-size:.9rem}.tnews td{padding:5px 8px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5}.tnews td.d{white-space:nowrap;color:var(--text-secondary)}.tnews p.cap{margin:10px 0 8px;font-size:.8rem;color:var(--text-secondary);line-height:1.6}</style><div class="tnews"><h3>관련 뉴스</h3><p class="cap">제목에 검색어가 실제로 들어간 기사만 골랐다. 제목을 누르면 원문으로 간다.</p><p class="cap">국내: 「D램 가격」 로 찾았다.</p><div class="tblwrap"><table><tbody><tr><td class="d">Wed, 02 Dec</td><td class="d">이데일리</td><td><a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxNLUgzYk1GMFl3ckYwOW1BNGRlQ1RkZU8wWHVqM0ZaeDY3T3ZWNEhIdkFIb2xmb3R1Qy1VdEg2cThYUmI2T3NUWEpySHRITXpKX2R4VjFBUC1qZ1JVQU9RWWZmeXZxTVE1dUZ5X09scFByYzNwT0lqWC1aTjVOOEd1dA?oc=5" target="_blank" rel="noopener nofollow">D램값 10개월 연속 사상 최고…中업체들 "너무 비싸" 구매 보류</a></td></tr><tr><td class="d">Tue, 01 Dec</td><td class="d">뉴데일리 경제</td><td><a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE0xVXhVdjBjcWo0aEtJa1ZjM2JTcGY4SlJyc3Y0SHBrVWtaWnM3cXdpUlQyQktkNjN2RWd2dHBESGFrMlpKem5mSVFaNndFaDNuR3FHX0xyaUZ3UnBrNHZEV3lhc1lRTkFwRjEyX2ctVHl0bkxOWFBfQU03SdIBgAFBVV95cUxOX21YSEsxa2Z3MWYwSWVta1JKZllIR3RwRWlKamRPcjYyaWpfUGxOdkVXU19QeG5rQkcwZDZwbUZYR25IYnYxU01qSUFJX0RrQk5jM1JuUm5KOXVtSUdVcVRjZ0RUbERoeXQtRDhnU2pONWIteVJmd0V6OEVXdUdsQw?oc=5" target="_blank" rel="noopener nofollow">성큼 다가온 반도체 겨울 … 낸드 가격 23개월만 하락, D램 상승폭도 꺾여</a></td></tr><tr><td class="d">Tue, 01 Dec</td><td class="d">연합뉴스</td><td><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE04emVVYVVhekJtTFdJZUJnQkp6VjQxeVZ5SjRQc0MzUG0tLW1hWUFZaVZiZXJIanpjVWV4RjFOTDhmSDhFSmRZaTBMVDRTREhJd0lSS0R0ejJZYkHSAWBBVV95cUxNRTRqVGZhaWVnbV9RVnNNWnk3U1AyWURuanVjVjFNamtkZENvYy0yampaTjNHeWxVYWZWb1pTLTZKdUhqcUttbmJfamN4Ym1WT3BkUldaOGtqUW1nQWFRaDc?oc=5" target="_blank" rel="noopener nofollow">D램시장 3분기 25%↑…"4분기 가격 상승은 20% 이하"</a></td></tr><tr><td class="d">Mon, 30 Nov</td><td class="d">경향신문</td><td><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE5KM05POTZCYm5mYWM1M2dtYXV4YlFCQ25qd09jWHdKaWFURlFsU1dwTzk3WHVucTc2T1ZVaDE3ekZYbVhnR0R0Y3NZLXBfSlRkcVlSY2VFd0oyQdIBX0FVX3lxTE5MVWVHMlptbllYYTVudnYwcEUwa1I5YXpmVGFtUHB4UUVxX0FHa05KWHVhRjVYME9ndEhXOVhZN2xsTDFVdDd0WUluTUoxZHZGNXhjc3hrblNaT0JSUDc0?oc=5" target="_blank" rel="noopener nofollow">11월 D램 가격 1.8%↑…낸드는 23개월 만에 하락 전환</a></td></tr><tr><td class="d">Tue, 01 Dec</td><td class="d">Chosunbiz</td><td><a href="https://news.google.com/rss/articles/CBMiggFBVV95cUxQemZUSG1XZXhOcGM3aW9lTlZIQmRjZ3FTRklYSHJBOHdNbFNnek0yUnBGdm84a1lSN2Nia0N1eDVBeUMxSVNRMEY2dWwtTkJ2bExGU3pKc05qdFFBTXNuWGgyWUlyMXo2R3VjdVl2WFJzV3RsU3FRckhKYUNYTWQ0OTJR0gGWAUFVX3lxTE5WX3NRSDQwZklNZ01jSzl0aEJhbEliMXJ4LTg1ZFgzSUNKY2RvbzBaaDFQZ01UREVDc1RKMVFVRnJMZHhsLUZjMHdVdGx5bzFidXAxT091c0JVWVVROWZ6YzNPNEs4QkI5Ym81aGw0elk5alFsRVpoUkg5TjlBdW1mQkZXOWFtLU5ldm1NQjRham91anFfdw?oc=5" target="_blank" rel="noopener nofollow">낸드 가격 23개월 만에 하락…D램 오름폭도 1.8%로 ‘뚝’</a></td></tr><tr><td class="d">Mon, 30 Nov</td><td class="d">MBC 뉴스</td><td><a href="https://news.google.com/rss/articles/CBMidEFVX3lxTFBRT2ZUSUZKaV9rWFRYNC1XQmFIamIzYmRNMEUtMEw2Q1ZrczlGR3l3VkpKT0p0VFFaZTNDbGtHQm9peXZGWTB3YUszX0VfM3Fyd0x4eWFvMFJiZ0tMYkExZjk0UmFwRUJ4NFRodndycEU4Y3NR0gF0QVVfeXFMUE50V2dPUmRYR3R3MzJzZlVSVDUteGJRZGRORERiMnAzdERTdFgzYlZna0VfZ2dpSVQyVnlsWUJaZnY4LTNRRWpzSW1EWFF4WXgydmk5Q1E4d19RQVdLa0g1R0MxNjFtZjhCOF9qbUZmQmJRc04?oc=5" target="_blank" rel="noopener nofollow">11월 D램 가격 1.8% 상승‥낸드는 23개월 만에 하락 전환</a></td></tr><tr><td class="d">Mon, 30 Nov</td><td class="d">케이벤치</td><td><a href="https://news.google.com/rss/articles/CBMiSEFVX3lxTFBuVFVKNEdoLUotcE91dlR3eGJ0VENQbGJVRHoybWFUd00yM3lrUl9ZTGlqOEtBZFVRdUo1TGNyVXVCcklSTy1KTg?oc=5" target="_blank" rel="noopener nofollow">메모리 부족 사태 예상보다 빨리 끝나나…트렌드포스, 2028년 DRAM 하락 전망</a></td></tr><tr><td class="d">Tue, 17 Nov</td><td class="d">한국경제</td><td><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE1uTS0wTERKN05SM3JJYVZNU3hTSk5EWUE2S1YzT2UyNWNEY3hmN3lmdlpwbjFRSEk4LVJQRjBCanl0X2FRYm4yY0lUYjFxajhPTzk2TTcwdW1YZw?oc=5" target="_blank" rel="noopener nofollow">트렌드포스, D램 수요·가격 전망치 하향…증권가 "업황 하강은 아냐"</a></td></tr><tr><td class="d">Sat, 28 Nov</td><td class="d">제민일보</td><td><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTFBxS21GaHdEUlVMYTktLUw4YkVXX1dnM1k5dzJUc204U053NndyenZCV052RWtJTHhidktiakN2NnlDRURtaGg2V1g2MVU5TThISkV5NllHYjRWS0xORkhvY1ExckdZZw?oc=5" target="_blank" rel="noopener nofollow">마이크론·트렌드포스, D램 업황 전망 엇갈려…메모리 호황 지속 여부 촉각</a></td></tr><tr><td class="d">Tue, 29 Sep</td><td class="d">www.ebn.co.kr</td><td><a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTFBlcFNXMGpMbF9HNldpMDdpQkdidGxRVHZIRU1xR1pxUlZkbFVyOU5PNEtLZlkwbDl3TFJyUjZtTHpNR0t2aFRpeUVvN0RpYTQtUVJVTW5zVXN1UmZiTENnNHRfaGdQcFVE?oc=5" target="_blank" rel="noopener nofollow">트렌드포스 "내년 HBM 가격 2배 넘게 뛴다…공급 부족 지속"</a></td></tr><tr><td class="d">Wed, 25 Nov</td><td class="d">SBS Biz</td><td><a href="https://news.google.com/rss/articles/CBMiU0FVX3lxTE9ZRzlxQTZxbUxNNHc4NmU4QnU4eXJwek0tMWZMbW5FWVBhUEk5SWRrRzI5UUJJWVNWRlFsUzJCNXFZdW0zbVZsMmV5azZmRG5zSW9J0gFYQVVfeXFMTjZjc19GQWFoV2lfdGVRV202SEJ3UGNRSmFfWG1WbGRmUTNJNjZULXVzbzB4SDFyejRWUTh1TERERkZWQ0pXbmlVc2Vpek1VWENKM0ozcGxRZw?oc=5" target="_blank" rel="noopener nofollow">내년부터 낸드 가격 하락…메모리 성장세 둔화 트렌드포스</a></td></tr><tr><td class="d">Wed, 11 Mar</td><td class="d">지디넷코리아</td><td><a href="https://news.google.com/rss/articles/CBMiVkFVX3lxTE01MUdSQkV3Yy03eFQwazJJSGZlcVZhVGhWTV9YYkJ3YmRxb0lGM2ROMVRSank2SFJaM3FhSVZQclVGRjdHNURzaXJ0UHI3bENfWFNUYXFB?oc=5" target="_blank" rel="noopener nofollow">트렌드포스 "노트북 가격 최대 40% 인상 가능성"</a></td></tr></tbody></table></div><p class="cap">해외: 「DRAM memory prices」 로 찾았다. 이 글의 소재가 외국이라 함께 본다.</p><div class="tblwrap"><table><tbody><tr><td class="d">Thu, 03 Dec</td><td class="d">igor´sLAB</td><td><a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxNLUlxSEFDWmxEYWIxLVdBREhEbElnWk8zQmxuMkJzRUZNN0NsM1pzSkVuTnNYY3BsVjZBX0tSd0FiMXc0aU5YODg3b2xSYUxMQlkyT2dxSjZXeG9Cc29RT0lMZnMyLXVTZHhVRFlSTmZ0MDd3ZDJjT2x4NUxVdHVRcmctVHZjTXpnRDJGYUlLeG9DbTFURDV2WTc0WnZUWk05OHc?oc=5" target="_blank" rel="noopener nofollow">DRAM Revenue Rises to US$192.6 Billion</a></td></tr><tr><td class="d">Thu, 03 Dec</td><td class="d">shattered.io</td><td><a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxOb3ZsVVBrSTJqU2hELUxGVV80NFhTaF9JRzFHSHhTWXY5emFLYURjQkxuUkE5ZW5iMGJoSG1jdWV6REE4ekVKQXpUS1ZmWmpCX1RJR216NnNzYmtFRWJWQlZIcFBBRlVuTGZvNENtSFVEY2NwaGg2Z0wydWtad2xhd1ZZSjRLN0ZtM1pRY3hNTGVtNWo0WlV6bmdVVFlpMGkz?oc=5" target="_blank" rel="noopener nofollow">NAND Falls 8% After 23 Months as PC DRAM Hits Record</a></td></tr><tr><td class="d">Sat, 28 Nov</td><td class="d">Tom's Hardware</td><td><a href="https://news.google.com/rss/articles/CBMiigJBVV95cUxOSlFCTm5rWnR4TkJFMzdfQVBab0xmMlhnY2ZmZnhKYk1rZXNRTDhwc1pxZE9qa3VpelRGTzk5Q2EyVjdDQTFYOHRFOGN6aGxibUpyZFA0d0hKUFFHVkNOV01pWWtwYVk0UWV3dW1EN2FyR3RHRVplWDNsdS1ydTVZZ3VSRzlKQWxIaTVoZjR3LTNiMmtOXzY4Z2pHRWw0UzZxb2hzTFZudGNoT2xQSjdqR2k1U2NXRTVHOUZEUzNIbUF3b3JvbjlPaExYeVdBYTMxNXdWOUJCeWYtZGVPSzRXaVVodVk3QWNjZnVCOGdNN1JpLXFpMnBiemxnNUhtaDhUUVpNbHZiZ2dkdw?oc=5" target="_blank" rel="noopener nofollow">Memory shortage could ease years earlier than RAM makers claim: TrendForce says RAM pricing will stabilize in 2027 and drop in 2028</a></td></tr><tr><td class="d">Wed, 02 Dec</td><td class="d">TechRepublic</td><td><a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxPbVlwRlVMOVV2Q0lIdDNzMVlTRF9FZEtxbHRLN3lJWnFacWRlMlY4d1ZTTFZRVzRHZk1WWkhUUWFzTGY1UEVMNXJnaWczT3JrSzBGRllQanJ4NnFQazhmSjVqYm5WS2FtVjhUS3IzVWlIbDhNWFdMeEg3Q1dCTTVYSDQ0dlJFazlkWGc?oc=5" target="_blank" rel="noopener nofollow">DRAM Prices Could Ease in 2028: What IT Buyers Should Do Now</a></td></tr><tr><td class="d">Thu, 26 Nov</td><td class="d">Wccftech</td><td><a href="https://news.google.com/rss/articles/CBMi1wFBVV95cUxOOVVJX3U2Ymlma2dNeFEycm1ycHMxZjNyQUNXOEFuMnRsV05nUko4MDdEZHQ1WVdoQUp2S0tSWC1FWU9NeFpSQzlnclc2UGRpMmVrV3ExNzlldWJjYlR0RGluYTFOWWJrLXZPVDJsWEVIdkF5d3JmSXFZRmNvYVo2aFpaSkdmckJhSWZQS05aUjU1azNrSnR0X19PMmFGb29GMVkzVURyZ1k4VkdxcnRMc2htWURUWWxoRnkxWGVDeVJLd1hwQ1pIOE9XRWZxSlB5Q1E4RFhhNNIB3AFBVV95cUxPS21JcHltb21XZ0Nicm13RWlFN0JJNkNIWVpmYkhQd25mdS1QWGxCd3lPNEF5NkV4UVQwMkk5VmhKbjVtMUpLcTR6dFFOOUdTcUYwZ0hCVWt3TjJGbE1EOGlOOFQxcHlvWTN1SkJZWlZJOU9fd3o1ajFMZXhXQ3ZXX3RLUUxreHlybXdUYzkxSS0zWkhoUFgxUHpiWE9hUDhPSGxyV05jSEtxeU9VY2xGUTZYa0RLb3RrNVZodHlmaG9PMzF3OXkzeDZOS2cyVkhkZ0laTVRZSFNDN3c0?oc=5" target="_blank" rel="noopener nofollow">Analyst Jeff Pu Says DRAM Prices Could Halve in 2028 as the AI Memory Boom Cools, but Cheaper RAM Isn’t Coming Next Year</a></td></tr><tr><td class="d">Sat, 28 Nov</td><td class="d">TechPowerUp</td><td><a href="https://news.google.com/rss/articles/CBMingFBVV95cUxNRy1WbzE4MEFscmZhTGxwdENfVzdTT3BRX01KLTBmOGdzS3ZzbUhHcHRPTHRzbzd3aTdUdk5TUFNkcUlYcHRDVW9hbUFjU0hxay1HWVlZOXdQMVhKX3AwZWF1dDlMeWpKZGl4MDZhVTB0NDlRMjNQczJscUdZSjJqMnlhV0J2ZjNVdEk4dFd4Q0NFUkV0ZzdlbDRkZGt6UdIBowFBVV95cUxOSjgwNXR4ckF6cTBfMHFQR0ZlWk1pWjBMOFQyRzAwYlNMVGpraDJYdThCUm5RMko1LVR5cHE1NS1OOVBlYV94V2RmaWxoWEJfMkxkYkowYXVHR2xiNm9JT0ZkLW9SYXZHOTRFVHVPZGowZ2pyZEFnMTlKOGxzLUJDU0c4RUtuVDF5MmMzdHhOM3lNdUF5VHVBN3BRZVJBOFRyNW1r?oc=5" target="_blank" rel="noopener nofollow">DRAM Prices May Level Off in Late 2027 Before Dropping in 2028</a></td></tr><tr><td class="d">Fri, 27 Nov</td><td class="d">TrendForce</td><td><a href="https://news.google.com/rss/articles/CBMi2wFBVV95cUxQVFZ6NDNtQWtTcXVmNklJWDRXMzBkQlpKODVKZmFLVUttdU5YTTRxYXdJUlU0WHJHS2NzdWUwXzRWUkxRRzdXZTZOTlQ3aWdGekcxZ2poZEJGX3hhNVRPbi14TDh2TjlmSS1YQmV4WUczZmFPUDRiQ3EySnd4SDZIVkozU3NBZ0dZbFV4RVVXeFE0TTltQ2YtLVc2X09mQmZQUWxBRUZCTk1SY3ZMb0k1dF83NFd5d2E5b3hubTlDSkVXa2F5VTdKYl9wbWEyQjNCYXFwVEMtOF9CUlE?oc=5" target="_blank" rel="noopener nofollow">[News] Kioxia, NVIDIA Begin 1.1 PB SSD-Based GPU Memory Expansion Tests to Address HBM Capacity Limits</a></td></tr><tr><td class="d">Tue, 01 Dec</td><td class="d">TrendForce</td><td><a href="https://news.google.com/rss/articles/CBMicEFVX3lxTE5xMFhVWGNhQW5VOW9KblNGNU5YV0V0blR2RWJlejBoQmo2SDZwM2ZhbkxfYUlRTi1wbmdYYnoyQ2xHdHJ0VmJVN1BTVnV6VzdjWklUTV9ldXFkNnQ5OEVCNXp5SjJ6YVVLa1lScTNnaEY?oc=5" target="_blank" rel="noopener nofollow">Global DRAM Industry Revenue Rises 24.5% QoQ in 3Q26, Driven by Additional Orders from North American CSPs, Says TrendForce</a></td></tr><tr><td class="d">Mon, 30 Nov</td><td class="d">TrendForce</td><td><a href="https://news.google.com/rss/articles/CBMicEFVX3lxTFBGamxBRkxaUDFRelcwaVBmRmZFblFCOFE0LWwwc2RhelotUGh5ZC1CQ2M2a3BnUWpuaTN2dGI5NlNrMk1WMTNOZVBHcU9KTnFueDVkVm9rZFRnR2x3U1NfYVlfaHNfZHZhM3VCdXBpU1o?oc=5" target="_blank" rel="noopener nofollow">MLCC Contract Prices Set to Continue Rising in 1Q27 as Consumer Orders Decline and AI Supply Shortages Widen, Says TrendForce</a></td></tr><tr><td class="d">Mon, 30 Nov</td><td class="d">TrendForce</td><td><a href="https://news.google.com/rss/articles/CBMi5gFBVV95cUxQOVNscXppOVlJWGNLUHc3Tms4Uk9oNGZGOU16cDJNUjAwWjM3V0twQUtGYW5wVkhxaFV6ZXNMTVAzWjVlbi0wME10TE9hZGJDakI1dmtYS0NsV3E1TXJnbU1aZUVHMzlBQmhkWkx0MkdwNzF5SWstNzA2X0tzQVYtblRyODF6VzhqRXF0YUJQX0RfV09iMzFwcl84MUY3b19lZEM3TC04SjdVMzJGYUZXbkpUWWc2aFA1OXBPU1JlVGMwWnhwZWJpSWJ0TThjLXluMlBWQl9fMmJxY2pfYkxRSks1RjdhQQ?oc=5" target="_blank" rel="noopener nofollow">[News] Amazon Reportedly Pushes Direct AI Chip Sales to Rival NVIDIA; TSMC 3nm Capacity Could Pose a Challenge</a></td></tr><tr><td class="d">Fri, 27 Nov</td><td class="d">TrendForce</td><td><a href="https://news.google.com/rss/articles/CBMicEFVX3lxTE1tZVpaelZWSGxZX1JYM1llUzdKemowZVpWa0V6NTUwTUF6ZjdicVBMQjUyUEtqMDNvMWNQQ2VlMmNqVE5EM1NHNFpnZzlLTDBERDJpUU14TlNzVW02RHdtUFNOYVZuQ18xZzNaWTgyUGg?oc=5" target="_blank" rel="noopener nofollow">Limited Demand Visibility and Growing Supply Chain Caution Heighten Risk of DRAM Contract Price Declines in 2028, Says TrendForce</a></td></tr><tr><td class="d">Wed, 25 Nov</td><td class="d">TrendForce</td><td><a href="https://news.google.com/rss/articles/CBMicEFVX3lxTFA0UENoalVFRlRXazBIWENwYlNjNGpwWVI0SXRydHNUSWw3VlpUZVhaS0NSMlhCc2hHbHVlb3ExOHh6WWN4YlliMXVONFdBckJvSnByc1NMdGFfRFY3T3ptRTVjS21WdV9vRWpnaElTbkI?oc=5" target="_blank" rel="noopener nofollow">Cuts to Chinese CSP Demand Weigh on Price Outlook, Slowing Memory Industry Revenue Growth in 2027, Says TrendForce</a></td></tr></tbody></table></div><p class="cap">출처 구글 뉴스 · 2026-12-03 기준. 뉴스는 이 글의 분석과 별개이며, 내용이 서로 다를 수 있다.</p></div><!--TOPICNEWS:END--><!--RELATED:BEGIN--><style id="relcss">.rel{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px 8px;margin:34px 0 10px}.rel h3{margin:0 0 10px;font-size:1.02rem}.rel p{margin:0 0 12px;font-size:.92rem;line-height:1.66}.rel a{font-weight:700}</style><div class="rel"><h3>같이 볼 것</h3><p><a href="samsung-long.html">삼성전자 27년</a> 같은 종목의 27년 궤적: 메모리 사이클 말고 무엇이 삼성전자를 움직였는지를 함께 본다.</p><p><a href="credit-spread.html">신용스프레드와 코스피</a> 2026년 7월에 채권시장은 거의 움직이지 않았다. 원인 후보를 좁히는 증거이지 확정하는 증거는 아니다.</p></div><!--RELATED:END--></div>
+<div class="wrap"><!--TOPICNEWS:BEGIN--><style id="tnewscss">.tnews{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px 10px;margin:34px 0 10px}.tnews h3{margin:0 0 10px;font-size:1.02rem}.tnews table{width:100%;border-collapse:collapse;font-size:.9rem}.tnews td{padding:5px 8px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5}.tnews td.d{white-space:nowrap;color:var(--text-secondary)}.tnews p.cap{margin:10px 0 8px;font-size:.8rem;color:var(--text-secondary);line-height:1.6}</style><div class="tnews"><h3>관련 뉴스</h3><p class="cap">제목에 검색어가 실제로 들어간 기사만 골랐다. 제목을 누르면 원문으로 간다.</p><p class="cap">국내: 「D램 가격」 로 찾았다.</p><div class="tblwrap"><table><tbody><tr><td class="d">Wed, 02 Dec</td><td class="d">이데일리</td><td><a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxNLUgzYk1GMFl3ckYwOW1BNGRlQ1RkZU8wWHVqM0ZaeDY3T3ZWNEhIdkFIb2xmb3R1Qy1VdEg2cThYUmI2T3NUWEpySHRITXpKX2R4VjFBUC1qZ1JVQU9RWWZmeXZxTVE1dUZ5X09scFByYzNwT0lqWC1aTjVOOEd1dA?oc=5" target="_blank" rel="noopener nofollow">D램값 10개월 연속 사상 최고…中업체들 "너무 비싸" 구매 보류</a></td></tr><tr><td class="d">Tue, 01 Dec</td><td class="d">뉴데일리 경제</td><td><a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE0xVXhVdjBjcWo0aEtJa1ZjM2JTcGY4SlJyc3Y0SHBrVWtaWnM3cXdpUlQyQktkNjN2RWd2dHBESGFrMlpKem5mSVFaNndFaDNuR3FHX0xyaUZ3UnBrNHZEV3lhc1lRTkFwRjEyX2ctVHl0bkxOWFBfQU03SdIBgAFBVV95cUxOX21YSEsxa2Z3MWYwSWVta1JKZllIR3RwRWlKamRPcjYyaWpfUGxOdkVXU19QeG5rQkcwZDZwbUZYR25IYnYxU01qSUFJX0RrQk5jM1JuUm5KOXVtSUdVcVRjZ0RUbERoeXQtRDhnU2pONWIteVJmd0V6OEVXdUdsQw?oc=5" target="_blank" rel="noopener nofollow">성큼 다가온 반도체 겨울 … 낸드 가격 23개월만 하락, D램 상승폭도 꺾여</a></td></tr><tr><td class="d">Tue, 01 Dec</td><td class="d">연합뉴스</td><td><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE04emVVYVVhekJtTFdJZUJnQkp6VjQxeVZ5SjRQc0MzUG0tLW1hWUFZaVZiZXJIanpjVWV4RjFOTDhmSDhFSmRZaTBMVDRTREhJd0lSS0R0ejJZYkHSAWBBVV95cUxNRTRqVGZhaWVnbV9RVnNNWnk3U1AyWURuanVjVjFNamtkZENvYy0yampaTjNHeWxVYWZWb1pTLTZKdUhqcUttbmJfamN4Ym1WT3BkUldaOGtqUW1nQWFRaDc?oc=5" target="_blank" rel="noopener nofollow">D램시장 3분기 25%↑…"4분기 가격 상승은 20% 이하"</a></td></tr><tr><td class="d">Mon, 30 Nov</td><td class="d">경향신문</td><td><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE5KM05POTZCYm5mYWM1M2dtYXV4YlFCQ25qd09jWHdKaWFURlFsU1dwTzk3WHVucTc2T1ZVaDE3ekZYbVhnR0R0Y3NZLXBfSlRkcVlSY2VFd0oyQdIBX0FVX3lxTE5MVWVHMlptbllYYTVudnYwcEUwa1I5YXpmVGFtUHB4UUVxX0FHa05KWHVhRjVYME9ndEhXOVhZN2xsTDFVdDd0WUluTUoxZHZGNXhjc3hrblNaT0JSUDc0?oc=5" target="_blank" rel="noopener nofollow">11월 D램 가격 1.8%↑…낸드는 23개월 만에 하락 전환</a></td></tr><tr><td class="d">Tue, 01 Dec</td><td class="d">Chosunbiz</td><td><a href="https://news.google.com/rss/articles/CBMiggFBVV95cUxQemZUSG1XZXhOcGM3aW9lTlZIQmRjZ3FTRklYSHJBOHdNbFNnek0yUnBGdm84a1lSN2Nia0N1eDVBeUMxSVNRMEY2dWwtTkJ2bExGU3pKc05qdFFBTXNuWGgyWUlyMXo2R3VjdVl2WFJzV3RsU3FRckhKYUNYTWQ0OTJR0gGWAUFVX3lxTE5WX3NRSDQwZklNZ01jSzl0aEJhbEliMXJ4LTg1ZFgzSUNKY2RvbzBaaDFQZ01UREVDc1RKMVFVRnJMZHhsLUZjMHdVdGx5bzFidXAxT091c0JVWVVROWZ6YzNPNEs4QkI5Ym81aGw0elk5alFsRVpoUkg5TjlBdW1mQkZXOWFtLU5ldm1NQjRham91anFfdw?oc=5" target="_blank" rel="noopener nofollow">낸드 가격 23개월 만에 하락…D램 오름폭도 1.8%로 ‘뚝’</a></td></tr><tr><td class="d">Tue, 01 Dec</td><td class="d">디일렉</td><td><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE5IQnlsczBidVYtNnJKSHhQRE9MRG5iTHFwcl9RUUJ1REc5YUVMaVlBOXpadjVCZVRhQ1hlcHNnck9TUndQWTNHbHhpX2QyM1hRZkpZZllQY3FKQXdWWkRlZ1lWeTJPQQ?oc=5" target="_blank" rel="noopener nofollow">메모리 가격 상승세 주춤…낸드 하락 전환, D램도 상승폭 둔화</a></td></tr><tr><td class="d">Mon, 30 Nov</td><td class="d">케이벤치</td><td><a href="https://news.google.com/rss/articles/CBMiSEFVX3lxTFBuVFVKNEdoLUotcE91dlR3eGJ0VENQbGJVRHoybWFUd00yM3lrUl9ZTGlqOEtBZFVRdUo1TGNyVXVCcklSTy1KTg?oc=5" target="_blank" rel="noopener nofollow">메모리 부족 사태 예상보다 빨리 끝나나…트렌드포스, 2028년 DRAM 하락 전망</a></td></tr><tr><td class="d">Tue, 17 Nov</td><td class="d">한국경제</td><td><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE1uTS0wTERKN05SM3JJYVZNU3hTSk5EWUE2S1YzT2UyNWNEY3hmN3lmdlpwbjFRSEk4LVJQRjBCanl0X2FRYm4yY0lUYjFxajhPTzk2TTcwdW1YZw?oc=5" target="_blank" rel="noopener nofollow">트렌드포스, D램 수요·가격 전망치 하향…증권가 "업황 하강은 아냐"</a></td></tr><tr><td class="d">Sat, 28 Nov</td><td class="d">제민일보</td><td><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTFBxS21GaHdEUlVMYTktLUw4YkVXX1dnM1k5dzJUc204U053NndyenZCV052RWtJTHhidktiakN2NnlDRURtaGg2V1g2MVU5TThISkV5NllHYjRWS0xORkhvY1ExckdZZw?oc=5" target="_blank" rel="noopener nofollow">마이크론·트렌드포스, D램 업황 전망 엇갈려…메모리 호황 지속 여부 촉각</a></td></tr><tr><td class="d">Wed, 30 Sep</td><td class="d">Investing.com 한국어</td><td><a href="https://news.google.com/rss/articles/CBMicEFVX3lxTE5CSDZjT3lvZ1Z4cFVZejNyemg4LW80dTFNcTBvcWxVVjhpaW5WVmQzbXRTZ2R5MGhBRUUyWUVQVXdnMHo1aGc1clBHM0M5MG1BekxubWE5alVwWTUxQVZ6Nnc5VU9KV2JoRXRfZEk3d0k?oc=5" target="_blank" rel="noopener nofollow">트렌드포스 "내년 HBM 가격 2배 넘게 뛴다…공급 부족 지속" By EBN</a></td></tr><tr><td class="d">Wed, 25 Nov</td><td class="d">SBS Biz</td><td><a href="https://news.google.com/rss/articles/CBMiU0FVX3lxTE9ZRzlxQTZxbUxNNHc4NmU4QnU4eXJwek0tMWZMbW5FWVBhUEk5SWRrRzI5UUJJWVNWRlFsUzJCNXFZdW0zbVZsMmV5azZmRG5zSW9J0gFYQVVfeXFMTjZjc19GQWFoV2lfdGVRV202SEJ3UGNRSmFfWG1WbGRmUTNJNjZULXVzbzB4SDFyejRWUTh1TERERkZWQ0pXbmlVc2Vpek1VWENKM0ozcGxRZw?oc=5" target="_blank" rel="noopener nofollow">내년부터 낸드 가격 하락…메모리 성장세 둔화 트렌드포스</a></td></tr><tr><td class="d">Wed, 11 Mar</td><td class="d">지디넷코리아</td><td><a href="https://news.google.com/rss/articles/CBMiVkFVX3lxTE01MUdSQkV3Yy03eFQwazJJSGZlcVZhVGhWTV9YYkJ3YmRxb0lGM2ROMVRSank2SFJaM3FhSVZQclVGRjdHNURzaXJ0UHI3bENfWFNUYXFB?oc=5" target="_blank" rel="noopener nofollow">트렌드포스 "노트북 가격 최대 40% 인상 가능성"</a></td></tr></tbody></table></div><p class="cap">해외: 「DRAM memory prices」 로 찾았다. 이 글의 소재가 외국이라 함께 본다.</p><div class="tblwrap"><table><tbody><tr><td class="d">Thu, 03 Dec</td><td class="d">igor´sLAB</td><td><a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxNLUlxSEFDWmxEYWIxLVdBREhEbElnWk8zQmxuMkJzRUZNN0NsM1pzSkVuTnNYY3BsVjZBX0tSd0FiMXc0aU5YODg3b2xSYUxMQlkyT2dxSjZXeG9Cc29RT0lMZnMyLXVTZHhVRFlSTmZ0MDd3ZDJjT2x4NUxVdHVRcmctVHZjTXpnRDJGYUlLeG9DbTFURDV2WTc0WnZUWk05OHc?oc=5" target="_blank" rel="noopener nofollow">DRAM Revenue Rises to US$192.6 Billion</a></td></tr><tr><td class="d">Thu, 03 Dec</td><td class="d">shattered.io</td><td><a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxOb3ZsVVBrSTJqU2hELUxGVV80NFhTaF9JRzFHSHhTWXY5emFLYURjQkxuUkE5ZW5iMGJoSG1jdWV6REE4ekVKQXpUS1ZmWmpCX1RJR216NnNzYmtFRWJWQlZIcFBBRlVuTGZvNENtSFVEY2NwaGg2Z0wydWtad2xhd1ZZSjRLN0ZtM1pRY3hNTGVtNWo0WlV6bmdVVFlpMGkz?oc=5" target="_blank" rel="noopener nofollow">NAND Falls 8% After 23 Months as PC DRAM Hits Record</a></td></tr><tr><td class="d">Sat, 28 Nov</td><td class="d">Tom's Hardware</td><td><a href="https://news.google.com/rss/articles/CBMiigJBVV95cUxOSlFCTm5rWnR4TkJFMzdfQVBab0xmMlhnY2ZmZnhKYk1rZXNRTDhwc1pxZE9qa3VpelRGTzk5Q2EyVjdDQTFYOHRFOGN6aGxibUpyZFA0d0hKUFFHVkNOV01pWWtwYVk0UWV3dW1EN2FyR3RHRVplWDNsdS1ydTVZZ3VSRzlKQWxIaTVoZjR3LTNiMmtOXzY4Z2pHRWw0UzZxb2hzTFZudGNoT2xQSjdqR2k1U2NXRTVHOUZEUzNIbUF3b3JvbjlPaExYeVdBYTMxNXdWOUJCeWYtZGVPSzRXaVVodVk3QWNjZnVCOGdNN1JpLXFpMnBiemxnNUhtaDhUUVpNbHZiZ2dkdw?oc=5" target="_blank" rel="noopener nofollow">Memory shortage could ease years earlier than RAM makers claim: TrendForce says RAM pricing will stabilize in 2027 and drop in 2028</a></td></tr><tr><td class="d">Thu, 03 Dec</td><td class="d">매일경제</td><td><a href="https://news.google.com/rss/articles/CBMiU0FVX3lxTFA4MkNsc1p6TEN1SDFjLS02UklFbUtlTHdFUkpMS25IYklVdUc4WGRIQWxVR2FEWmZ3aW1RZUZZd0FvVmtUUTBRMjRVQlpkSVc2dzVN?oc=5" target="_blank" rel="noopener nofollow">General-Purpose DRAM Prices Rise for Eighth Straight Month, Squeezing Electronics Makers</a></td></tr><tr><td class="d">Wed, 02 Dec</td><td class="d">TechRepublic</td><td><a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxPbVlwRlVMOVV2Q0lIdDNzMVlTRF9FZEtxbHRLN3lJWnFacWRlMlY4d1ZTTFZRVzRHZk1WWkhUUWFzTGY1UEVMNXJnaWczT3JrSzBGRllQanJ4NnFQazhmSjVqYm5WS2FtVjhUS3IzVWlIbDhNWFdMeEg3Q1dCTTVYSDQ0dlJFazlkWGc?oc=5" target="_blank" rel="noopener nofollow">DRAM Prices Could Ease in 2028: What IT Buyers Should Do Now</a></td></tr><tr><td class="d">Sat, 28 Nov</td><td class="d">TechPowerUp</td><td><a href="https://news.google.com/rss/articles/CBMingFBVV95cUxNRy1WbzE4MEFscmZhTGxwdENfVzdTT3BRX01KLTBmOGdzS3ZzbUhHcHRPTHRzbzd3aTdUdk5TUFNkcUlYcHRDVW9hbUFjU0hxay1HWVlZOXdQMVhKX3AwZWF1dDlMeWpKZGl4MDZhVTB0NDlRMjNQczJscUdZSjJqMnlhV0J2ZjNVdEk4dFd4Q0NFUkV0ZzdlbDRkZGt6UdIBowFBVV95cUxOSjgwNXR4ckF6cTBfMHFQR0ZlWk1pWjBMOFQyRzAwYlNMVGpraDJYdThCUm5RMko1LVR5cHE1NS1OOVBlYV94V2RmaWxoWEJfMkxkYkowYXVHR2xiNm9JT0ZkLW9SYXZHOTRFVHVPZGowZ2pyZEFnMTlKOGxzLUJDU0c4RUtuVDF5MmMzdHhOM3lNdUF5VHVBN3BRZVJBOFRyNW1r?oc=5" target="_blank" rel="noopener nofollow">DRAM Prices May Level Off in Late 2027 Before Dropping in 2028</a></td></tr><tr><td class="d">Mon, 30 Nov</td><td class="d">TrendForce</td><td><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE9NTlFaU0RNNWMyMi0yRGpLV0dJN29sNzRJT1JGOUtCdHNpV3pXV3hNVm9ZSVA2WWRNVDZDQ2NPenhjUkYzMFFvc0M4NjI0ZmRxMThSaTM0VThxNVAtcGpDVV9RMHN1QQ?oc=5" target="_blank" rel="noopener nofollow">DRAM Contract Price Nov. 2026</a></td></tr><tr><td class="d">Fri, 27 Nov</td><td class="d">TrendForce</td><td><a href="https://news.google.com/rss/articles/CBMi2wFBVV95cUxQVFZ6NDNtQWtTcXVmNklJWDRXMzBkQlpKODVKZmFLVUttdU5YTTRxYXdJUlU0WHJHS2NzdWUwXzRWUkxRRzdXZTZOTlQ3aWdGekcxZ2poZEJGX3hhNVRPbi14TDh2TjlmSS1YQmV4WUczZmFPUDRiQ3EySnd4SDZIVkozU3NBZ0dZbFV4RVVXeFE0TTltQ2YtLVc2X09mQmZQUWxBRUZCTk1SY3ZMb0k1dF83NFd5d2E5b3hubTlDSkVXa2F5VTdKYl9wbWEyQjNCYXFwVEMtOF9CUlE?oc=5" target="_blank" rel="noopener nofollow">[News] Kioxia, NVIDIA Begin 1.1 PB SSD-Based GPU Memory Expansion Tests to Address HBM Capacity Limits</a></td></tr><tr><td class="d">Tue, 01 Dec</td><td class="d">TrendForce</td><td><a href="https://news.google.com/rss/articles/CBMicEFVX3lxTE5xMFhVWGNhQW5VOW9KblNGNU5YV0V0blR2RWJlejBoQmo2SDZwM2ZhbkxfYUlRTi1wbmdYYnoyQ2xHdHJ0VmJVN1BTVnV6VzdjWklUTV9ldXFkNnQ5OEVCNXp5SjJ6YVVLa1lScTNnaEY?oc=5" target="_blank" rel="noopener nofollow">Global DRAM Industry Revenue Rises 24.5% QoQ in 3Q26, Driven by Additional Orders from North American CSPs, Says TrendForce</a></td></tr><tr><td class="d">Mon, 30 Nov</td><td class="d">TrendForce</td><td><a href="https://news.google.com/rss/articles/CBMicEFVX3lxTFBGamxBRkxaUDFRelcwaVBmRmZFblFCOFE0LWwwc2RhelotUGh5ZC1CQ2M2a3BnUWpuaTN2dGI5NlNrMk1WMTNOZVBHcU9KTnFueDVkVm9rZFRnR2x3U1NfYVlfaHNfZHZhM3VCdXBpU1o?oc=5" target="_blank" rel="noopener nofollow">MLCC Contract Prices Set to Continue Rising in 1Q27 as Consumer Orders Decline and AI Supply Shortages Widen, Says TrendForce</a></td></tr><tr><td class="d">Mon, 30 Nov</td><td class="d">TrendForce</td><td><a href="https://news.google.com/rss/articles/CBMi5gFBVV95cUxQOVNscXppOVlJWGNLUHc3Tms4Uk9oNGZGOU16cDJNUjAwWjM3V0twQUtGYW5wVkhxaFV6ZXNMTVAzWjVlbi0wME10TE9hZGJDakI1dmtYS0NsV3E1TXJnbU1aZUVHMzlBQmhkWkx0MkdwNzF5SWstNzA2X0tzQVYtblRyODF6VzhqRXF0YUJQX0RfV09iMzFwcl84MUY3b19lZEM3TC04SjdVMzJGYUZXbkpUWWc2aFA1OXBPU1JlVGMwWnhwZWJpSWJ0TThjLXluMlBWQl9fMmJxY2pfYkxRSks1RjdhQQ?oc=5" target="_blank" rel="noopener nofollow">[News] Amazon Reportedly Pushes Direct AI Chip Sales to Rival NVIDIA; TSMC 3nm Capacity Could Pose a Challenge</a></td></tr><tr><td class="d">Fri, 27 Nov</td><td class="d">TrendForce</td><td><a href="https://news.google.com/rss/articles/CBMicEFVX3lxTE1tZVpaelZWSGxZX1JYM1llUzdKemowZVpWa0V6NTUwTUF6ZjdicVBMQjUyUEtqMDNvMWNQQ2VlMmNqVE5EM1NHNFpnZzlLTDBERDJpUU14TlNzVW02RHdtUFNOYVZuQ18xZzNaWTgyUGg?oc=5" target="_blank" rel="noopener nofollow">Limited Demand Visibility and Growing Supply Chain Caution Heighten Risk of DRAM Contract Price Declines in 2028, Says TrendForce</a></td></tr></tbody></table></div><p class="cap">출처 구글 뉴스 · 2026-12-03 기준. 뉴스는 이 글의 분석과 별개이며, 내용이 서로 다를 수 있다.</p></div><!--TOPICNEWS:END--><!--RELATED:BEGIN--><style id="relcss">.rel{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px 8px;margin:34px 0 10px}.rel h3{margin:0 0 10px;font-size:1.02rem}.rel p{margin:0 0 12px;font-size:.92rem;line-height:1.66}.rel a{font-weight:700}</style><div class="rel"><h3>같이 볼 것</h3><p><a href="samsung-long.html">삼성전자 27년</a> 같은 종목의 27년 궤적: 메모리 사이클 말고 무엇이 삼성전자를 움직였는지를 함께 본다.</p><p><a href="credit-spread.html">신용스프레드와 코스피</a> 2026년 7월에 채권시장은 거의 움직이지 않았다. 원인 후보를 좁히는 증거이지 확정하는 증거는 아니다.</p></div><!--RELATED:END--></div>
 <footer><p>본 자료는 정보 제공·교육 목적이며 투자 권유가 아니다.
 나는 투자 전문가가 아니며, 투자의 최종 판단과 책임은 투자자 본인에게 있다.</p></footer>
 
