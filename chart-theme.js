@@ -196,10 +196,21 @@ Wrapped.prototype = _C.prototype;
 Wrapped.__ct = 1;
 window.Chart = Wrapped;
 
-/* ① 선 끝에 마지막 값 ─ 축 눈금을 눈으로 세지 않게 한다 */
+/* ① 선 끝에 마지막 값 ─ 축 눈금을 눈으로 세지 않게 한다
+   ★ 2026-12-04 상수님 «관심종목이나 코스피 코스닥 등의 차트 끝의 숫자를 지워줘. 마우스 오버하면 나타나게»
+     → 숫자는 **차트 위에 마우스가 있을 때만** 그린다(터치는 누르면). 끝 점은 늘 그린다.
+       점은 실제 값 자리에 둔다 — 예전에는 숫자가 겹치지 않게 밀 때 점까지 같이 밀렸다. */
 try{
 _C.register({
   id: 'charttheme-endlabel',
+  afterEvent: function(ch, args){
+    try{
+      var t = args.event && args.event.type, h = !!ch.__ctHover;
+      if (t === 'mousemove' || t === 'touchstart' || t === 'touchmove' || t === 'click') h = true;
+      else if (t === 'mouseout') h = false;
+      if (h !== !!ch.__ctHover) { ch.__ctHover = h; args.changed = true; }
+    }catch(e){}
+  },
   afterDatasetsDraw: function(ch){
     try{
       if ((ch.config.type || 'line') !== 'line') return;
@@ -218,7 +229,7 @@ _C.register({
         if (el && !(isFinite(el.x) && isFinite(el.y))) el = null;
         var v = lastOf(d);
         if (!el || v === null) return;
-        put.push({y: el.y, x: el.x, v: v,
+        put.push({y: el.y, y0: el.y, x: el.x, v: v,
                   c: (typeof d.borderColor === 'string' ? d.borderColor : dim())});
       });
       if (!put.length || put.length > 4) return;   /* 다섯 개부터는 그게 더 안 읽힌다 */
@@ -230,10 +241,11 @@ _C.register({
       cx.font = '600 12px Inter,"Noto Sans KR",-apple-system,sans-serif';
       cx.textBaseline = 'middle';
       put.forEach(function(p){
+        cx.beginPath(); cx.arc(p.x, p.y0, 3, 0, 6.284);
+        cx.fillStyle = p.c; cx.fill();
+        if (!ch.__ctHover) return;                 /* 숫자는 마우스를 올렸을 때만 */
         var t = nfmt(p.v), w = cx.measureText(t).width;
         var x = Math.min(p.x + 9, area.right - w - 5);
-        cx.beginPath(); cx.arc(p.x, p.y, 3, 0, 6.284);
-        cx.fillStyle = p.c; cx.fill();
         cx.fillStyle = surf(); cx.globalAlpha = .88;
         cx.fillRect(x - 3, p.y - 8, w + 6, 16);
         cx.globalAlpha = 1;

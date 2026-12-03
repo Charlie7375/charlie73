@@ -1114,7 +1114,7 @@ window.__qbRegister=function(){echarts.registerTheme('charlie', {"color": ["#d21
 <!--SEARCH:BEGIN--><button class="srch-btn" type="button" aria-label="아카이브·원자료 검색 (단축키 /)" title="아카이브·원자료 검색 (/)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></button><script src="search.js?v=8509ea17c1" defer></script><!--SEARCH:END-->
 <script src="vendor/chart-4.4.1.umd.js"></script>
 <!-- CHARTTHEME:BEGIN -->
-<script src="chart-theme.js?v=f5d5e51a"></script>
+<script src="chart-theme.js?v=cf27e3aa"></script>
 <!-- CHARTTHEME:END -->
 <script>
 
@@ -1239,7 +1239,8 @@ window.__stRange=function(id,n,btn){
  els.forEach(function(e){var r=e.getBoundingClientRect();
    if(r.top<vh*0.95&&r.bottom>0) show(e);});
  setTimeout(function(){els.forEach(show);},1200);})();
-</script><!--TOCJS:BEGIN--><script>
+</script><button class="toggle" onclick="__toggleTheme()">&#9728;</button>
+<!--TOCJS:BEGIN--><script>
 /* 목차 클릭 보정 — 2026-08-24
    ⚠ 해시가 이미 그 값이면 브라우저가 클릭을 무시한다. 스크롤을 내린 뒤
      같은 항목을 다시 누르면 아무 일도 일어나지 않는다(실측으로 확인).
@@ -1266,5 +1267,4 @@ window.__stRange=function(id,n,btn){
     }
   });
 })();
-</script><!--TOCJS:END--><button class="toggle" onclick="__toggleTheme()">&#9728;</button>
-</body></html>
+</script><!--TOCJS:END--></body></html>
