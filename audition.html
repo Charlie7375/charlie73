@@ -541,53 +541,7 @@ html,body{overflow-x:hidden}
   html body .site-brand .feat{display:block;margin-left:0;font-size:.78em;margin-top:1px}
   html body .site-bar-in{padding:9px 14px 7px}
 }
-/* BAR:END */
-/* 장 머리 결론 — 2026-08-24. 훑는 사람이 처음 만나는 문단이다. */
-.pclaim{border-left:3px solid var(--accent);padding:2px 0 2px 15px;
- margin:18px 0 20px;text-align:left}
-.pclaim .h{font-size:.72rem;font-weight:800;letter-spacing:.05em;
- color:var(--accent);margin-bottom:5px}
-.pclaim p{margin:0;line-height:1.8;font-size:1.0rem}
-
-/* SEARCH:BEGIN */
-.srch-btn{position:fixed;top:auto;bottom:18px;right:68px;z-index:130;width:42px;height:42px;border-radius:50%;
-  background:var(--surface,#F6F7F9);border:1px solid var(--border,rgba(15,23,42,.12));color:var(--text,#0f172a);
-  cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;
-  box-shadow:0 2px 14px rgba(0,0,0,.10);transition:transform .12s,box-shadow .12s}
-.srch-btn:hover{transform:translateY(-2px);box-shadow:0 5px 18px rgba(0,0,0,.16)}
-.srch-btn:focus-visible,.srch-in:focus-visible,.srch-r a:focus-visible{outline:2px solid var(--accent,#2563eb);outline-offset:2px}
-.srch-bg{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.38);display:none}
-.srch-bg.on{display:block}
-.srch-box{position:fixed;z-index:201;top:72px;left:50%;transform:translateX(-50%);width:min(680px,calc(100vw - 24px));
-  max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);display:none;flex-direction:column;
-  background:var(--bg,#fff);color:var(--text,#0f172a);border:1px solid var(--border,rgba(15,23,42,.12));
-  border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.28);overflow:hidden}
-.srch-box.on{display:flex}
-.srch-top{display:flex;gap:8px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--border,rgba(15,23,42,.12))}
-.srch-in{flex:1;min-width:0;font:inherit;font-size:16px;padding:9px 11px;border-radius:9px;
-  border:1px solid var(--border,rgba(15,23,42,.12));background:var(--surface,#F6F7F9);color:var(--text,#0f172a)}
-.srch-x{font:inherit;font-size:13px;padding:8px 10px;border-radius:9px;border:0;background:none;color:var(--text2,#6e6e73);cursor:pointer}
-.srch-meta{padding:8px 16px 0;font-size:12.5px;color:var(--text2,#6e6e73)}
-.srch-r{list-style:none;margin:0;padding:6px 8px 12px;overflow-y:auto;overscroll-behavior:contain}
-.srch-r li{margin:0}
-.srch-r a{display:block;padding:10px 10px;border-radius:9px;color:inherit;text-decoration:none}
-.srch-r a:hover,.srch-r a.cur{background:var(--surface,#F6F7F9)}
-.srch-k{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:1px 6px;border-radius:5px;
-  margin-right:6px;vertical-align:1px;border:1px solid var(--border,rgba(15,23,42,.12));color:var(--text2,#6e6e73)}
-.srch-t{font-weight:700;font-size:14.5px;line-height:1.4}
-.srch-h{font-size:13px;color:var(--text2,#6e6e73);margin-top:2px;line-height:1.4}
-.srch-s{font-size:13px;line-height:1.55;margin-top:4px;color:var(--text,#0f172a);opacity:.86}
-.srch-s mark,.srch-h mark,.srch-t mark{background:rgba(37,99,235,.18);color:inherit;border-radius:3px;padding:0 1px}
-/* 상단 메뉴 «검색» — 드롭다운 버튼(.site-group>button)과 같은 글자로.
-   ⚠ site-group 이 아니라 site-srch 로 감싼다 — 상단바 토글 JS 가 site-group 마다 버튼을 찾다 오류가 났다(2026-10-06). */
-html body .site-srch{position:relative;display:flex;align-items:center}
-html body .site-srch>a.srch-nav{display:flex;align-items:center;font-size:13px;font-weight:600;letter-spacing:-.01em;
-  line-height:normal;color:var(--text-secondary,#475569);padding:8px 12px;border-radius:9px;text-decoration:none}
-html body .site-srch>a.srch-nav:hover{color:var(--text);background:color-mix(in srgb,var(--text) 6%,transparent)}
-@media(max-width:760px){.srch-box{top:12px} html body .site-srch>a.srch-nav{padding:8px 8px;font-size:12px}}
-@media(prefers-reduced-motion:reduce){.srch-btn:hover{transform:none}}
-/* SEARCH:END */
-/*TOCCSS:BEGIN*/
+/* BAR:END *//*TOCCSS:BEGIN*/
 /* 글머리 목차 — 2026-08-24. 본문보다 작고 조용하게. 읽기 전에 지도를 준다. */
 
 /* ⚠⚠ 2026-08-24 상수님 «목차를 눌렀을 때 보이는 글이 매칭이 안돼».
@@ -607,7 +561,14 @@ h2[id],h3[id],[id]:target{scroll-margin-top:92px}
 .ptoc a{color:var(--text);text-decoration:none;border-bottom:1px solid transparent}
 .ptoc a:hover{border-bottom-color:var(--text-secondary)}
 @media(min-width:900px){.ptoc ol{columns:2;column-gap:30px}.ptoc li{break-inside:avoid}}
-/*TOCCSS:END*//* PAPER:BEGIN */
+/*TOCCSS:END*/
+/* 장 머리 결론 — 2026-08-24. 훑는 사람이 처음 만나는 문단이다. */
+.pclaim{border-left:3px solid var(--accent);padding:2px 0 2px 15px;
+ margin:18px 0 20px;text-align:left}
+.pclaim .h{font-size:.72rem;font-weight:800;letter-spacing:.05em;
+ color:var(--accent);margin-bottom:5px}
+.pclaim p{margin:0;line-height:1.8;font-size:1.0rem}
+/* PAPER:BEGIN */
 /* ── 논문 판형 ─────────────────────────────────────────────── */
 
 :root{
@@ -935,7 +896,46 @@ html body > footer{max-width:calc(var(--w-col) - 64px);width:calc(100% - 64px);
   .paper table{font-size:12.5px}
   .paper p.note{padding-left:11px}
 }
-/* PAPER:END */</style><link rel="stylesheet" href="vendor/fonts.css"><!-- NOINDEX:BEGIN --><meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate"><meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet"><meta name="googlebot-news" content="noindex"><meta name="bingbot" content="noindex, nofollow, noarchive"><meta name="Yeti" content="noindex, nofollow"><meta name="Daumoa" content="noindex, nofollow"><meta name="naverbot" content="noindex, nofollow"><!-- NOINDEX:END --></head><body>
+/* PAPER:END */
+/* SEARCH:BEGIN */
+.srch-btn{position:fixed;top:auto;bottom:18px;right:68px;z-index:130;width:42px;height:42px;border-radius:50%;
+  background:var(--surface,#F6F7F9);border:1px solid var(--border,rgba(15,23,42,.12));color:var(--text,#0f172a);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;
+  box-shadow:0 2px 14px rgba(0,0,0,.10);transition:transform .12s,box-shadow .12s}
+.srch-btn:hover{transform:translateY(-2px);box-shadow:0 5px 18px rgba(0,0,0,.16)}
+.srch-btn:focus-visible,.srch-in:focus-visible,.srch-r a:focus-visible{outline:2px solid var(--accent,#2563eb);outline-offset:2px}
+.srch-bg{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.38);display:none}
+.srch-bg.on{display:block}
+.srch-box{position:fixed;z-index:201;top:72px;left:50%;transform:translateX(-50%);width:min(680px,calc(100vw - 24px));
+  max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);display:none;flex-direction:column;
+  background:var(--bg,#fff);color:var(--text,#0f172a);border:1px solid var(--border,rgba(15,23,42,.12));
+  border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.28);overflow:hidden}
+.srch-box.on{display:flex}
+.srch-top{display:flex;gap:8px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--border,rgba(15,23,42,.12))}
+.srch-in{flex:1;min-width:0;font:inherit;font-size:16px;padding:9px 11px;border-radius:9px;
+  border:1px solid var(--border,rgba(15,23,42,.12));background:var(--surface,#F6F7F9);color:var(--text,#0f172a)}
+.srch-x{font:inherit;font-size:13px;padding:8px 10px;border-radius:9px;border:0;background:none;color:var(--text2,#6e6e73);cursor:pointer}
+.srch-meta{padding:8px 16px 0;font-size:12.5px;color:var(--text2,#6e6e73)}
+.srch-r{list-style:none;margin:0;padding:6px 8px 12px;overflow-y:auto;overscroll-behavior:contain}
+.srch-r li{margin:0}
+.srch-r a{display:block;padding:10px 10px;border-radius:9px;color:inherit;text-decoration:none}
+.srch-r a:hover,.srch-r a.cur{background:var(--surface,#F6F7F9)}
+.srch-k{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:1px 6px;border-radius:5px;
+  margin-right:6px;vertical-align:1px;border:1px solid var(--border,rgba(15,23,42,.12));color:var(--text2,#6e6e73)}
+.srch-t{font-weight:700;font-size:14.5px;line-height:1.4}
+.srch-h{font-size:13px;color:var(--text2,#6e6e73);margin-top:2px;line-height:1.4}
+.srch-s{font-size:13px;line-height:1.55;margin-top:4px;color:var(--text,#0f172a);opacity:.86}
+.srch-s mark,.srch-h mark,.srch-t mark{background:rgba(37,99,235,.18);color:inherit;border-radius:3px;padding:0 1px}
+/* 상단 메뉴 «검색» — 드롭다운 버튼(.site-group>button)과 같은 글자로.
+   ⚠ site-group 이 아니라 site-srch 로 감싼다 — 상단바 토글 JS 가 site-group 마다 버튼을 찾다 오류가 났다(2026-10-06). */
+html body .site-srch{position:relative;display:flex;align-items:center}
+html body .site-srch>a.srch-nav{display:flex;align-items:center;font-size:13px;font-weight:600;letter-spacing:-.01em;
+  line-height:normal;color:var(--text-secondary,#475569);padding:8px 12px;border-radius:9px;text-decoration:none}
+html body .site-srch>a.srch-nav:hover{color:var(--text);background:color-mix(in srgb,var(--text) 6%,transparent)}
+@media(max-width:760px){.srch-box{top:12px} html body .site-srch>a.srch-nav{padding:8px 8px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.srch-btn:hover{transform:none}}
+/* SEARCH:END */
+</style><link rel="stylesheet" href="vendor/fonts.css"><!-- NOINDEX:BEGIN --><meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate"><meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet"><meta name="googlebot-news" content="noindex"><meta name="bingbot" content="noindex, nofollow, noarchive"><meta name="Yeti" content="noindex, nofollow"><meta name="Daumoa" content="noindex, nofollow"><meta name="naverbot" content="noindex, nofollow"><!-- NOINDEX:END --></head><body>
 <div class="site-bar"><div class="site-bar-in">
   <a class="site-brand" href="index.html">찰리의 시투 추종<span class="feat">feat. 이야기꾼</span></a>
   <nav class="site-nav"><!-- NAV:BEGIN --><div class="site-group"><button class="here" type="button">오늘의 시장 <span class="cv">▼</span></button><div class="site-dd"><span class="nav-h">매일 갱신</span><a href="kospi-skhynix.html">코스피</a><a href="kosdaq.html">코스닥</a><a href="sp500.html">S&P 500</a><a href="nasdaq.html">나스닥</a><a href="sentiment-daily.html">투자심리 3종</a><a href="bottom-watch.html">바닥 추적</a><a href="bottom-top.html">바닥·천장 추적 분석</a><a href="breadth-rs.html">52주 신고가와 상대강도</a><a class="here" href="audition.html">오디션 피라미딩</a><a href="supply.html">투자자 수급</a><a href="minervini-x.html">마크 미너비니 X 추적</a><a href="experts.html">전문가 의견 추적</a></div></div><div class="site-group"><button class="" type="button">판단 <span class="cv">▼</span></button><div class="site-dd"><span class="nav-h">주 1회</span><a href="jeonjo.html">중공황 전조현상</a><a href="macro-timeline.html">거시 이벤트 연대기</a><a href="supply-analysis.html">수급 심층 분석</a><a href="foreign-share.html">외국인 비중</a></div></div><div class="site-group"><button class="" type="button">관심종목 <span class="cv">▼</span></button><div class="site-dd"><span class="nav-h">매일 갱신</span><a href="stock-samsung.html">삼성전자</a><a href="stock-skhynix.html">SK하이닉스</a><a href="stock-wonik-ips.html">원익IPS</a><a href="stock-hanmi-semi.html">한미반도체</a><a href="stock-isu-petasys.html">이수페타시스</a><a href="stock-samsung-electro.html">삼성전기</a><a href="stock-psk-holdings.html">피에스케이홀딩스</a><a href="stock-samsung-sdi.html">삼성SDI</a><a href="stock-hyundai-motor.html">현대차</a><a href="stock-apr.html">에이피알</a><a href="stock-samyang.html">삼양식품</a><a href="stock-doosan-enerbility.html">두산에너빌리티</a><a href="stock-hd-hyundai-elec.html">HD현대일렉트릭</a><a href="stock-hive.html">하이브</a><a href="stock-sk-telecom.html">SK텔레콤</a><a href="stock-lig-defense.html">LIG디펜스앤에어로</a><a href="stock-nhn.html">NHN</a><a href="stock-kolmar.html">한국콜마</a><a href="stock-cosmax.html">코스맥스</a><a href="stock-pharmaresearch.html">파마리서치</a><a href="stock-jyp.html">JYP Ent.</a><a href="stock-sm-ent.html">에스엠</a><a href="stock-yg-ent.html">와이지엔터테인먼트</a></div></div><div class="site-group"><button class="" type="button">방법론 <span class="cv">▼</span></button><div class="site-dd"><span class="nav-h">갱신 없음</span><a href="methodology.html">이야기꾼의 방법론</a><a href="minervini.html">마크 미너비니의 방법론</a><a href="marks.html">하워드 막스의 방법론</a><a href="marks-glossary.html">사이클 용어사전</a><a href="masters.html">대가의 투자법</a><a href="psychology.html">투자심리</a><a href="cycle-rope.html">사이클과 규칙</a></div></div><div class="site-group"><button class="" type="button">아카이브 <span class="cv">▼</span></button><div class="site-dd"><span class="nav-h">갱신 없음</span><span class="nav-h sub">시장 국면</span><a href="stabilization-fund.html">증안펀드와 코스피</a><a href="kosdaq-seasonality.html">해와 달의 코스닥</a><a href="kospi-bottom.html">코스피 바닥 판별</a><a href="sp500-ftd.html">S&P 500 팔로스루 데이</a><a href="kospi-ftd.html">팔로스루 데이</a><a href="kospi-panics.html">코스피 역대 공황</a><a href="rally-angle.html">상승 각도</a><a href="kospi-seasonality-down.html">해와 달의 코스피 · 역편</a><a href="kospi-drivers.html">코스피 선행 변수</a><a href="kospi-seasonality.html">해와 달의 코스피</a><a href="breadth-concentration.html">신고가 쏠림</a><a href="kospi-analog.html">닮은 과거</a><a href="audition-history.html">오디션 히스토리</a><a href="disparity-archive.html">두 버블의 이격도</a><a href="stage-analysis.html">와인스타인 스테이지</a><a href="kospi-dotcom-1998-2000.html">코스피 닷컴 랠리</a><span class="nav-h sub">금리와 통화</span><a href="rate-crash-inflation-2.html">인플레 시대 공황 2</a><a href="rate-crash-inflation.html">인플레 시대 금리-공황</a><a href="us10y-breakouts.html">미 10년물 금리 전고점 돌파</a><a href="us-panic-rates.html">미국 공황과 미 10년물 금리</a><a href="rate-crash-primer.html">금리-공황 프로세스 읽기</a><a href="nikkei-rates.html">닛케이와 미국 금리</a><a href="kospi-spx-gap.html">코스피와 S&P 500</a><a href="rate-crash-process.html">금리-공황 프로세스</a><a href="gold-rates.html">금리와 금값</a><a href="treasury-trust.html">미국 국채 바이백</a><a href="inflation-playbook.html">인플레 시대의 자산</a><a href="rates-century.html">미국 금리 100년</a><a href="liquidity.html">미국 유동성</a><a href="fed-kospi.html">연준 기준금리와 코스피</a><a href="rates-101.html">금리 기초</a><a href="rates-crashes.html">금리 5%와 공황</a><a href="dollar-kospi.html">달러와 코스피</a><span class="nav-h sub">경기와 수출</span><a href="china-import-prices.html">중국산 수입물가와 주가</a><a href="jp-cci-kospi.html">일본 소비심리와 코스피</a><a href="us-elections.html">미국 선거와 증시</a><a href="export-kospi.html">수출과 코스피</a><a href="cli-kospi.html">OECD CLI 와 코스피</a><a href="ism-kospi.html">ISM 과 코스피</a><a href="jeoji-kospi.html">제오지산수</a><span class="nav-h sub">신용과 청산</span><a href="credit-lag.html">미 은행 대출 태도와 가산금리</a><a href="us-credit-spread.html">미국 신용스프레드</a><a href="deleveraging.html">강제청산</a><a href="credit-spread.html">신용스프레드와 코스피</a><a href="sentiment.html">빚과 현금</a><span class="nav-h sub">수급과 폭락</span><a href="flow-quadrant.html">개인 수급 사분면</a><a href="foreign-flow.html">외국인 수급</a><a href="flow-extremes.html">개인과 외국인의 대량 매매</a><a href="flow-crashes.html">폭락의 구조</a><span class="nav-h sub">개별 종목</span><a href="memory-price.html">D램 가격과 삼성전자</a><a href="leadlag.html">하이닉스의 선행과 후행</a><a href="samsung-long.html">삼성전자 27년</a></div></div><div class="site-group"><button class="" type="button">원자료 <span class="cv">▼</span></button><div class="site-dd"><span class="nav-h">매일 갱신</span><a href="data.html">전체 155계열</a><a href="data-kr-market.html">한국 시장</a><a href="data-kr-flow.html">한국 수급·심리</a><a href="data-kr-rates.html">한국 금리</a><a href="data-us-market.html">미국 시장</a><a href="data-us-rates.html">미국 금리</a><a href="data-us-liq.html">미국 유동성</a><a href="data-fx.html">환율·원자재·암호</a><a href="data-macro.html">재정·거시</a><a href="data-world.html">세계 증시</a></div></div><div class="site-srch"><a class="srch-nav" href="#search" role="button">검색</a></div><!-- NAV:END --></nav>
@@ -1484,7 +1484,7 @@ new Chart(document.getElementById('wc'),{type:'line',
 <p>하락장 편향에 주의하세요. 지금처럼 대다수가 빠지는 국면에서는 덜 빠진 종목·방어주가 상위에 올라온다. 진짜 주도주라면 상승률과 함께 240일선 위, 고점 대비 0%에 근접, 거래량비 1 이상이 같이 나와야 한다. 3가지가 안 맞으면 주도주가 아니라 피난처일 가능성이 크다.</p>
 </div>
 
-<div class="wrap"><!--TOPICNEWS:BEGIN--><style id="tnewscss">.tnews{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px 10px;margin:34px 0 10px}.tnews h3{margin:0 0 10px;font-size:1.02rem}.tnews table{width:100%;border-collapse:collapse;font-size:.9rem}.tnews td{padding:5px 8px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5}.tnews td.d{white-space:nowrap;color:var(--text-secondary)}.tnews p.cap{margin:10px 0 8px;font-size:.8rem;color:var(--text-secondary);line-height:1.6}</style><div class="tnews"><h3>관련 뉴스</h3><p class="cap">제목에 검색어가 실제로 들어간 기사만 골랐다. 제목을 누르면 원문으로 간다.</p><p class="cap">국내: 「코스피 주도주」 로 찾았다.</p><div class="tblwrap"><table><tbody><tr><td class="d">Tue, 01 Dec</td><td class="d">매일경제</td><td><a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE93QmtpZXFPamhrUXdSRXN6elU1YS1kUWM3WUlfanl0SFpnTUdnemJCWTU2M2FtWkhITUxmUGZWUHhvSjdXQjlyRnhCa2F2QW8yaHc?oc=5" target="_blank" rel="noopener nofollow">“내년 코스피 8500까지 열려 있다”…하나증권이 꼽은 증시 주도주는</a></td></tr><tr><td class="d">Wed, 02 Dec</td><td class="d">아시아경제</td><td><a href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE0xaktmOE4xMHN4dFBHck9xM2xUMGV6YVBNbkpqUWZjS01LNFlKT2c1SElzNGFDcTRhSTM1R3VqTmpxUTlzWEdiUjgxZjRPSFZfVzJCc09TX20yZExOZ1kxeA?oc=5" target="_blank" rel="noopener nofollow">코스피 5,300선 탈환 시도…김호영 대표와 살펴보는 12월 핵심 주도주는?</a></td></tr><tr><td class="d">Sat, 28 Nov</td><td class="d">뉴스웨이</td><td><a href="https://news.google.com/rss/articles/CBMiakFVX3lxTE1tcmtQRUJvc2hqazBtbWxUUGNrMFZaRHJTWHd4YWk1d0NoeEF2TkdNOVpyVEVVcVpTX3ByWkFJblFnSUphOXhwZFF6ZHFGRFN6T2tWOFNjUDdBWTgwTS1HaEptQnh4M2xJZ2c?oc=5" target="_blank" rel="noopener nofollow">코스피 반등해도 주도주는 바뀐다···내년 주목할 4개 업종은</a></td></tr><tr><td class="d">Mon, 30 Nov</td><td class="d">머니터링</td><td><a href="https://news.google.com/rss/articles/CBMiTkFVX3lxTE5DMW15cC00NVlGbXo2OUY3eFJ5WW5ZaWVwYmlZVnhDQzVpNUtTMDgxUmV5cGxrTUhBYV9oQXVUU2VWVzRweUI0b29VZFpHQQ?oc=5" target="_blank" rel="noopener nofollow">코스피 피지컬 AI와 바이오 차기 주도주 부상</a></td></tr><tr><td class="d">Tue, 01 Dec</td><td class="d">아시아에이</td><td><a href="https://news.google.com/rss/articles/CBMiakFVX3lxTE5vOE9PektZVEYzRGhBa3FvZUpqYlB6Y0dqRjE3Xzg1MjNjbllvYV9yQXN3WWlJb3NPYXpESE9FV3NNUjVNbkN4bjQ5MlZLRUxwWnhtbGx0NE8xdXJaclZRZVdCYnN4S0RmTUHSAW5BVV95cUxOWmp5akhBX2hacVlOYjdmQnZidDh0Q3hEVU9NT1k2MWl3OENsTm16VXdLS1Rwc2duVzV6UmZaMEQ1VGhQd2hWZFg5aEszZ3lqd0JCdHgxbWNBT3RnMS1QSGg1dHR2TFhERHJIdktTdw?oc=5" target="_blank" rel="noopener nofollow">[12월 증시 프리뷰] 바닥 다지기 시작하나...반도체 대신 새 주도주 찾기</a></td></tr><tr><td class="d">Fri, 13 Nov</td><td class="d">더구루</td><td><a href="https://news.google.com/rss/articles/CBMiY0FVX3lxTE1yYV9YWFBrU1B1YW5nTDVVdG85aHZSWnFUdUs1WVduTzhFMUZKNzNHdXQ3aGMyN05PQlMxU2RadWFNVWg5YTFlandUNDgtOGYzQ0xDbnJIaVNTVWFIdmtVcjh6MA?oc=5" target="_blank" rel="noopener nofollow">[판도] "지금은 풀베팅"…코스피 7500 간다, 반도체 다음 주도주는? (박세익 전무)</a></td></tr></tbody></table></div><p class="cap">출처 구글 뉴스 · 2026-12-04 기준. 뉴스는 이 글의 분석과 별개이며, 내용이 서로 다를 수 있다.</p></div><!--TOPICNEWS:END--><!--RELATED:BEGIN--><style id="relcss">.rel{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px 8px;margin:34px 0 10px}.rel h3{margin:0 0 10px;font-size:1.02rem}.rel p{margin:0 0 12px;font-size:.92rem;line-height:1.66}.rel a{font-weight:700}</style><div class="rel"><h3>같이 볼 것</h3><p><a href="methodology.html">이야기꾼의 방법론</a> 이 화면이 실행하는 절차의 원문이다. 왜 후보를 좁히고 왜 계단식으로 비중을 올리는지가 거기에 있다.</p><p><a href="breadth-rs.html">52주 신고가·상대강도</a> 오디션 후보를 매일 거르는 1차 필터가 그 페이지이다.</p><p><a href="breadth-concentration.html">신고가 쏠림</a> 후보 폭이 '몇 개 남았나'를 집계하면, 쏠림배수는 '남은 것이 얼마나 큰 종목인가'를 측정한다. 같은 압축을 두 각도에서 본다.</p><p><a href="audition-history.html">오디션 히스토리</a> 지금 순위표를 읽는 법의 교본: 지난 랠리에서 주도주가 어떻게 교체되고 어떻게 끝났는지의 복기이다.</p></div><!--RELATED:END--></div>
+<div class="wrap"><!--TOPICNEWS:BEGIN--><style id="tnewscss">.tnews{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px 10px;margin:34px 0 10px}.tnews h3{margin:0 0 10px;font-size:1.02rem}.tnews table{width:100%;border-collapse:collapse;font-size:.9rem}.tnews td{padding:5px 8px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5}.tnews td.d{white-space:nowrap;color:var(--text-secondary)}.tnews p.cap{margin:10px 0 8px;font-size:.8rem;color:var(--text-secondary);line-height:1.6}</style><div class="tnews"><h3>관련 뉴스</h3><p class="cap">제목에 검색어가 실제로 들어간 기사만 골랐다. 제목을 누르면 원문으로 간다.</p><p class="cap">국내: 「코스피 주도주」 로 찾았다.</p><div class="tblwrap"><table><tbody><tr><td class="d">Tue, 01 Dec</td><td class="d">매일경제</td><td><a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE93QmtpZXFPamhrUXdSRXN6elU1YS1kUWM3WUlfanl0SFpnTUdnemJCWTU2M2FtWkhITUxmUGZWUHhvSjdXQjlyRnhCa2F2QW8yaHc?oc=5" target="_blank" rel="noopener nofollow">“내년 코스피 8500까지 열려 있다”…하나증권이 꼽은 증시 주도주는</a></td></tr><tr><td class="d">Wed, 02 Dec</td><td class="d">아시아경제</td><td><a href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE0xaktmOE4xMHN4dFBHck9xM2xUMGV6YVBNbkpqUWZjS01LNFlKT2c1SElzNGFDcTRhSTM1R3VqTmpxUTlzWEdiUjgxZjRPSFZfVzJCc09TX20yZExOZ1kxeA?oc=5" target="_blank" rel="noopener nofollow">코스피 5,300선 탈환 시도…김호영 대표와 살펴보는 12월 핵심 주도주는?</a></td></tr><tr><td class="d">Sat, 28 Nov</td><td class="d">뉴스웨이</td><td><a href="https://news.google.com/rss/articles/CBMiakFVX3lxTE1tcmtQRUJvc2hqazBtbWxUUGNrMFZaRHJTWHd4YWk1d0NoeEF2TkdNOVpyVEVVcVpTX3ByWkFJblFnSUphOXhwZFF6ZHFGRFN6T2tWOFNjUDdBWTgwTS1HaEptQnh4M2xJZ2c?oc=5" target="_blank" rel="noopener nofollow">코스피 반등해도 주도주는 바뀐다···내년 주목할 4개 업종은</a></td></tr><tr><td class="d">Mon, 30 Nov</td><td class="d">머니터링</td><td><a href="https://news.google.com/rss/articles/CBMiTkFVX3lxTE5DMW15cC00NVlGbXo2OUY3eFJ5WW5ZaWVwYmlZVnhDQzVpNUtTMDgxUmV5cGxrTUhBYV9oQXVUU2VWVzRweUI0b29VZFpHQQ?oc=5" target="_blank" rel="noopener nofollow">코스피 피지컬 AI와 바이오 차기 주도주 부상</a></td></tr><tr><td class="d">Thu, 05 Mar</td><td class="d">네이버페이 머니스토리</td><td><a href="https://news.google.com/rss/articles/CBMiWEFVX3lxTE92NXotYkFnSHE2OUVzUDc0YVJ6Ymt6MjNOU2ZxZm1YUEd2c1J6dU9SdUI4cC1oMGNUSHhVSWtzeVBnOENCZWZDWmxOQnMzcnRJUVJSZXh4RkE?oc=5" target="_blank" rel="noopener nofollow">6,000 시대 맞이한 코스피, 전문가들이 꼽은 넥스트 주도주는?</a></td></tr><tr><td class="d">Mon, 19 Oct</td><td class="d">YTN</td><td><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE0xTkpYVU9VR25KVThSbzNfaW5teXpxaHd5bWtWYmwxaWI1bTFUbGFtbXhBOEpadHMzOG16NXhvRWt6Zm1mY0RNZDMyU3BwNHQ4SzNsMi14T0RLMThoSkE?oc=5" target="_blank" rel="noopener nofollow">코스피 진짜 바닥은 어디?...폭락장에도 주도주 모아가라는 이유 [몇층이세요]</a></td></tr></tbody></table></div><p class="cap">출처 구글 뉴스 · 2026-12-04 기준. 뉴스는 이 글의 분석과 별개이며, 내용이 서로 다를 수 있다.</p></div><!--TOPICNEWS:END--><!--RELATED:BEGIN--><style id="relcss">.rel{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px 8px;margin:34px 0 10px}.rel h3{margin:0 0 10px;font-size:1.02rem}.rel p{margin:0 0 12px;font-size:.92rem;line-height:1.66}.rel a{font-weight:700}</style><div class="rel"><h3>같이 볼 것</h3><p><a href="methodology.html">이야기꾼의 방법론</a> 이 화면이 실행하는 절차의 원문이다. 왜 후보를 좁히고 왜 계단식으로 비중을 올리는지가 거기에 있다.</p><p><a href="breadth-rs.html">52주 신고가·상대강도</a> 오디션 후보를 매일 거르는 1차 필터가 그 페이지이다.</p><p><a href="breadth-concentration.html">신고가 쏠림</a> 후보 폭이 '몇 개 남았나'를 집계하면, 쏠림배수는 '남은 것이 얼마나 큰 종목인가'를 측정한다. 같은 압축을 두 각도에서 본다.</p><p><a href="audition-history.html">오디션 히스토리</a> 지금 순위표를 읽는 법의 교본: 지난 랠리에서 주도주가 어떻게 교체되고 어떻게 끝났는지의 복기이다.</p></div><!--RELATED:END--></div>
 <footer><p>본 자료는 정보 제공·교육 목적이며 투자 권유가 아니다. 투자의 최종 판단과 책임은 투자자 본인에게 있다. · 방법론: 이야기꾼 시나리오투자법(3MC 오디션 피라미딩) · 데이터: KRX Open API 코스피·코스닥 전종목 일별매매정보(이력) · 한국투자증권 Open API(당일 확정 종가 · PBR · 투자자별 매매동향 · 종목 마스터의 지수업종) · DART Open API 재무지표. 기준일이 휴장이면 직전 거래일로 자동 보정된다. 종목 마스터는 2026-12-03 판이고 자동 갱신되지 않는다.</p></footer>
 </div>
 <script>
@@ -1500,6 +1500,7 @@ new Chart(document.getElementById('wc'),{type:'line',
   var GI=403, LI=RD.length-1;
   var THN=["보험", "2024 신규 상장주", "전력기기", "AI 데이터센터✦", "북한전력설비", "그린홈", "스마트공장", "스마트그리드", "전기차", "전자태그", "초전도체", "태양광발전", "한국판뉴딜", "수소차", "광통신", "구리", "전선업체", "하이브리드카", "해저터널", "증권", "수소에너지", "2019 신규 상장주", "UAM", "방위산업", "우주(위성,발사체)", "2023 신규 상장주", "CXL", "AI 반도체✦", "2018 신규 상장주", "mRNA(메신저리보핵산)", "바이오", "LED", "MLCC", "PCB", "갤럭시부품", "무선충전", "스마트폰", "아이폰", "온디바이스AI", "유리기판", "전장(전자장비)", "태블릿PC", "폴더블폰", "한미FTA수혜", "창업투자", "지주", "5G", "통신장비", "2차전지(소재,부품,장비)", "전고체배터리", "기계", "복합화력발전", "셰일가스", "수자원", "원자력", "원자력발전소 해체", "폐배터리", "풍력발전", "핵융합에너지", "2021 신규 상장주", "원격의료", "반도체/반도체장비", "사물인터넷", "비만치료제", "제약", "조선기자재", "뇌질환", "면역항암제", "석유화학", "폴리실리콘", "지능형교통시스템", "클라우드컴퓨팅", "2022 신규 상장주", "신약개발", "자동차경량화", "포장용기", "3D낸드", "HBM", "SSD", "AMOLED", "LED장비", "OLED", "TFT-LCD 장비", "로봇", "GTX(수도권 광역급행철도)", "남북경협", "철도", "바이오시밀러", "일본수출규제 국산화", "건설사", "도시재생사업", "히든챔피언", "스마트카", "자율주행차", "카메라모듈/부품", "태양전지", "플렉서블 디스플레이", "반도체재료", "이산화탄소배출권", "시스템반도체", "섬유/의류", "자원개발", "P2E", "게임", "빅데이터", "재택근무", "ESS", "차량용 블랙박스", "바이오가스플랜트", "LNG", "조선", "핀테크", "3D프린터", "SI", "블록체인", "LPG", "정유", "TFT-LCD 부품", "전기차충전소", "제습기", "가스하이드레이트", "지진", "그래핀", "건설기계", "T-50고등훈련기", "보안(물리)", "철강금속", "자동차부품", "근거리통신망", "비철금속", "환율하락 수혜주", "배터리", "메르스바이러스", "위탁생산(CMO, CDMO)", "2020 신규 상장주", "북한광물자원개발", "상사", "중고차 및 렌터카", "호텔", "건자재", "건축/인테리어", "페인트", "2차전지(생산)", "리비안 관련주", "전기자전거", "인터넷서비스", "금", "탄소나노튜브", "홈네트워크", "해운", "닭고기", "화학섬유", "타이어", "LCD", "니켈", "대체에너지", "선크림", "중국긴축완화 수혜", "탈모", "화장품", "2차전지(LEP,리튬인산철)", "보안(정보)", "AR,VR", "공기청정기", "음식료", "의료기기", "항공", "SI, AI, ASF, 광우병", "피부미용기기", "코로나19(백신/치료제)", "유전자치료제", "지카바이러스", "코로나19 진단키트", "희귀금속", "모바일이코노미", "백신여권", "통신사", "은행", "NFT", "메타버스", "웹툰", "타미플루", "엔터테인먼트", "콘덴서", "시멘트", "모빌리티/판매업체", "백화점/홈쇼핑/편의점", "수산", "종합물류업체", "강관업체", "가상화폐", "공작기계", "내비게이션", "도시가스", "미디어", "전자상거래", "케이블TV", "콘텐츠", "디지털음원", "건강기능식품", "줄기세포", "광고", "면세점 관련주", "가정간편식", "라면", "골프용품/의류", "드론", "스포츠행사 수혜", "여름", "일본불매운동 수혜", "주류판매", "리츠", "사료", "제당", "보톡스", "제대혈", "코로나19(혈장치료)", "미세먼지", "환경", "카지노", "IPTV", "식자재/급식", "고령화사회", "치과의료"], THM={"085620":[0],"062040":[1,2,3],"267260":[4,2,3],"010120":[5,4,6,7,8,2,9,10,11,12,3],"298040":[4,13,2,12,3],"006260":[14,15,4,8,16,17,18,3],"006800":[19],"336260":[20,13,12],"272210":[21,22,23,24],"001440":[4,16,3],"440110":[25,26,27,3],"226950":[28,29,30],"009150":[31,32,33,34,35,36,37,38,39,40,41,42,43,27,3],"100790":[21,44],"000150":[45],"218410":[46,14,47],"078600":[48,32,49,11],"034020":[50,51,4,52,53,54,55,56,57,58],"000500":[4,16,3],"347700":[59,60],"103590":[4,7,2,3],"131970":[61,62],"052690":[54,55],"229640":[16,3],"000250":[63,64],"071970":[65],"298380":[28,66,67,30],"010060":[68,11,69],"322000":[21,11,12],"353200":[33,38,27,3],"034730":[70,71],"310210":[72,73],"000880":[24,45],"004800":[68,74,11,75],"007660":[46,33,34,24,47],"082740":[65],"032500":[46,14,47,12],"000660":[76,26,77,78,61,37,38,27,3],"071050":[19,45],"036930":[79,80,81,82,61,39,11],"141080":[67,73],"083650":[50,51,52,54,55],"347850":[1,63,73],"277810":[59,83],"064350":[84,85,23,13,24,86],"032830":[0],"031980":[76,77,61,27,3],"079550":[22,23,24],"009830":[5,87,68,13,88,11,69,12],"000720":[89,85,90,52],"281820":[76,77,27,3],"098460":[83,61,38,91,27,3],"084370":[76,61],"011070":[46,31,92,36,37,39,93,94],"095610":[76,61,11,95,96],"006360":[89,90],"093370":[48,76,97,98,88],"420770":[25],"080220":[36,38,27,3],"067310":[78,61,99],"028260":[89,100,101,45],"181710":[102,103,104,105,71],"042700":[77,80,61,99,39,27,3],"475150":[106],"000990":[61,92,99,107],"047040":[84,89,90,108],"058470":[61,99,38,27,3],"089030":[76,77,61,91,27,3],"042660":[109,52,110],"454910":[83],"240810":[76,79,61,99],"039490":[19,111],"222800":[76,33,38,27,3],"095340":[61,39,91],"319660":[76,61],"032820":[112,83,54,55],"018260":[113,114,71,12],"078930":[115,68,101,116,45],"011790":[48,117,68,39,42],"016360":[19],"066570":[31,81,118,119,43],"060370":[120,121,18],"005290":[117,122,97,88,96],"267270":[123],"003530":[19],"064760":[122,97,11],"319400":[113,6],"012450":[124,22,122,83,23,125,24],"112610":[57,12],"097230":[84,110],"001430":[126],"087010":[66,63,64],"039030":[77,80,61,99,39,91,27,3],"131290":[31,61],"018880":[127,8,43],"005930":[76,26,77,31,81,78,34,128,61,37,38,41,42,96,12,43,27,3],"003540":[19],"103140":[15,23,129,130],"005070":[48,32],"010140":[109,52,110],"082920":[131,7,12],"009420":[132,67,87,133],"204270":[134,34,36],"056190":[79,81,82,61,6],"178320":[46,106,61,36,12],"047810":[124,22,23,24],"003670":[48,135,8,126],"403870":[72,61,38,27,3],"001740":[136,101,118,137,138],"437730":[1,83,127],"002380":[139,140,5,68,74,141],"005940":[19],"089970":[28,61],"001720":[19],"006400":[142,79,106,81,82,143,131,36,37,49,8,41,12,43],"263750":[103],"009540":[109,50,23,52,110],"088350":[0],"196170":[30,87],"307950":[21,113],"204320":[143,92,127,93,144,8],"023590":[113,145,71],"010130":[48,15,146,129,126,130],"020150":[48,8],"247540":[21,48,8],"086520":[48,98,8],"030530":[81,61,99,91],"051910":[79,106,81,117,131,68,37,98,74,147,17,12],"329180":[59,110],"012630":[89,90],"014680":[48,76,81,97,68],"022100":[106,113,14,6,7,8,118,12,148],"028670":[149],"003380":[150],"298020":[151],"007340":[152],"028050":[89,90],"034220":[153,81,36,37,42,96,43],"047050":[109,154,155,136,101,8],"161890":[156,157,158,159],"000810":[0],"096770":[160,142,106,109,115,131,68,101,49,8,116,56,42],"257720":[59,159],"086450":[64],"053800":[161,71,111],"010170":[46,14,47],"120110":[117,100,42,151],"058610":[162,163,83,144,8,119],"001040":[164,45],"214370":[165,158,159],"138040":[0,19,45],"357780":[48],"001120":[154,136,98,101],"180640":[166],"017800":[50,85],"003550":[45],"006120":[167,73,45],"375500":[89],"036540":[78,61,97,99],"214150":[168],"278470":[1,168],"051600":[4,54,55],"237690":[29,133,64,169],"001450":[0],"096530":[30,170,165,171,172,91],"066970":[160,48,8],"005490":[48,154,49,126,56,130,173],"017670":[22,128,174,175,176],"028300":[30,73,65],"139130":[177],"005850":[127,43],"035420":[178,103,179,174,104,180,145,111,12],"008930":[29,73,64,181],"015760":[4,54,130],"140410":[64],"010950":[115,68,116,130],"035900":[182],"011780":[68,147],"043260":[62,183,17],"373220":[72,160,142,106,49,8,56],"138930":[177],"007810":[26,33,34,36,27,3],"128940":[29,87,63,133,64],"300720":[184],"000240":[45],"011170":[68,74,157],"328130":[72,60],"195940":[59,64],"011200":[85,149],"108490":[28,83],"457190":[49],"377300":[59,111],"004990":[164],"323410":[59,177],"005380":[22,185,13,8,118,56,17,12,43],"003690":[0],"294870":[89],"139480":[186],"462870":[1,103],"006040":[167,187,164],"036570":[178,102,103,179],"055550":[177,45],"326030":[134,66],"086280":[188,137,43],"000270":[185,13,118,17,43],"352820":[134,178,179,182],"073240":[152],"004020":[189,126,86,130],"035720":[178,190,174,104,180,145,111,12],"011210":[191,127,43],"383220":[100],"192820":[156,157,159],"012750":[125,60],"003090":[73,64],"024110":[177],"950160":[64],"241560":[123],"012330":[192,13,92,127,93,8,107,17,12,43],"105560":[177],"316140":[177],"018670":[115,193,52],"035760":[194,186,195,196,197],"041510":[198,179,182],"007390":[199,200],"443060":[1,110],"030000":[201],"068270":[30,87,169],"023530":[202,186],"007310":[203,204,164,130],"068760":[87,64],"086790":[177,45],"081660":[205,100],"009970":[45],"000120":[206,188],"290650":[28,64],"002790":[159],"020560":[43,166,130],"004370":[203,204,164,130],"000080":[207,208,209,210,130],"395400":[59,211],"111770":[100],"097950":[203,199,212,164,213,157,130],"089860":[59,137],"003490":[22,206,43,166,130],"036460":[109,120,155,193,52,20,13,101,130],"214450":[214],"175330":[177],"192080":[102,103],"005830":[0],"006280":[167,29,87,133,170,215,64,169,216],"251270":[102,103],"021240":[163,217,53,119,218],"069620":[167,66,214,64,169,181],"035250":[219,138],"004170":[202,186],"003230":[204,164],"302440":[59,133,169],"259960":[59,103],"207940":[30,133,169],"090430":[157,159],"145020":[30,214],"030200":[220,22,128,174,175,176],"032640":[220,176],"026960":[164],"051900":[157,159],"271560":[164,130],"000100":[167,199,67,63,73,133,64,181],"008770":[202,138],"001800":[164,157],"005440":[186,221],"039200":[222,66,223],"241710":[156],"007070":[186,138],"069960":[202,186],"033780":[164],"282330":[186],"161390":[152],"293490":[134,178,102,103]};
   var secMode='sec';
+  var SECSRV={"sec":[["전기·전자",24.5,49],["기계·장비",22.8,28],["증권",19.5,8],["건설",19.5,9],["금속",17.5,7],["의료·정밀기기",17.3,5],["운송장비·부품",11.2,16],["일반서비스",11.1,17],["화학",9.1,28],["보험",7.3,9],["금융",6.4,41],["IT 서비스",5.1,12],["제약",1.7,24],["운송·창고",1.6,6],["오락·문화",1.3,5],["유통",0.9,17],["음식료·담배",-2.6,8]],"thm":[["전력기기",50.5,5],["북한전력설비",40.3,10],["전선업체",40.2,4],["2019 신규 상장주",33.5,5],["태양광발전",31.2,9],["PCB",30.9,5],["통신장비",30.5,4],["광통신",30.1,5],["AI 데이터센터✦",29.8,25],["원자력발전소 해체",29.0,5],["우주(위성,발사체)",28.0,7],["5G",27.7,6],["스마트그리드",26.6,4],["원자력",25.0,6],["온디바이스AI",24.5,9],["AI 반도체✦",24.4,16],["유리기판",24.4,7],["HBM",24.4,7],["3D낸드",23.9,12],["CXL",23.8,4],["도시재생사업",23.3,5],["면역항암제",23.1,4],["반도체/반도체장비",22.7,24],["시스템반도체",22.7,8],["기계",21.6,4],["SSD",21.1,4],["클라우드컴퓨팅",20.8,5],["셰일가스",20.1,8],["로봇",19.9,8],["히든챔피언",19.8,6],["LED",19.7,5],["증권",19.0,9],["스마트카",19.0,4],["반도체재료",18.9,5],["방위산업",18.6,7],["플렉서블 디스플레이",18.4,4],["비만치료제",18.2,5],["스마트공장",17.9,4],["갤럭시부품",17.8,5],["아이폰",17.8,7],["건설사",17.5,8],["한국판뉴딜",17.4,18],["남북경협",17.3,4],["AMOLED",17.0,5],["스마트폰",16.9,8],["조선",15.7,6],["TFT-LCD 부품",15.6,4],["2018 신규 상장주",15.1,5],["수소차",15.0,8],["OLED",14.5,9],["폴더블폰",14.1,6],["SI",14.0,5],["석유화학",13.8,12],["자동차경량화",13.8,4],["철강금속",13.4,5],["배터리",13.3,4],["2차전지(소재,부품,장비)",13.2,13],["전기차",13.1,17],["이산화탄소배출권",12.6,4],["LNG",12.3,6],["ESS",12.1,7],["2024 신규 상장주",11.9,6],["UAM",11.7,8],["전기차충전소",11.1,5],["2022 신규 상장주",10.9,4],["자원개발",10.3,7],["자동차부품",10.3,6],["보험",9.5,8],["지주",8.9,13],["전고체배터리",8.5,6],["LPG",8.2,4],["신약개발",7.6,8],["바이오",7.0,8],["폐배터리",7.0,5],["핀테크",6.7,5],["mRNA(메신저리보핵산)",6.4,5],["바이오시밀러",5.4,7],["한미FTA수혜",5.3,14],["하이브리드카",4.9,6],["제약",4.6,15],["모바일이코노미",4.5,4],["2021 신규 상장주",4.1,11],["게임",3.5,9],["뇌질환",3.2,5],["메타버스",3.2,4],["2020 신규 상장주",3.1,4],["NFT",2.9,5],["섬유/의류",2.3,5],["화장품",2.3,7],["은행",2.0,9],["환율하락 수혜주",0.2,14],["중국긴축완화 수혜",-1.5,7],["음식료",-1.5,11],["P2E",-2.3,5],["위탁생산(CMO, CDMO)",-2.5,7],["SI, AI, ASF, 광우병",-2.5,5],["코로나19(백신/치료제)",-2.8,6],["호텔",-4.3,4],["면세점 관련주",-4.4,4],["백화점/홈쇼핑/편의점",-4.5,8]]};                 // 기본 구간의 업종 · 테마 순위 — 서버가 표와 같은 등락률로 계산했다
 
   function unb36(t){ return parseInt(t,36); }
   // 차분을 되돌리고 앞으로 채운다. 한 번만 하고 캐시한다.
@@ -1607,7 +1608,17 @@ new Chart(document.getElementById('wc'),{type:'line',
       var st=!f?-1:((f[0]>0&&f[1]>0)?2:(((f[0]>0)!==(f[1]>0))?1:0));
       if(st!==z.d)bad.push([c,'d',st,z.d,f,z.f]);
     });
-    cur=keep; return {n:n,bad:bad};
+    // 업종 · 테마 순위 — 화면 계열로 계산한 값이 서버가 실은 값과 같은지
+    var sm=secMode, sb=[], sn=0;
+    ['sec','thm'].forEach(function(m){
+      secMode=m; var a=secCalc(), z=SECSRV[m]||[], mp={};
+      a.forEach(function(r){mp[r[0]]=r});
+      if(a.length!==z.length)sb.push([m,'len',a.length,z.length]);
+      z.forEach(function(r){ sn++; var q=mp[r[0]];
+        if(!q||q[2]!==r[2]||Math.abs(q[1]-r[1])>0.0501)sb.push([m,r[0],q?q[1]:null,r[1],q?q[2]:null,r[2]]); });
+    });
+    secMode=sm;
+    cur=keep; return {n:n,bad:bad,sec:{n:sn,bad:sb}};
   };
 
   function repaint(){
@@ -1762,6 +1773,10 @@ new Chart(document.getElementById('wc'),{type:'line',
   function secDraw(){
     var box=document.getElementById('secbox');
     if(!box)return;
+    var srv=(isBase()&&SRV.ok&&SECSRV[secMode]&&SECSRV[secMode].length)?SECSRV[secMode]:null;
+    secPaint(box, srv?srv:secCalc());
+  }
+  function secCalc(){
     var g={};
     if(secMode==='thm'){
       // ⚠ 한 종목이 여러 테마에 든다. 같은 수익률이 테마마다 거듭 들어가는 것이 맞다.
@@ -1786,6 +1801,9 @@ new Chart(document.getElementById('wc'),{type:'line',
       a.push([k, Math.round(md*10)/10, n2]);
     }
     a.sort(function(x,y){return y[1]-x[1]});
+    return a;
+  }
+  function secPaint(box,a){
     if(!a.length){ box.innerHTML='<p class="note">이 구간은 셀 표본이 모자랍니다.</p>'; return; }
     var mx=0; a.forEach(function(r){ mx=Math.max(mx,Math.abs(r[1])); }); if(!mx)mx=1;
     var show=a, cut='';
@@ -2139,6 +2157,6 @@ new Chart(document.getElementById('wc'),{type:'line',
   }).observe(h,{attributes:true,attributeFilter:['class']});
 })();
 /* THEME:END */</script>
-<!--SEARCH:BEGIN--><button class="srch-btn" type="button" aria-label="아카이브·원자료 검색 (단축키 /)" title="아카이브·원자료 검색 (/)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></button><script src="search.js?v=8509ea17c1" defer></script><!--SEARCH:END-->
 <button class="toggle" onclick="__toggleTheme()">&#9728;</button>
+<!--SEARCH:BEGIN--><button class="srch-btn" type="button" aria-label="아카이브·원자료 검색 (단축키 /)" title="아카이브·원자료 검색 (/)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></button><script src="search.js?v=8509ea17c1" defer></script><!--SEARCH:END-->
 </body></html>
