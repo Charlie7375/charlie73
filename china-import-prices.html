@@ -538,6 +538,8 @@ html body .site-srch>a.srch-nav:hover{color:var(--text);background:color-mix(in 
 @media(prefers-reduced-motion:reduce){.srch-btn:hover{transform:none}}
 /* SEARCH:END */
 
+
+
 .kbp{margin:14px 0}
 .kbp>.s{font-weight:700;font-size:.92em;color:var(--text-secondary,#6e6e73);margin:0 0 3px}
 .kbp>div>p{margin:0 0 8px}
@@ -545,6 +547,8 @@ html body .site-srch>a.srch-nav:hover{color:var(--text);background:color-mix(in 
 .kb-note{font-size:.88em;color:var(--text-secondary,#6e6e73);line-height:1.7;margin:4px 0}
 .kb-cap{font-weight:700;margin:20px 0 6px}
 .pclaim .kb-t{font-weight:800;margin-top:12px}
+
+
 
 /* ── 랠리 차트 (scripts/lib/rally_chart.py) — kospi-dotcom 첫 차트의 정본 ── */
 html.theme-light .rc{--rc-accent:#B7791F;--rc-band:rgba(183,121,31,0.07);--rc-grid:rgba(0,0,0,0.06);--rc-neg:#D62839;--rc-pos:#0F8A53;
@@ -918,7 +922,7 @@ html body > footer{max-width:calc(var(--w-col) - 64px);width:calc(100% - 64px);
 <header class="phead">
 <div class="eyebrow">아카이브 · 중국산 수입물가와 주가</div>
 <h1>미국의 중국산 수입물가, 1년 뒤 코스피·S&P 500과 반대 방향</h1>
-<p class="pauth">기준일 2026-12-03 · 미국의 중국산 수입물가 월별(FRED CHNTOT) · 코스피·S&P 500 일별 종가 · 매일 갱신</p>
+<p class="pauth">기준일 2026-12-04 · 미국의 중국산 수입물가 월별(FRED CHNTOT) · 코스피·S&P 500 일별 종가 · 매일 갱신</p>
 <!--TOC:BEGIN--><div class="ptoc"><div class="h">이 글의 차례</div><ol><li><a href="#미국의-중국산-수입물가는-무엇인가">미국의 중국산 수입물가는 무엇인가?</a></li><li><a href="#같은-12개월에는-따로-그-뒤-1년은-반대-방향">같은 12개월에는 따로, 그 뒤 1년은 반대 방향</a></li><li><a href="#상위-20-인-달-1년-뒤-중앙값-코스피-9-3-s-amp-p-500-0">상위 20%인 달, 1년 뒤 중앙값 코스피 −9.3% · S&amp;P 500 −0.1%</a></li><li><a href="#왜-반대-방향이었을까">왜 반대 방향이었을까?</a></li><li><a href="#이-관계는-국면-3번에-기댄다">이 관계는 국면 3번에 기댄다</a></li><li><a href="#지금-12개월-변화율-3-1-상위-20-선-위">지금: 12개월 변화율 3.1%, 상위 20% 선 위</a></li><li><a href="#결론-1년-뒤-수익률과-반대-방향-근거는-국면-3번">결론: 1년 뒤 수익률과 반대 방향, 근거는 국면 3번</a></li><li><a href="#이-글의-한계">이 글의 한계</a></li><li><a href="#이-글의-용어">이 글의 용어</a></li><li><a href="#apx">원문 상세표</a></li></ol></div><!--TOC:END--></header>
 
 <p>미국의 중국산 수입물가는 2026년 10월 101.5다. 2023년 9월 이후 가장 높다. 최근 3개월 상승률 2.5%는 2003년 12월 이후 가장 컸다.</p>
@@ -1209,7 +1213,7 @@ window.RC = window.RC || {};
 <details class="apx" open><summary>자료와 계산 방법</summary>
 <ul>
 <li>미국의 중국산 수입물가. 미 노동통계국 수입물가지수(원산지 중국, 전 산업), FRED CHNTOT, 2003년 12월 = 100, 월별. 2003년 12월~2026년 10월.</li>
-<li>코스피. 한국거래소 일별 종가, 1995년 5월 2일~2026년 12월 3일. S&amp;P 500. FinanceDataReader 일별 종가, 2026년 12월 2일까지. 두 지수 모두 그달 마지막 거래일 종가로 월말 정렬. 끝나지 않은 달(2026년 12월)은 뺌.</li>
+<li>코스피. 한국거래소 일별 종가, 1995년 5월 2일~2026년 12월 4일. S&amp;P 500. FinanceDataReader 일별 종가, 2026년 12월 3일까지. 두 지수 모두 그달 마지막 거래일 종가로 월말 정렬. 끝나지 않은 달(2026년 12월)은 뺌.</li>
 <li>변환. 수입물가 · WTI · 소비자물가는 12개월 로그 변화율. 정책금리와 미 10년물 금리는 그 뒤 12개월 차이. 지수 수익률은 월말 종가의 로그 수익률.</li>
 <li>상관. 피어슨. 동행은 지수의 지난 12개월 수익률, 선행은 그달 말부터 3 · 6 · 12 · 24개월 수익률. 시대는 2020년 7월 앞과 뒤.</li>
 <li>WTI를 뺀 상관. 수입물가 12개월 변화율과 1년 뒤 수익률의 상관에서 WTI 원유(FRED WTISPLC) 12개월 변화율의 영향을 뺀 1차 부분 상관.</li>
