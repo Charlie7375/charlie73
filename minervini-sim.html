@@ -893,7 +893,7 @@ html body > footer{max-width:calc(var(--w-col) - 64px);width:calc(100% - 64px);
 <div class="eyebrow">방법론 · 시뮬레이션</div>
 <h1>미너비니 투자 시뮬</h1>
 <p class="pauth">기준일 2026-12-03 · 한국거래소 일별 시세 · 매일 갱신</p>
-<!--PCLAIM:BEGIN--><div class="pclaim"><div class="h">이 글의 결론</div><p>종목 하나를 고르면 미너비니의 규칙을 그 종목의 주가에 적용한다. 추세 템플릿과 VCP, 베이스 번호를 먼저 본다. 그다음 매수가에서 손절선과 매수 금액을 정한다. 규칙을 기계로 계산한 결과다. 매매를 권하지 않는다.</p></div><!--PCLAIM:END--><!--TOC:BEGIN--><div class="ptoc"><div class="h">이 글의 차례</div><ol><li><a href="#종목-고르기">종목 고르기</a></li><li><a href="#지금-어느-단계인가">지금 어느 단계인가</a></li><li><a href="#매수-전에-점검한다">매수 전에 점검한다</a></li><li><a href="#규칙에-따라-매매했다면">규칙에 따라 매매했다면</a></li><li><a href="#내-매수가로-보기">내 매수가로 보기</a></li><li><a href="#계산-기준">계산 기준</a></li><li><a href="#이-화면의-한계">이 화면의 한계</a></li><li><a href="#이-화면의-용어">이 화면의 용어</a></li></ol></div><!--TOC:END--></header>
+<!--PCLAIM:BEGIN--><div class="pclaim"><div class="h">이 글의 결론</div><p>종목 하나를 고르면 미너비니의 규칙을 그 종목의 주가에 적용한다. 추세 템플릿과 VCP, 베이스 번호를 먼저 본다. 그다음 매수가에서 손절선과 매수 금액을 정한다. 규칙을 기계로 계산한 결과다. 매매를 권하지 않는다.</p></div><!--PCLAIM:END--><!--TOC:BEGIN--><div class="ptoc"><div class="h">이 글의 차례</div><ol><li><a href="#종목-고르기">종목 고르기</a></li><li><a href="#지금-어느-단계인가">지금 어느 단계인가</a></li><li><a href="#매수-전-점검과-앞으로의-대응">매수 전 점검과 앞으로의 대응</a></li><li><a href="#규칙에-따라-매매했다면">규칙에 따라 매매했다면</a></li><li><a href="#내-매수가로-보기">내 매수가로 보기</a></li><li><a href="#계산-기준">계산 기준</a></li><li><a href="#이-화면의-한계">이 화면의 한계</a></li><li><a href="#이-화면의-용어">이 화면의 용어</a></li></ol></div><!--TOC:END--></header>
 
 <div class="kb-lead">
 <p>종목 하나를 고르면 2가지 방법론의 규칙을 그 종목의 실제 주가에 적용한다. 미너비니의 규칙은 VCP 뒤의 돌파 매수와 손절이다. 이야기꾼의 규칙은 20주선 돌파 매수와 3개의 선 매도다.</p>
@@ -921,14 +921,26 @@ html body > footer{max-width:calc(var(--w-col) - 64px);width:calc(100% - 64px);
 <p class="kb-note">※ 베이스는 종가가 앞 고점에서 10% 이상 조정한 뒤 그 고점을 다시 넘은 구간이다. 15거래일이 안 되는 것은 짧은 눌림으로 적었다. 번호는 30% 이상 조정한 베이스를 1번으로 본다.</p>
 <p class="kb-note">※ 책은 1~2번 베이스를 가장 좋은 매수 시기로 본다. 3~4번은 주기의 후반이다. 5번부터는 실패가 잦다. 책이 적은 베이스의 자격은 기간 3~45주, 조정 15~50%다.</p>
 
-<h2 id="매수-전에-점검한다">매수 전에 점검한다</h2>
+<h2 id="매수-전-점검과-앞으로의-대응">매수 전 점검과 앞으로의 대응</h2>
 <p>미너비니는 매수하기 전에 손절부터 정한다. 아래는 그 순서를 이 종목에 적용한 것이다. 매수가를 비우면 최근 10일 고가로 계산한다.</p>
 <div class="ts-bar">
 <label>매수가(원)<input type="number" id="tsBuyP" min="0" step="1" style="width:130px"></label>
 <label>계좌 금액(만원)<input type="number" id="tsAcct" min="0" step="100" style="width:120px"></label>
 <label>거래당 위험 %<input type="number" id="tsRisk" value="1.25" min="0.25" max="2.5" step="0.25"></label>
+<label>평균 수익 %<input type="number" id="tsAvg" value="10" min="1" max="50" step="1"></label>
 </div>
 <div id="tsPre"></div>
+<p>아래 그림은 앞으로의 대응 계획이다. 왼쪽은 최근 6개월의 종가다. 오른쪽 빈 구간은 앞으로의 40거래일이다. 수평선은 매수가를 기준으로 계산한 대응 값이다.</p>
+<div class="ts-chart"><canvas id="tsPlan" role="img" aria-label="앞으로의 대응 계획"></canvas></div>
+<div class="ts-leg">
+<span><i style="background:#B7791F"></i>종가</span><span><i style="background:#868E96"></i>20일선</span><span><i style="background:#5C7CFA"></i>50일선</span>
+<span><i style="background:#2F9E44"></i>매수가</span><span><i style="background:#E03131"></i>손절선</span>
+<span><i style="background:#F08C00"></i>절반 매도 · 본전</span><span><i style="background:#7048E8"></i>고정 손절</span>
+</div>
+<p class="kb-cap">표 2. 앞으로의 대응: 주가가 그 값에 오면 할 일</p>
+<div class="tblwrap"><table id="tsPlanT"><thead><tr><th style="width:150px">값</th><th>주가</th><th>매수가 대비</th><th>할 일</th></tr></thead><tbody></tbody></table></div>
+<p class="kb-note">※ 대응 값은 『챔피언처럼 생각하고 거래하라』 3장 · 5장 · 9장의 규칙으로 계산했다. 평균 수익은 자기 매매 기록의 평균 수익률이다. 책의 예는 10%다.</p>
+<p class="kb-note">※ 책은 매수 지점에서 몇 % 넘게 상승한 종목을 따라 매수하지 않는다고만 적었다. 몇 %인지는 숫자가 없다. 그래서 그 선은 그리지 않았다.</p>
 <p class="kb-note">※ 거래당 위험은 손절했을 때 계좌에서 줄어드는 비율이다. 책의 지침은 1.25~2.5%다. 매수 금액은 계좌 금액 × 거래당 위험 ÷ 손절 %다. 한 종목은 계좌의 25%를 넘기지 않게 계산했다. 넣은 값은 이 브라우저 밖으로 나가지 않는다.</p>
 <p class="kb-note">※ 추세 템플릿은 통과한 조건의 수다. 8개를 모두 통과해야 미너비니가 말한 2단계 상승추세의 후보다. 이 화면의 8번 조건은 6개월 수익률이다. 0보다 커야 통과다. 상대강도는 따로 적는다.</p>
 <p class="kb-note">※ 바닥 7단계는 아래에서 위로 이어서 충족한 데까지를 단계로 본다. 20주선은 이 칸에서만 100일선으로 계산한다. 관심종목 화면과 같은 계산이다.</p>
@@ -957,7 +969,7 @@ html body > footer{max-width:calc(var(--w-col) - 64px);width:calc(100% - 64px);
 <span><i style="background:#E8590C"></i>20주선</span><span><i style="background:#E03131"></i>손절선</span>
 <span><i class="dot" style="background:#2F9E44"></i>매수</span><span><i class="dot" style="background:#E03131"></i>매도</span>
 </div>
-<p class="kb-cap">표 2. 규칙에 따라 매매한 결과: 거래마다 매수와 매도</p>
+<p class="kb-cap">표 3. 규칙에 따라 매매한 결과: 거래마다 매수와 매도</p>
 <div class="tblwrap"><table id="tsTrades"><thead><tr><th>매수한 날</th><th>매수가</th><th>근거</th><th>매도한 날</th><th>매도가</th><th>매도 이유</th><th>수익률</th><th>보유</th></tr></thead><tbody></tbody></table></div>
 <p class="kb-note">※ 매수와 선 이탈 매도는 그날 종가로 계산했다. 손절은 장중 저가가 손절선에 닿은 날 손절선 값에 매도했다고 계산했다. 그날 고가가 손절선보다 낮으면 종가로 계산했다.</p>
 <p class="kb-note">※ 수수료와 세금, 호가 차이는 넣지 않았다. 한 번에 한 거래만 보유한다. 보유 중에 나온 매수 신호는 지나친다.</p>
@@ -975,8 +987,8 @@ html body > footer{max-width:calc(var(--w-col) - 64px);width:calc(100% - 64px);
 </div>
 
 <h2 id="계산-기준">계산 기준</h2>
-<p>숫자는 모두 책과 강의, 이 사이트의 다른 글에서 가져왔다. 표 3의 '바꿀 수 있나' 칸이 '예'인 값은 위에서 바꿀 수 있다.</p>
-<p class="kb-cap">표 3. 계산 기준: 규칙마다 숫자와 근거</p>
+<p>숫자는 모두 책과 강의, 이 사이트의 다른 글에서 가져왔다. 표 4의 '바꿀 수 있나' 칸이 '예'인 값은 위에서 바꿀 수 있다.</p>
+<p class="kb-cap">표 4. 계산 기준: 규칙마다 숫자와 근거</p>
 <div class="tblwrap"><table><thead><tr><th style="width:120px">규칙</th><th>계산</th><th>근거</th><th>바꿀 수 있나</th></tr></thead><tbody>
 <tr><td>VCP</td><td>상대강도 80 이상이다. 추세 템플릿은 7개 이상 통과다. 조정 폭이 차례로 줄었다. 최근 10일의 고가와 저가 폭이 12% 안이다. 최근 5일 거래량이 50일 평균 이하다. 52주 고가 대비 −20% 안이다. 완화 등급은 6개 · 15% · −25%다.</td><td><a href="breadth-rs.html">52주 신고가와 상대강도</a>의 VCP 스크린과 같다</td><td>등급만</td></tr>
 <tr><td>VCP 뒤 돌파</td><td>VCP를 통과한 날의 최근 10일 고가가 피벗이다. 그 뒤 10거래일 안에 종가가 피벗을 넘으면 그날 종가에 매수한다.</td><td>이 화면이 정했다. 책은 마지막 수축의 고점을 피벗으로 본다</td><td>아니오</td></tr>
@@ -1132,6 +1144,33 @@ function drawPre(){
   h+='</tbody></table></div>';
   $('tsPre').innerHTML='<p>매수가 '+won(px)+' 기준이다.</p>'+h;
 }
+var PL=null;
+function drawPlan(){
+  var n=S.C.length,i=n-1,sp=Math.min(10,Math.max(1,+$('tsStop').value||7))/100,g=Math.min(50,Math.max(1,+$('tsAvg').value||10))/100;
+  var px=+$('tsBuyP').value||maxOf(S.H,i-9,i),from=Math.max(0,n-126),F=40,lab=[],c=[],a20=[],a50=[],k;
+  for(k=from;k<n;k++){lab.push(ymd(S.d[k]));c.push(S.C[k]);a20.push(MA.m20[k]);a50.push(MA.m50[k])}
+  for(k=1;k<=F;k++){lab.push('+'+k+'일');c.push(null);a20.push(null);a50.push(null)}
+  var L=[['매수가',px,'#2F9E44','종가가 이 값을 넘으면 매수한다. 매수는 이 값에 가깝게 한다.'],
+    ['손절선',px*(1-sp),'#E03131','주가가 닿으면 묻지 않고 매도한다.'],
+    ['절반 매도',px*(1+2*sp),'#F08C00','손절 폭의 2배다. 절반을 매도하고 손절선을 매수가로 올릴 수 있다.'],
+    ['본전으로 올리기',px*(1+3*sp),'#F08C00','손절 폭의 3배다. 손절선을 매수가로 올린다.'],
+    ['고정 손절 자리',px*(1+g),'#7048E8','평균 수익 자리다. 아래 값에 닿은 뒤에는 이 값 아래로 내주지 않는다.'],
+    ['평균 수익의 2배',px*(1+2*g),'#7048E8','손절선을 고정 손절 자리로 올린다. 절반을 매도해도 된다.']];
+  var flat=function(v){return lab.map(function(_,j){return j>=lab.length-F-20?v:null})};
+  var line=function(l,d,col,wd,ex){return Object.assign({label:l,data:d,borderColor:col,backgroundColor:col,borderWidth:wd,pointRadius:0,pointHitRadius:6,tension:0,spanGaps:false},ex||{})};
+  var ds=[line('종가',c,'#B7791F',1.8),line('20일선',a20,'#868E96',1),line('50일선',a50,'#5C7CFA',1)];
+  L.forEach(function(x,j){ds.push(line(x[0],flat(x[1]),x[2],1.3,{borderDash:j===0||j===1?[]:[5,4]}))});
+  if(PL)PL.destroy();
+  PL=new Chart($('tsPlan'),{type:'line',data:{labels:lab,datasets:ds},options:{responsive:true,maintainAspectRatio:false,animation:false,
+    interaction:{mode:'index',intersect:false},
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:function(x){return x.parsed.y==null?null:x.dataset.label+' '+won(x.parsed.y)}}}},
+    scales:{x:{ticks:{maxTicksLimit:8,autoSkip:true,maxRotation:0}},y:{ticks:{callback:function(v){return v>=10000?(v/10000).toLocaleString('ko-KR')+'만':v.toLocaleString('ko-KR')}}}}}});
+  var m20=MA.m20[i],m50=MA.m50[i],r=L.slice().sort(function(a,b){return b[1]-a[1]}).map(function(x){
+    return '<tr><td>'+x[0]+'</td><td><b>'+won(x[1])+'</b></td><td>'+(x[0]==='매수가'?'—':pct(x[1]/px-1))+'</td><td>'+x[3]+'</td></tr>'}).join('');
+  r+='<tr><td>20일선</td><td>'+won(m20)+'</td><td>'+pct(m20/px-1)+'</td><td>돌파 직후에 종가가 이 선 아래면 위반 신호다. 이것 하나로는 매도하지 않는다.</td></tr>'
+    +(m50!==null?'<tr><td>50일선</td><td>'+won(m50)+'</td><td>'+pct(m50/px-1)+'</td><td>대량 거래로 종가가 이 선 아래면 더 나쁜 위반 신호다. 이 선이 매수가 위로 오면 손절선으로 쓴다.</td></tr>':'');
+  $('tsPlanT').tBodies[0].innerHTML=r;
+}
 function tradeRows(T){
   return T.map(function(t){
     var b=t.buys.map(function(x){return ymd(S.d[x.i])}).join('<br>'),bp=t.buys.map(function(x){return won(x.px)+(t.buys.length>1||x.f<1?' · '+Math.round(x.f*100)+'%':'')}).join('<br>');
@@ -1156,7 +1195,7 @@ function run(){
     +card('누적 수익률',T.length?pct(cum):'—','거래마다 전액을 다시 넣었다고 계산했다.')
     +card('같은 기간 보유',pct(hold),ymd(S.d[from])+' 종가에 매수해 '+ymd(S.d[n-1])+'까지 보유했을 때다.');
   $('tsTrades').tBodies[0].innerHTML=tradeRows(T)||'<tr><td colspan="8">이 기간에는 매수 신호가 없었다.</td></tr>';
-  draw(T,from);drawNow();drawBases();drawPre();
+  draw(T,from);drawNow();drawBases();drawPre();drawPlan();
 }
 function draw(T,from){
   var n=S.C.length,lab=[],c=[],m50=[],w=[],st=new Array(n-from).fill(null),bp=[],spt=[],i;
@@ -1226,7 +1265,7 @@ $('tsQ').addEventListener('change',pick);
 $('tsQ').addEventListener('keydown',function(e){if(e.key==='Enter')pick()});
 ['tsEntry','tsExit','tsStop','tsGrade','tsSpan'].forEach(function(id){$(id).addEventListener('change',run)});
 $('tsMyGo').addEventListener('click',mine);
-['tsBuyP','tsAcct','tsRisk'].forEach(function(id){$(id).addEventListener('input',function(){if(S)drawPre()})});
+['tsBuyP','tsAcct','tsRisk','tsAvg'].forEach(function(id){$(id).addEventListener('input',function(){if(S){drawPre();drawPlan()}})});
 })();
 </script>
 <footer>본 자료는 정보 제공·교육 목적이며 투자 권유가 아닙니다. 투자의 최종 판단과 책임은 투자자 본인에게 있습니다.
