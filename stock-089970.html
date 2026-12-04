@@ -313,7 +313,89 @@ a.card:focus-visible,.lst-i:focus-visible{
 .site-group>a.solo:hover,.mg>a.solo:hover{color:var(--text);
   background:color-mix(in srgb,var(--text) 6%,transparent)}
 .site-group>a.solo.here,.mg>a.solo.here{color:var(--text);font-weight:600}
-/*NAVCSS:END*/
+/*NAVCSS:END*//* BAR:BEGIN */
+/* 상단바 2줄 — 1행 제목, 2행 메뉴. 둘 다 가운데.
+   flex-wrap + 브랜드 100% 폭이면 마크업을 안 바꾸고도 행이 갈린다. */
+html body .site-bar-in{max-width:none;height:auto;flex-wrap:wrap;justify-content:center;
+  align-items:center;gap:2px;padding:11px 22px 9px}
+html body .site-brand{flex:0 0 100%;text-align:center;font-size:16px;font-weight:700;
+  letter-spacing:-.025em;line-height:1.2}
+html body .site-brand .feat{font-weight:500;color:var(--text2,#6e6e73);font-size:.8em;
+  margin-left:7px;letter-spacing:-.01em}
+html body .site-nav{margin:0;justify-content:center;flex-wrap:wrap}
+
+/* ⚠⚠ 2026-09-10 상수님 «작은 해상도에서는 제목을 누를 수 없네».
+   아카이브가 29장이 되면서 드롭다운이 1,254px 로 자랐다. 상단바는 sticky 라
+   드롭다운은 화면 위에서 72px 자리에 열리는데, 390px 화면의 보이는 높이가 915px 이니
+   **아래 411px 는 화면 밖이고 스크롤이 없어 닿을 방법이 아예 없었다.**
+   → 화면 높이만큼만 열고 넘치면 그 안에서 스크롤한다.
+   · dvh 를 뒤에 한 번 더 적는다 — 모바일 주소창이 접혔다 펴질 때 100vh 는 화면보다 크다.
+     dvh 를 모르는 브라우저는 앞줄(vh)만 읽고 지나간다.
+   · overscroll-behavior:contain — 목록 끝에서 계속 밀어도 뒤 본문이 따라 스크롤되지 않게.
+   · 120px 은 상단바(2줄, 96px)와 아래 여백 16px 이다. 아카이브·원자료는 메뉴 2번째 줄에
+     달려 있어 104px 자리에서 열린다 — 92px 로 뺐더니 12px 이 화면 밖으로 나갔다. */
+html body .site-dd{max-height:calc(100vh - 120px);max-height:calc(100dvh - 120px);
+  overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+
+/* ★ 2026-09-14 상수님 «가로 CSS 가 째지지 않게». 숨은 펼침 메뉴(visibility:hidden)가 자리를 차지해 375px 화면에서
+   scrollWidth 427 로 가로 스크롤이 생겼다(전 페이지). 메뉴 폭을 화면 안에 묶고 문서의 가로 넘침을 자른다.
+   ⚠ 상단바 CSS 를 전 페이지에 미치게 하는 자리는 **여기(CENTER)뿐**이다. nav2.py 를 고쳐도 원자료 장에만 닿는다. */
+html body .site-dd{max-width:calc(100vw - 24px)}
+html,body{overflow-x:hidden}
+
+@media(max-width:760px){
+  html body .site-brand{font-size:14px}
+  /* 더 좁아지면 'feat. 이야기꾼'을 제목 아래로 */
+  html body .site-brand .feat{display:block;margin-left:0;font-size:.78em;margin-top:1px}
+  html body .site-bar-in{padding:9px 14px 7px}
+}
+/* BAR:END */
+/* 장 머리 결론 — 2026-08-24. 훑는 사람이 처음 만나는 문단이다. */
+.pclaim{border-left:3px solid var(--accent);padding:2px 0 2px 15px;
+ margin:18px 0 20px;text-align:left}
+.pclaim .h{font-size:.72rem;font-weight:800;letter-spacing:.05em;
+ color:var(--accent);margin-bottom:5px}
+.pclaim p{margin:0;line-height:1.8;font-size:1.0rem}
+
+/* SEARCH:BEGIN */
+.srch-btn{position:fixed;top:auto;bottom:18px;right:68px;z-index:130;width:42px;height:42px;border-radius:50%;
+  background:var(--surface,#F6F7F9);border:1px solid var(--border,rgba(15,23,42,.12));color:var(--text,#0f172a);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;
+  box-shadow:0 2px 14px rgba(0,0,0,.10);transition:transform .12s,box-shadow .12s}
+.srch-btn:hover{transform:translateY(-2px);box-shadow:0 5px 18px rgba(0,0,0,.16)}
+.srch-btn:focus-visible,.srch-in:focus-visible,.srch-r a:focus-visible{outline:2px solid var(--accent,#2563eb);outline-offset:2px}
+.srch-bg{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.38);display:none}
+.srch-bg.on{display:block}
+.srch-box{position:fixed;z-index:201;top:72px;left:50%;transform:translateX(-50%);width:min(680px,calc(100vw - 24px));
+  max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);display:none;flex-direction:column;
+  background:var(--bg,#fff);color:var(--text,#0f172a);border:1px solid var(--border,rgba(15,23,42,.12));
+  border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.28);overflow:hidden}
+.srch-box.on{display:flex}
+.srch-top{display:flex;gap:8px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--border,rgba(15,23,42,.12))}
+.srch-in{flex:1;min-width:0;font:inherit;font-size:16px;padding:9px 11px;border-radius:9px;
+  border:1px solid var(--border,rgba(15,23,42,.12));background:var(--surface,#F6F7F9);color:var(--text,#0f172a)}
+.srch-x{font:inherit;font-size:13px;padding:8px 10px;border-radius:9px;border:0;background:none;color:var(--text2,#6e6e73);cursor:pointer}
+.srch-meta{padding:8px 16px 0;font-size:12.5px;color:var(--text2,#6e6e73)}
+.srch-r{list-style:none;margin:0;padding:6px 8px 12px;overflow-y:auto;overscroll-behavior:contain}
+.srch-r li{margin:0}
+.srch-r a{display:block;padding:10px 10px;border-radius:9px;color:inherit;text-decoration:none}
+.srch-r a:hover,.srch-r a.cur{background:var(--surface,#F6F7F9)}
+.srch-k{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:1px 6px;border-radius:5px;
+  margin-right:6px;vertical-align:1px;border:1px solid var(--border,rgba(15,23,42,.12));color:var(--text2,#6e6e73)}
+.srch-t{font-weight:700;font-size:14.5px;line-height:1.4}
+.srch-h{font-size:13px;color:var(--text2,#6e6e73);margin-top:2px;line-height:1.4}
+.srch-s{font-size:13px;line-height:1.55;margin-top:4px;color:var(--text,#0f172a);opacity:.86}
+.srch-s mark,.srch-h mark,.srch-t mark{background:rgba(37,99,235,.18);color:inherit;border-radius:3px;padding:0 1px}
+/* 상단 메뉴 «검색» — 드롭다운 버튼(.site-group>button)과 같은 글자로.
+   ⚠ site-group 이 아니라 site-srch 로 감싼다 — 상단바 토글 JS 가 site-group 마다 버튼을 찾다 오류가 났다(2026-10-06). */
+html body .site-srch{position:relative;display:flex;align-items:center}
+html body .site-srch>a.srch-nav{display:flex;align-items:center;font-size:13px;font-weight:600;letter-spacing:-.01em;
+  line-height:normal;color:var(--text-secondary,#475569);padding:8px 12px;border-radius:9px;text-decoration:none}
+html body .site-srch>a.srch-nav:hover{color:var(--text);background:color-mix(in srgb,var(--text) 6%,transparent)}
+@media(max-width:760px){.srch-box{top:12px} html body .site-srch>a.srch-nav{padding:8px 8px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.srch-btn:hover{transform:none}}
+/* SEARCH:END */
+
 /* KB 판 (2026-11-20) */
 .kbp{margin:14px 0}
 .kbp>.s{font-weight:700;font-size:.92em;color:var(--text-secondary,#6e6e73);margin:0 0 3px}
@@ -376,81 +458,6 @@ td.no .back{display:inline-block;margin-top:4px;padding-left:8px;border-left:2px
 .hchg .ar{white-space:nowrap}
 .to-b-on{color:#e11d48}.to-b-wa{color:#b45309}.to-b-ob{color:#475569}.to-b-sf{color:#047857}
 @media(max-width:720px){.hist{padding-left:18px}.hw{padding:16px 16px}.hw::before{left:-17px}}
-/* BAR:BEGIN */
-/* 상단바 2줄 — 1행 제목, 2행 메뉴. 둘 다 가운데.
-   flex-wrap + 브랜드 100% 폭이면 마크업을 안 바꾸고도 행이 갈린다. */
-html body .site-bar-in{max-width:none;height:auto;flex-wrap:wrap;justify-content:center;
-  align-items:center;gap:2px;padding:11px 22px 9px}
-html body .site-brand{flex:0 0 100%;text-align:center;font-size:16px;font-weight:700;
-  letter-spacing:-.025em;line-height:1.2}
-html body .site-brand .feat{font-weight:500;color:var(--text2,#6e6e73);font-size:.8em;
-  margin-left:7px;letter-spacing:-.01em}
-html body .site-nav{margin:0;justify-content:center;flex-wrap:wrap}
-
-/* ⚠⚠ 2026-09-10 상수님 «작은 해상도에서는 제목을 누를 수 없네».
-   아카이브가 29장이 되면서 드롭다운이 1,254px 로 자랐다. 상단바는 sticky 라
-   드롭다운은 화면 위에서 72px 자리에 열리는데, 390px 화면의 보이는 높이가 915px 이니
-   **아래 411px 는 화면 밖이고 스크롤이 없어 닿을 방법이 아예 없었다.**
-   → 화면 높이만큼만 열고 넘치면 그 안에서 스크롤한다.
-   · dvh 를 뒤에 한 번 더 적는다 — 모바일 주소창이 접혔다 펴질 때 100vh 는 화면보다 크다.
-     dvh 를 모르는 브라우저는 앞줄(vh)만 읽고 지나간다.
-   · overscroll-behavior:contain — 목록 끝에서 계속 밀어도 뒤 본문이 따라 스크롤되지 않게.
-   · 120px 은 상단바(2줄, 96px)와 아래 여백 16px 이다. 아카이브·원자료는 메뉴 2번째 줄에
-     달려 있어 104px 자리에서 열린다 — 92px 로 뺐더니 12px 이 화면 밖으로 나갔다. */
-html body .site-dd{max-height:calc(100vh - 120px);max-height:calc(100dvh - 120px);
-  overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-
-/* ★ 2026-09-14 상수님 «가로 CSS 가 째지지 않게». 숨은 펼침 메뉴(visibility:hidden)가 자리를 차지해 375px 화면에서
-   scrollWidth 427 로 가로 스크롤이 생겼다(전 페이지). 메뉴 폭을 화면 안에 묶고 문서의 가로 넘침을 자른다.
-   ⚠ 상단바 CSS 를 전 페이지에 미치게 하는 자리는 **여기(CENTER)뿐**이다. nav2.py 를 고쳐도 원자료 장에만 닿는다. */
-html body .site-dd{max-width:calc(100vw - 24px)}
-html,body{overflow-x:hidden}
-
-@media(max-width:760px){
-  html body .site-brand{font-size:14px}
-  /* 더 좁아지면 'feat. 이야기꾼'을 제목 아래로 */
-  html body .site-brand .feat{display:block;margin-left:0;font-size:.78em;margin-top:1px}
-  html body .site-bar-in{padding:9px 14px 7px}
-}
-/* BAR:END */
-/* SEARCH:BEGIN */
-.srch-btn{position:fixed;top:auto;bottom:18px;right:68px;z-index:130;width:42px;height:42px;border-radius:50%;
-  background:var(--surface,#F6F7F9);border:1px solid var(--border,rgba(15,23,42,.12));color:var(--text,#0f172a);
-  cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;
-  box-shadow:0 2px 14px rgba(0,0,0,.10);transition:transform .12s,box-shadow .12s}
-.srch-btn:hover{transform:translateY(-2px);box-shadow:0 5px 18px rgba(0,0,0,.16)}
-.srch-btn:focus-visible,.srch-in:focus-visible,.srch-r a:focus-visible{outline:2px solid var(--accent,#2563eb);outline-offset:2px}
-.srch-bg{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.38);display:none}
-.srch-bg.on{display:block}
-.srch-box{position:fixed;z-index:201;top:72px;left:50%;transform:translateX(-50%);width:min(680px,calc(100vw - 24px));
-  max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);display:none;flex-direction:column;
-  background:var(--bg,#fff);color:var(--text,#0f172a);border:1px solid var(--border,rgba(15,23,42,.12));
-  border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.28);overflow:hidden}
-.srch-box.on{display:flex}
-.srch-top{display:flex;gap:8px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--border,rgba(15,23,42,.12))}
-.srch-in{flex:1;min-width:0;font:inherit;font-size:16px;padding:9px 11px;border-radius:9px;
-  border:1px solid var(--border,rgba(15,23,42,.12));background:var(--surface,#F6F7F9);color:var(--text,#0f172a)}
-.srch-x{font:inherit;font-size:13px;padding:8px 10px;border-radius:9px;border:0;background:none;color:var(--text2,#6e6e73);cursor:pointer}
-.srch-meta{padding:8px 16px 0;font-size:12.5px;color:var(--text2,#6e6e73)}
-.srch-r{list-style:none;margin:0;padding:6px 8px 12px;overflow-y:auto;overscroll-behavior:contain}
-.srch-r li{margin:0}
-.srch-r a{display:block;padding:10px 10px;border-radius:9px;color:inherit;text-decoration:none}
-.srch-r a:hover,.srch-r a.cur{background:var(--surface,#F6F7F9)}
-.srch-k{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:1px 6px;border-radius:5px;
-  margin-right:6px;vertical-align:1px;border:1px solid var(--border,rgba(15,23,42,.12));color:var(--text2,#6e6e73)}
-.srch-t{font-weight:700;font-size:14.5px;line-height:1.4}
-.srch-h{font-size:13px;color:var(--text2,#6e6e73);margin-top:2px;line-height:1.4}
-.srch-s{font-size:13px;line-height:1.55;margin-top:4px;color:var(--text,#0f172a);opacity:.86}
-.srch-s mark,.srch-h mark,.srch-t mark{background:rgba(37,99,235,.18);color:inherit;border-radius:3px;padding:0 1px}
-/* 상단 메뉴 «검색» — 드롭다운 버튼(.site-group>button)과 같은 글자로.
-   ⚠ site-group 이 아니라 site-srch 로 감싼다 — 상단바 토글 JS 가 site-group 마다 버튼을 찾다 오류가 났다(2026-10-06). */
-html body .site-srch{position:relative;display:flex;align-items:center}
-html body .site-srch>a.srch-nav{display:flex;align-items:center;font-size:13px;font-weight:600;letter-spacing:-.01em;
-  line-height:normal;color:var(--text-secondary,#475569);padding:8px 12px;border-radius:9px;text-decoration:none}
-html body .site-srch>a.srch-nav:hover{color:var(--text);background:color-mix(in srgb,var(--text) 6%,transparent)}
-@media(max-width:760px){.srch-box{top:12px} html body .site-srch>a.srch-nav{padding:8px 8px;font-size:12px}}
-@media(prefers-reduced-motion:reduce){.srch-btn:hover{transform:none}}
-/* SEARCH:END */
 /*TOCCSS:BEGIN*/
 /* 글머리 목차 — 2026-08-24. 본문보다 작고 조용하게. 읽기 전에 지도를 준다. */
 
@@ -471,14 +478,7 @@ h2[id],h3[id],[id]:target{scroll-margin-top:92px}
 .ptoc a{color:var(--text);text-decoration:none;border-bottom:1px solid transparent}
 .ptoc a:hover{border-bottom-color:var(--text-secondary)}
 @media(min-width:900px){.ptoc ol{columns:2;column-gap:30px}.ptoc li{break-inside:avoid}}
-/*TOCCSS:END*/
-/* 장 머리 결론 — 2026-08-24. 훑는 사람이 처음 만나는 문단이다. */
-.pclaim{border-left:3px solid var(--accent);padding:2px 0 2px 15px;
- margin:18px 0 20px;text-align:left}
-.pclaim .h{font-size:.72rem;font-weight:800;letter-spacing:.05em;
- color:var(--accent);margin-bottom:5px}
-.pclaim p{margin:0;line-height:1.8;font-size:1.0rem}
-</style><link rel="stylesheet" href="vendor/fonts.css"><style id="glancecss">
+/*TOCCSS:END*/</style><link rel="stylesheet" href="vendor/fonts.css"><style id="glancecss">
 .glance{margin:26px 0 8px;padding:18px 20px 14px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
 .glance .gl-h{font-size:.78rem;font-weight:800;letter-spacing:.08em;color:var(--text-secondary);margin-bottom:12px}
 .gl-lights{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -870,7 +870,7 @@ html body > footer{max-width:calc(var(--w-col) - 64px);width:calc(100% - 64px);
 <h2 id="매수-5원칙-판정">매수 5원칙 판정</h2>
 <figure class="fig"><div class="tblwrap"><table class="tw"><thead><tr><th class="n">판정</th><th>원칙</th><th>근거</th></tr></thead><tbody><tr><td class="n"><span class="mut"> </span></td><td><b>① 시나리오 모델 (M)</b></td><td>거시 국면. <a href="jeonjo.html">중공황 전조현상</a>·<a href="jeoji-kospi.html">제오지산수</a>에서 본다</td></tr><tr><td class="n"><span class="mut"> </span></td><td><b>② 초고성장 내러티브 (N)</b></td><td>메가트렌드·주도업종인가. 사람이 판단한다</td></tr><tr class="bad"><td class="n"><span class="no">✕</span></td><td><b>③ 재무 QVG</b></td><td>실적 미확인. 10% 이상을 기준으로 본다</td></tr><tr class="bad"><td class="n"><span class="no">✕</span></td><td><b>④ 수급 DS</b></td><td>최근 20일 외국인 -84만주 · 기관 -74만주. <b>쌍끌이</b>가 기준</td></tr><tr class="bad"><td class="n"><span class="no">✕</span></td><td><b>⑤ 추세 T</b></td><td><b>20주선 52,610원</b> · 종가 대비 −21.9%. 20주선 위여야 매수 구간</td></tr></tbody></table></div><figcaption>이야기꾼 <a href="methodology.html">매수 5원칙</a>. ①②는 기계가 판정할 수 없어 비워 둔다. 억지로 표시하면 근거 없는 확신이 된다.</figcaption></figure>
 
-<div class="verdict"><p>⚠ 지표가 서로 다른 말을 하는 곳 2군데</p><ul><li>오디션 28위인데 미너비니 추세 템플릿은 3/8이다.<br><span class="sm">순위는 과거 상승의 결과이고 템플릿은 현재 추세를 본다. 많이 올랐지만 추세는 이미 깨진 상태일 수 있다.</span></li><li>단기는 20일선 위로 올라섰는데 20주선 아래이다.<br><span class="sm">반등 자리로 보일 수 있지만 이야기꾼 기준으로 20주선 아래는 매수 구간이 아니다. 단기 선과 추세 선이 서로 다른 말을 한다.</span></li></ul><p class="note">사실을 대조한 것이지 매매 판단이 아니다. 어느 쪽이 맞는지는 이 페이지가 답하지 않는다.</p></div>
+<div class="verdict"><p>⚠ 지표가 서로 다른 말을 하는 곳 3군데</p><ul><li>오디션 28위인데 미너비니 추세 템플릿은 3/8이다.<br><span class="sm">순위는 과거 상승의 결과이고 템플릿은 현재 추세를 본다. 많이 올랐지만 추세는 이미 깨진 상태일 수 있다.</span></li><li>목표가 상승여력 +166%인데 추세는 3/8이다.<br><span class="sm">목표가는 실적 전망을 반영하고 템플릿은 가격 흐름을 본다. 둘이 벌어져 있으면 어느 쪽이 먼저 틀렸는지를 봐야 한다.</span></li><li>단기는 20일선 위로 올라섰는데 20주선 아래이다.<br><span class="sm">반등 자리로 보일 수 있지만 이야기꾼 기준으로 20주선 아래는 매수 구간이 아니다. 단기 선과 추세 선이 서로 다른 말을 한다.</span></li></ul><p class="note">사실을 대조한 것이지 매매 판단이 아니다. 어느 쪽이 맞는지는 이 페이지가 답하지 않는다.</p></div>
 
 <h2 id="추세-20주선-추세-템플릿-vcp">추세: 20주선 · 추세 템플릿 · VCP</h2>
 <figure class="fig"><div class="cbox"><canvas id="p1"></canvas></div><figcaption><span class="freq d">일간</span>20주선(빨강)이 이야기꾼의 생명선이다. 이 위에 있어야 매수 구간이다. 회색은 20일선, 주황은 20개월선이다.</figcaption></figure><script>(window.__ST=window.__ST||[]).push({"id": "p1", "t": "브이엠 — 종가와 20일선 · 20주선 · 20개월선", "l": ["25-04-16", "25-04-17", "25-04-18", "25-04-21", "25-04-22", "25-04-23", "25-04-24", "25-04-25", "25-04-28", "25-04-29", "25-04-30", "25-05-02", "25-05-07", "25-05-08", "25-05-09", "25-05-12", "25-05-13", "25-05-14", "25-05-15", "25-05-16", "25-05-19", "25-05-20", "25-05-21", "25-05-22", "25-05-23", "25-05-26", "25-05-27", "25-05-28", "25-05-29", "25-05-30", "25-06-02", "25-06-04", "25-06-05", "25-06-09", "25-06-10", "25-06-11", "25-06-12", "25-06-13", "25-06-16", "25-06-17", "25-06-18", "25-06-19", "25-06-20", "25-06-23", "25-06-24", "25-06-25", "25-06-26", "25-06-27", "25-06-30", "25-07-01", "25-07-02", "25-07-03", "25-07-04", "25-07-07", "25-07-08", "25-07-09", "25-07-10", "25-07-11", "25-07-14", "25-07-15", "25-07-16", "25-07-17", "25-07-18", "25-07-21", "25-07-22", "25-07-23", "25-07-24", "25-07-25", "25-07-28", "25-07-29", "25-07-30", "25-07-31", "25-08-01", "25-08-04", "25-08-05", "25-08-06", "25-08-07", "25-08-08", "25-08-11", "25-08-12", "25-08-13", "25-08-14", "25-08-18", "25-08-19", "25-08-20", "25-08-21", "25-08-22", "25-08-25", "25-08-26", "25-08-27", "25-08-28", "25-08-29", "25-09-01", "25-09-02", "25-09-03", "25-09-04", "25-09-05", "25-09-08", "25-09-09", "25-09-10", "25-09-11", "25-09-12", "25-09-15", "25-09-16", "25-09-17", "25-09-18", "25-09-19", "25-09-22", "25-09-23", "25-09-24", "25-09-25", "25-09-26", "25-09-29", "25-09-30", "25-10-01", "25-10-02", "25-10-10", "25-10-13", "25-10-14", "25-10-15", "25-10-16", "25-10-17", "25-10-20", "25-10-21", "25-10-22", "25-10-23", "25-10-24", "25-10-27", "25-10-28", "25-10-29", "25-10-30", "25-10-31", "25-11-03", "25-11-04", "25-11-05", "25-11-06", "25-11-07", "25-11-10", "25-11-11", "25-11-12", "25-11-13", "25-11-14", "25-11-17", "25-11-18", "25-11-19", "25-11-20", "25-11-21", "25-11-24", "25-11-25", "25-11-26", "25-11-27", "25-11-28", "25-12-01", "25-12-02", "25-12-03", "25-12-04", "25-12-05", "25-12-08", "25-12-09", "25-12-10", "25-12-11", "25-12-12", "25-12-15", "25-12-16", "25-12-17", "25-12-18", "25-12-19", "25-12-22", "25-12-23", "25-12-24", "25-12-26", "25-12-29", "25-12-30", "26-01-02", "26-01-05", "26-01-06", "26-01-07", "26-01-08", "26-01-09", "26-01-12", "26-01-13", "26-01-14", "26-01-15", "26-01-16", "26-01-19", "26-01-20", "26-01-21", "26-01-22", "26-01-23", "26-01-26", "26-01-27", "26-01-28", "26-01-29", "26-01-30", "26-02-02", "26-02-03", "26-02-04", "26-02-05", "26-02-06", "26-02-09", "26-02-10", "26-02-11", "26-02-12", "26-02-13", "26-02-19", "26-02-20", "26-02-23", "26-02-24", "26-02-25", "26-02-26", "26-02-27", "26-03-03", "26-03-04", "26-03-05", "26-03-06", "26-03-09", "26-03-10", "26-03-11", "26-03-12", "26-03-13", "26-03-16", "26-03-17", "26-03-18", "26-03-19", "26-03-20", "26-03-23", "26-03-24", "26-03-25", "26-03-26", "26-03-27", "26-03-30", "26-03-31", "26-04-01", "26-04-02", "26-04-03", "26-04-06", "26-04-07", "26-04-08", "26-04-09", "26-04-10", "26-04-13", "26-04-14", "26-04-15", "26-04-16", "26-04-17", "26-04-20", "26-04-21", "26-04-22", "26-04-23", "26-04-24", "26-04-27", "26-04-28", "26-04-29", "26-04-30", "26-05-04", "26-05-06", "26-05-07", "26-05-08", "26-05-11", "26-05-12", "26-05-13", "26-05-14", "26-05-15", "26-05-18", "26-05-19", "26-05-20", "26-05-21", "26-05-22", "26-05-26", "26-05-27", "26-05-28", "26-05-29", "26-06-01", "26-06-02", "26-06-04", "26-06-05", "26-06-08", "26-06-09", "26-06-10", "26-06-11", "26-06-12", "26-06-15", "26-06-16", "26-06-17", "26-06-18", "26-06-19", "26-06-22", "26-06-23", "26-06-24", "26-06-25", "26-06-26", "26-06-29", "26-06-30", "26-07-01", "26-07-02", "26-07-03", "26-07-06", "26-07-07", "26-07-08", "26-07-09", "26-07-10", "26-07-13", "26-07-14", "26-07-15", "26-07-16", "26-07-20", "26-07-21", "26-07-22", "26-07-23", "26-07-24", "26-07-27", "26-07-28", "26-07-29", "26-07-30", "26-07-31", "26-08-03", "26-08-04", "26-08-05", "26-08-06", "26-08-07", "26-08-10", "26-08-11", "26-08-12", "26-08-13", "26-08-14", "26-08-18", "26-08-19", "26-08-20", "26-08-21", "26-08-24", "26-08-25", "26-08-26", "26-08-27", "26-08-28", "26-08-31", "26-09-01", "26-09-02", "26-09-03", "26-09-04", "26-09-07", "26-09-08", "26-09-09", "26-09-10", "26-09-11", "26-09-14", "26-09-15", "26-09-16", "26-09-17", "26-09-18", "26-09-21", "26-09-22", "26-09-23", "26-09-28", "26-09-29", "26-09-30", "26-10-01", "26-10-02", "26-10-06", "26-10-07", "26-10-08", "26-10-12", "26-10-13", "26-10-14", "26-10-15", "26-10-16", "26-10-19", "26-10-20", "26-10-21", "26-10-22", "26-10-23", "26-10-26", "26-10-27", "26-10-28", "26-10-29", "26-10-30", "26-11-02", "26-11-03", "26-11-04", "26-11-05", "26-11-06", "26-11-09", "26-11-10", "26-11-11", "26-11-12", "26-11-13", "26-11-16", "26-11-17", "26-11-18", "26-11-19", "26-11-20", "26-11-23", "26-11-24", "26-11-25", "26-11-26", "26-11-27", "26-11-30", "26-12-01", "26-12-02", "26-12-03", "26-12-04"], "yt": "원", "dp": 0, "u": "원", "xt": 12, "d": [{"label": "종가", "data": [10740, 10890, 10720, 10710, 10600, 11600, 11800, 12720, 12640, 12390, 11600, 11900, 11330, 11000, 11500, 11820, 12110, 11770, 12440, 12220, 13050, 12900, 12800, 12610, 12200, 12690, 12690, 13440, 12800, 12130, 12240, 12500, 12630, 12350, 12160, 12780, 12900, 12330, 12140, 12700, 12410, 12000, 12130, 11800, 12420, 12450, 12510, 12650, 12640, 11930, 11980, 12530, 12290, 11820, 11580, 10880, 10810, 10640, 10520, 11340, 11230, 11230, 11130, 11140, 10790, 10550, 10570, 10890, 11280, 11070, 11050, 11070, 10760, 10600, 10660, 10580, 10630, 11160, 11380, 11390, 11740, 11490, 11050, 10830, 10620, 10500, 10530, 10740, 10960, 11560, 11780, 12290, 12500, 13060, 13150, 13850, 13830, 13790, 14020, 13770, 13790, 14740, 14780, 14850, 16620, 17030, 18100, 17700, 17070, 17960, 17730, 16870, 17420, 17500, 18000, 19970, 19950, 20850, 21200, 21600, 22050, 21350, 22550, 22750, 22550, 22800, 23500, 25000, 24450, 25350, 25450, 24100, 23450, 25000, 23800, 24500, 24550, 25900, 25450, 26000, 25900, 25450, 26450, 24800, 24800, 24050, 23300, 23750, 24300, 23350, 23850, 25000, 23900, 25000, 27100, 26250, 26600, 28150, 29400, 29550, 29200, 28950, 26850, 26150, 28300, 29250, 28700, 29950, 27750, 27800, 29200, 28300, 30200, 30500, 31750, 31750, 30400, 28600, 27100, 27750, 27350, 27200, 27050, 26700, 28650, 26500, 25500, 24600, 24650, 25300, 28000, 29350, 30000, 30050, 27150, 30150, 29500, 27150, 27250, 31150, 31800, 34000, 34800, 34050, 34100, 35300, 34650, 41350, 41050, 42250, 41600, 38450, 32750, 39450, 43400, 39900, 41350, 40000, 39550, 38700, 40000, 41050, 45900, 48800, 47650, 44250, 46950, 47750, 45300, 44700, 41350, 38750, 41650, 40650, 41450, 39950, 39350, 43500, 43250, 46000, 46150, 46650, 50000, 50200, 55100, 55000, 54600, 54500, 57100, 55800, 55900, 56900, 57400, 53400, 55900, 56800, 58500, 55500, 58400, 60000, 58100, 59600, 54200, 56000, 52100, 52300, 59900, 64500, 66200, 64000, 61200, 58900, 55800, 54200, 69500, 68000, 60300, 76600, 80800, 85100, 97000, 93900, 92500, 87600, 93500, 88400, 102800, 89400, 93300, 100000, 107600, 106100, 109300, 119700, 99500, 101900, 97300, 87200, 85000, 86600, 103400, 96400, 114700, 115900, 108300, 93000, 89300, 82100, 81600, 73300, 74900, 62900, 57100, 50600, 65500, 64000, 66900, 68200, 64200, 60500, 67600, 72400, 68300, 68500, 68200, 66700, 63100, 62700, 58100, 58500, 60100, 58900, 60500, 58000, 56500, 54100, 55800, 51900, 52800, 53400, 51100, 49600, 50600, 48650, 48200, 48900, 51900, 52800, 55100, 54600, 56600, 62400, 60000, 61000, 63000, 70800, 66100, 70400, 64500, 67100, 62100, 61100, 56100, 46700, 49200, 50300, 46400, 45250, 42000, 41000, 38800, 43200, 45550, 44300, 41000, 41700, 38650, 39300, 33100, 30150, 31400, 34000, 38900, 39250, 41200, 36850, 35450, 36900, 41000, 37250, 36450, 37800, 34000, 33650, 35550, 38450, 38950, 39250, 39150, 41100], "borderColor": "#1161c4", "borderWidth": 2, "pointRadius": 0, "tension": 0.1}, {"label": "20일선", "data": [10988, 11008, 11004, 11002, 10988, 10962, 10964, 11030, 11102, 11148, 11156, 11189, 11230, 11280, 11347, 11426, 11471, 11510, 11572, 11625, 11740, 11841, 11945, 12040, 12120, 12174, 12219, 12255, 12263, 12250, 12282, 12312, 12377, 12444, 12478, 12526, 12565, 12593, 12578, 12602, 12570, 12525, 12492, 12451, 12462, 12450, 12441, 12402, 12394, 12384, 12370, 12372, 12355, 12328, 12300, 12204, 12100, 12016, 11934, 11866, 11808, 11769, 11719, 11686, 11604, 11510, 11412, 11324, 11256, 11214, 11167, 11094, 11018, 10956, 10910, 10896, 10886, 10912, 10956, 10958, 10984, 10996, 10992, 10977, 10968, 10966, 10964, 10956, 10940, 10965, 11002, 11062, 11150, 11272, 11397, 11560, 11720, 11852, 11984, 12103, 12206, 12368, 12554, 12756, 13056, 13382, 13760, 14108, 14414, 14734, 15032, 15260, 15506, 15728, 15971, 16277, 16583, 16936, 17295, 17686, 18100, 18430, 18818, 19214, 19510, 19798, 20068, 20434, 20802, 21172, 21558, 21920, 22221, 22596, 22886, 23112, 23342, 23595, 23808, 24028, 24220, 24425, 24620, 24722, 24835, 24898, 24888, 24825, 24818, 24718, 24638, 24682, 24705, 24705, 24870, 24958, 25060, 25172, 25370, 25548, 25712, 25888, 25908, 25975, 26150, 26410, 26680, 26990, 27162, 27385, 27652, 27818, 28132, 28408, 28640, 28915, 29105, 29128, 29012, 28922, 28830, 28742, 28752, 28780, 28798, 28660, 28500, 28232, 28078, 27952, 27892, 27945, 27935, 27912, 27682, 27602, 27558, 27485, 27492, 27662, 27885, 28225, 28612, 28980, 29252, 29692, 30150, 30988, 31808, 32655, 33335, 33790, 33928, 34398, 35210, 35698, 36290, 36932, 37548, 37925, 38335, 38688, 39242, 39980, 40658, 41105, 41720, 42040, 42252, 42375, 42362, 42378, 42822, 42882, 42785, 42788, 42688, 42862, 43048, 43412, 43720, 44000, 44205, 44275, 44648, 45185, 45568, 45905, 46495, 47050, 47778, 48685, 49472, 50110, 50832, 51675, 52632, 53232, 53990, 54690, 55288, 55935, 56145, 56435, 56285, 56150, 56415, 56915, 57370, 57780, 58045, 58145, 58065, 58105, 58785, 59345, 59435, 60490, 61610, 62865, 64810, 66525, 68440, 70020, 72090, 73895, 76040, 77285, 78640, 80440, 82760, 85120, 87795, 91070, 92570, 94265, 96115, 96645, 96855, 96930, 97250, 97375, 98485, 99900, 100640, 100870, 100195, 99830, 99245, 97910, 96275, 94115, 91505, 88050, 86350, 84455, 82935, 81985, 80945, 79640, 77850, 76650, 74330, 71960, 69955, 68640, 67330, 66360, 65185, 64445, 63705, 63505, 63675, 64045, 63595, 63100, 62545, 61730, 61160, 60805, 59980, 58840, 57955, 56962, 55962, 55072, 54512, 54018, 53868, 53672, 53498, 53672, 53648, 53798, 54122, 54958, 55472, 56398, 56982, 57668, 58218, 58792, 59068, 58970, 59020, 59090, 58815, 58438, 57782, 57102, 56212, 55252, 54530, 53695, 52595, 51140, 49768, 48212, 46642, 44795, 43260, 41905, 41045, 40672, 40272, 39600, 39052, 38635, 38585, 38398, 38280, 38010, 37432, 36900, 36628, 36465, 36480, 36478, 36780, 37328], "borderColor": "#9ca3af", "borderWidth": 1.4, "pointRadius": 0, "tension": 0.2}, {"label": "20주선", "data": [8572, 8579, 8570, 8812, 8806, 8856, 8866, 8912, 9203, 9190, 9151, 9166, 9392, 9376, 9400, 9650, 9664, 9647, 9680, 9670, 9963, 9956, 9950, 9941, 9920, 10197, 10197, 10234, 10202, 10169, 10424, 10436, 10443, 10668, 10659, 10690, 10696, 10668, 10904, 10932, 10918, 10898, 10904, 11112, 11144, 11145, 11148, 11155, 11359, 11324, 11326, 11354, 11342, 11478, 11466, 11430, 11427, 11418, 11468, 11508, 11503, 11503, 11498, 11585, 11568, 11556, 11556, 11572, 11652, 11642, 11641, 11642, 11626, 11616, 11619, 11615, 11618, 11644, 11644, 11644, 11662, 11650, 11677, 11666, 11656, 11650, 11651, 11638, 11649, 11679, 11690, 11716, 11804, 11832, 11837, 11872, 11871, 11924, 11936, 11924, 11924, 11972, 12116, 12120, 12208, 12228, 12282, 12592, 12560, 12605, 12594, 12550, 12810, 12814, 12840, 12938, 13326, 13762, 13779, 13799, 13822, 13786, 14282, 14292, 14282, 14295, 14330, 14964, 14936, 14981, 14986, 14918, 15484, 15562, 15502, 15537, 15540, 16202, 16180, 16207, 16202, 16180, 16888, 16805, 16805, 16768, 16730, 17386, 17413, 17366, 17390, 17448, 18086, 18142, 18246, 18204, 18222, 19084, 19147, 19154, 19137, 19124, 19929, 19894, 20002, 20049, 20022, 20961, 20851, 20854, 20924, 21764, 21859, 21874, 22935, 22935, 22868, 22778, 22702, 23476, 23456, 23448, 23440, 23423, 24164, 24056, 24006, 23962, 23964, 24492, 24627, 24694, 24727, 24730, 25182, 25332, 25300, 25182, 25187, 25901, 25934, 26044, 26084, 26046, 26752, 26812, 27548, 27882, 27868, 27928, 27895, 28750, 28465, 28800, 28998, 29818, 29890, 29822, 29800, 29758, 30552, 30605, 30848, 30992, 30935, 31920, 32055, 32095, 31972, 31942, 32738, 32608, 32752, 32702, 32742, 33575, 33545, 33752, 33740, 33878, 34935, 34960, 35128, 35138, 35382, 36802, 36782, 36778, 36908, 36842, 38190, 38240, 38265, 38065, 39425, 39470, 39555, 39405, 40865, 40945, 40850, 40925, 40655, 41930, 41735, 41745, 42125, 42355, 44310, 44200, 44060, 43945, 45400, 45320, 46085, 46010, 47792, 48608, 48818, 49032, 49628, 52820, 52750, 52505, 52800, 52545, 56322, 55652, 55848, 56182, 56562, 60165, 60325, 60845, 59835, 59955, 63055, 62550, 62440, 62520, 63360, 66100, 67015, 67075, 66695, 69175, 68990, 68630, 68605, 68190, 70000, 69400, 69110, 68785, 69530, 70348, 70492, 70558, 70358, 70172, 71318, 71558, 71352, 71362, 71348, 72610, 72430, 72410, 72180, 72805, 72885, 72825, 72905, 72780, 72850, 72730, 72815, 72620, 72665, 72545, 72430, 72355, 72405, 72308, 72048, 72082, 72232, 72278, 72392, 72348, 72448, 72738, 73028, 73078, 73178, 73568, 73332, 73628, 73332, 73462, 73622, 73572, 73322, 72852, 72978, 72092, 71898, 71840, 71678, 71628, 68718, 68938, 69055, 68992, 68828, 66492, 66340, 66372, 66062, 65915, 62105, 62235, 62480, 62498, 62595, 59342, 59272, 59345, 59550, 59362, 56015, 56082, 55892, 55875, 55970, 52478, 52502, 52518, 52512, 52610], "borderColor": "#d21f3c", "borderWidth": 1.8, "pointRadius": 0, "tension": 0.2}, {"label": "20개월선", "data": [12074, 12081, 12072, 12072, 12066, 12116, 12126, 12172, 12168, 12156, 12116, 11897, 11868, 11852, 11877, 11893, 11908, 11890, 11924, 11913, 11954, 11947, 11942, 11932, 11912, 11936, 11936, 11974, 11942, 11908, 11874, 11886, 11893, 11879, 11870, 11900, 11906, 11878, 11868, 11896, 11882, 11862, 11868, 11852, 11882, 11884, 11887, 11894, 11894, 11712, 11715, 11742, 11730, 11707, 11695, 11660, 11656, 11648, 11642, 11683, 11678, 11678, 11672, 11673, 11656, 11644, 11644, 11660, 11680, 11670, 11668, 11670, 11502, 11494, 11498, 11494, 11496, 11522, 11534, 11534, 11552, 11539, 11517, 11506, 11496, 11490, 11491, 11502, 11512, 11542, 11554, 11579, 11518, 11546, 11550, 11586, 11584, 11582, 11594, 11582, 11582, 11630, 11632, 11636, 11724, 11744, 11798, 11778, 11746, 11791, 11780, 11736, 11764, 11768, 11965, 12064, 12062, 12108, 12125, 12145, 12168, 12132, 12192, 12202, 12192, 12205, 12240, 12315, 12288, 12332, 12338, 12270, 12690, 12767, 12707, 12742, 12744, 12812, 12790, 12817, 12812, 12790, 12840, 12757, 12757, 12720, 12682, 12704, 12732, 12684, 12710, 12767, 13150, 13206, 13310, 13268, 13286, 13363, 13426, 13433, 13416, 13403, 13298, 13263, 13370, 13418, 13390, 13453, 13343, 13346, 13416, 13370, 13466, 14213, 14276, 14276, 14208, 14118, 14043, 14076, 14056, 14048, 14040, 14023, 14120, 14013, 13963, 13918, 13920, 13953, 14088, 14156, 14188, 14190, 14732, 14882, 14849, 14732, 14736, 14932, 14964, 15074, 15114, 15076, 15079, 15139, 15106, 15442, 15426, 15486, 15454, 16784, 16500, 16834, 17032, 16857, 16930, 16862, 16840, 16797, 16862, 16914, 17157, 17302, 17244, 17074, 17210, 17250, 17127, 17097, 16930, 16800, 18382, 18332, 18372, 18297, 18267, 18474, 18462, 18600, 18607, 18632, 18800, 18810, 19054, 19050, 19030, 19024, 19154, 19090, 19094, 19144, 19170, 18970, 21304, 21350, 21434, 21284, 21430, 21510, 21414, 21490, 21220, 21310, 21114, 21124, 21504, 21734, 21820, 21710, 21570, 21454, 23822, 23742, 24506, 24432, 24046, 24862, 25072, 25286, 25882, 25726, 25656, 25412, 25706, 25452, 26172, 25502, 25696, 26032, 26412, 26336, 26496, 32162, 31152, 31272, 31042, 30538, 30428, 30508, 31348, 30998, 31912, 31972, 31592, 30828, 30642, 30282, 30258, 29842, 29922, 29322, 29032, 28708, 29452, 32309, 32454, 32519, 32319, 32134, 32489, 32729, 32524, 32534, 32519, 32444, 32264, 32244, 32014, 32034, 32114, 32054, 32134, 32009, 31934, 34269, 34354, 34159, 34204, 34234, 34119, 34044, 34094, 33996, 33974, 34009, 34159, 34204, 34319, 34294, 34394, 34684, 34564, 34614, 34714, 37777, 37542, 37757, 37462, 37592, 37342, 37292, 37042, 36572, 36697, 36752, 36557, 36500, 36337, 36287, 36177, 36397, 36514, 36452, 36287, 37812, 37659, 37692, 37382, 37234, 37296, 37426, 37672, 37689, 37786, 37569, 37499, 37572, 37776, 37589, 37549, 37616, 37426, 37409, 37504, 37649, 39016, 39032, 39026, 39124], "borderColor": "#b45309", "borderWidth": 1.6, "pointRadius": 0, "tension": 0.2}]});</script>
@@ -1043,10 +1043,27 @@ window.__qbRegister=function(){echarts.registerTheme('charlie', {"color": ["#d21
 <p class="kb-note">※ 최근 4분기 값은 DART 분기 실적(4분기는 연간에서 1~3분기를 뺀 값)과 KRX 보통주 시가총액으로 계산했다. 순이익은 연결 재무제표의 당기순이익이다. 지난해 실적 값은 KIS가 주는 PER·PBR이다(2026-12-04). 업종 묶음은 이 사이트가 사업 설명으로 나눴다. 목표주가와 적정가는 계산하지 않는다.</p>
 
 <h2 id="증권사-목표가">증권사 목표가</h2>
-<p class="note">최근 6개월 증권사 목표가가 없다. KIS <code>invest-opbysec</code> 기준이다.</p>
+
+<figure class="fig"><div class="tblwrap"><table class="tw">
+<thead><tr><th>구분</th><th class="n">값</th><th class="n">현재가 대비</th></tr></thead>
+<tbody>
+<tr class="cur"><td><b>평균 목표가</b></td><td class="n"><b>109,250원</b></td><td class="n good"><b>+166%</b></td></tr>
+<tr><td>중앙값</td><td class="n">112,500원</td><td class="n">+174%</td></tr>
+<tr><td>최고 / 최저</td><td class="n">140,000 / 72,000</td><td class="n">+241% / +75%</td></tr>
+<tr><td>매수 의견</td><td class="n">3 / 4건</td><td class="n">75%</td></tr>
+</tbody></table></div>
+<figcaption>최근 6개월 4개 리포트. 출처 KIS <code>invest-opbysec</code>(TR FHKST663400C0).</figcaption></figure>
+
+<figure class="fig"><div class="tblwrap"><table class="tw">
+<thead><tr><th>증권사</th><th class="n">날짜</th><th class="n">의견</th><th class="n">목표가</th><th class="n">현재가 대비</th></tr></thead>
+<tbody><tr><td>유진투자</td><td class="n">2026-11-19</td><td class="n">BUY</td><td class="n good">72,000</td><td class="n">+75%</td></tr><tr><td>신한투자증권</td><td class="n">2026-08-06</td><td class="n">매수</td><td class="n">105,000</td><td class="n">+155%</td></tr><tr><td>대신</td><td class="n">2026-07-07</td><td class="n">BUY</td><td class="n good">120,000</td><td class="n">+192%</td></tr><tr><td>다올투자</td><td class="n">2026-06-12</td><td class="n">BUY</td><td class="n good">140,000</td><td class="n">+241%</td></tr></tbody></table></div>
+<figcaption>최근 12건.</figcaption></figure>
+
+<p class="note">⚠ 목표가는 증권사의 의견이지 예측이 아니다.
+매수 의견 비율이 높은 것은 국내 리서치의 구조적 특성이기도 한다. 매도 리포트가 드물다. 목표가 자체보다 최근 방향(상향/하향)이 정보에 가깝다.</p>
 
 <h2 id="관련-기사">관련 기사</h2>
-<div class="tblwrap"><table><thead><tr><th class="n">날짜</th><th>언론사</th><th>제목</th></tr></thead><tbody><tr><td class="n">Fri, 04 Dec</td><td>철강금속신문</td><td><a href="https://news.google.com/rss/articles/CBMiakFVX3lxTE5icGVZSTAwUUtYOFdqOHFmQVpYTVRGdUxNVzBESVFMVWFUOElDZHVvTjZtbUJKb1E0UUtVdDd2OGdZaUJiSWJ1YnR2c1RiRERzcjNINmo4dC1aVVl0ZWJYVlk5bmRxSFFlenc?oc=5" target="_blank" rel="noopener nofollow">[무역의날] 에이치브이엠, 첨단 철강금속 소재로 수출 날개 ‘3천만불탑’</a></td></tr><tr><td class="n">Fri, 04 Dec</td><td>뉴스톱</td><td><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE9ZQlBheXVrTk16U2ZpQTg5b3JvbDNoUWQ1bjZfSk9Ga2QwSEs1dGx4SGdqaDRoekhwU0RudFJLTnhZdkFhRTlvZTV3dGtTalNIb1B3SzNxTmFwckwxX0E?oc=5" target="_blank" rel="noopener nofollow">BNW인베스트, 브이엠 투자로 400억 벌었다</a></td></tr><tr><td class="n">Fri, 04 Dec</td><td>와이드경제</td><td><a href="https://news.google.com/rss/articles/CBMibEFVX3lxTFB0eTZqZnRWMTZPQ1dmNFd4UlhyWEZGMXlSUnRfcE9lUWgyRERGd0wyV1dZYkloWEZhWXA2V0FWUWVXb3ltTVk1U1RwUGl4MVAzaVIyM2RaTXJ3WU82bW5yYWRUV2ZxMklfaHltYw?oc=5" target="_blank" rel="noopener nofollow">[특징주] 브이엠, 美 반도체주 강세·반도체 장비 테마 훈풍에 14%대 급등…4만 4,650원 돌파</a></td></tr><tr><td class="n">Fri, 04 Dec</td><td>디지털투데이</td><td><a href="https://news.google.com/rss/articles/CBMie0FVX3lxTFBsUW9BMGEzOTFuYkdzWllVTEp5R2NqUTYzUnFTbGp4dkg5YTdfbU5sdU9WLWtQUnhiYkZtMDBLelp3eS1xSnRqdUEyN3dydVRMN0Yzd1VzMUFiT2J1Nkt1YXp4NkFncVVJVUFqTC1RNHlObjFvdkVUazFnaw?oc=5" target="_blank" rel="noopener nofollow">브이엠, 주주 삼성자산운용 측 주식등 보유 비율 5.03%p 증가</a></td></tr><tr><td class="n">Fri, 04 Dec</td><td>파이낸스투데이</td><td><a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE42T0JPZy0yR2t4RktvY1BuYV81NmpFVmw1M1FKOFRoWHRfendocTh5eTRMVjVxOHlsUGc3TVdfREpLS2hRZXpUbWdMREd5dEgyRmhZZGNWNnpia3pBTjJoZzFwSjJERzFmalNidg?oc=5" target="_blank" rel="noopener nofollow">브이엠, 삼성자산운용 지분 5.03% 신규 보고…보유 주식 1,335,980주</a></td></tr><tr><td class="n">Fri, 04 Dec</td><td>파이낸셜뉴스</td><td><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE5WOHdWbDZVRG1nNW5NQjBvZU1CVWVBX3VfQ2VMdGhVcnE2YnhOV1RkWDFmdXNHWk5hMzAwakczWXBYelN4MVk5LWtRYWhReFJ5Q25pX0JrU2Y5Zw?oc=5" target="_blank" rel="noopener nofollow">오전 이슈 [반도체] : 그린리소스, 티이엠씨, 브이엠, 아스플로, 엑시콘</a></td></tr></tbody></table></div><p class="note">출처 구글 뉴스 · 2026-12-04 기준. 「브이엠」 로 찾았고 제목에 검색어가 실제로 들어간 기사만 골랐다. 제목을 누르면 원문으로 간다.<br>⚠ 제목은 기사 내용을 요약하지 않는다. 뉴스는 이 페이지의 분석과 별개이며, 내용이 서로 다를 수 있다.</p>
+<div class="tblwrap"><table><thead><tr><th class="n">날짜</th><th>언론사</th><th>제목</th></tr></thead><tbody><tr><td class="n">Fri, 04 Dec</td><td>철강금속신문</td><td><a href="https://news.google.com/rss/articles/CBMiakFVX3lxTE5icGVZSTAwUUtYOFdqOHFmQVpYTVRGdUxNVzBESVFMVWFUOElDZHVvTjZtbUJKb1E0UUtVdDd2OGdZaUJiSWJ1YnR2c1RiRERzcjNINmo4dC1aVVl0ZWJYVlk5bmRxSFFlenc?oc=5" target="_blank" rel="noopener nofollow">[무역의날] 에이치브이엠, 첨단 철강금속 소재로 수출 날개 ‘3천만불탑’</a></td></tr><tr><td class="n">Fri, 04 Dec</td><td>뉴스톱</td><td><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE9ZQlBheXVrTk16U2ZpQTg5b3JvbDNoUWQ1bjZfSk9Ga2QwSEs1dGx4SGdqaDRoekhwU0RudFJLTnhZdkFhRTlvZTV3dGtTalNIb1B3SzNxTmFwckwxX0E?oc=5" target="_blank" rel="noopener nofollow">BNW인베스트, 브이엠 투자로 400억 벌었다</a></td></tr><tr><td class="n">Fri, 04 Dec</td><td>뉴스토마토</td><td><a href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE5fT3RYdzZMcE1xTHFXMF9ENG5QaE1OU3ZQTi1VTVBZOTNGUWpVa2t5eV95QzBUNUtTMGxqWW44MVdyeWY3TmxNTXBLRUNmTk11VFRaZzZYYll2ajllRmxBMw?oc=5" target="_blank" rel="noopener nofollow">[IB토마토]BNW인베, 브이엠 투자 4년 만에 2.8배 회수…8배 평가익은 놓쳐</a></td></tr><tr><td class="n">Fri, 04 Dec</td><td>와이드경제</td><td><a href="https://news.google.com/rss/articles/CBMibEFVX3lxTFB0eTZqZnRWMTZPQ1dmNFd4UlhyWEZGMXlSUnRfcE9lUWgyRERGd0wyV1dZYkloWEZhWXA2V0FWUWVXb3ltTVk1U1RwUGl4MVAzaVIyM2RaTXJ3WU82bW5yYWRUV2ZxMklfaHltYw?oc=5" target="_blank" rel="noopener nofollow">[특징주] 브이엠, 美 반도체주 강세·반도체 장비 테마 훈풍에 14%대 급등…4만 4,650원 돌파</a></td></tr><tr><td class="n">Fri, 04 Dec</td><td>디지털투데이</td><td><a href="https://news.google.com/rss/articles/CBMie0FVX3lxTFBsUW9BMGEzOTFuYkdzWllVTEp5R2NqUTYzUnFTbGp4dkg5YTdfbU5sdU9WLWtQUnhiYkZtMDBLelp3eS1xSnRqdUEyN3dydVRMN0Yzd1VzMUFiT2J1Nkt1YXp4NkFncVVJVUFqTC1RNHlObjFvdkVUazFnaw?oc=5" target="_blank" rel="noopener nofollow">브이엠, 주주 삼성자산운용 측 주식등 보유 비율 5.03%p 증가</a></td></tr><tr><td class="n">Fri, 04 Dec</td><td>파이낸스투데이</td><td><a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE42T0JPZy0yR2t4RktvY1BuYV81NmpFVmw1M1FKOFRoWHRfendocTh5eTRMVjVxOHlsUGc3TVdfREpLS2hRZXpUbWdMREd5dEgyRmhZZGNWNnpia3pBTjJoZzFwSjJERzFmalNidg?oc=5" target="_blank" rel="noopener nofollow">브이엠, 삼성자산운용 지분 5.03% 신규 보고…보유 주식 1,335,980주</a></td></tr></tbody></table></div><p class="note">출처 구글 뉴스 · 2026-12-04 기준. 「브이엠」 로 찾았고 제목에 검색어가 실제로 들어간 기사만 골랐다. 제목을 누르면 원문으로 간다.<br>⚠ 제목은 기사 내용을 요약하지 않는다. 뉴스는 이 페이지의 분석과 별개이며, 내용이 서로 다를 수 있다.</p>
 
 <h2 id="이-페이지의-전제를-검증합니다">이 페이지의 전제를 검증한다</h2><style id="vfcss">
 .vbox{border:1px solid var(--border,rgba(15,23,42,.12));border-radius:12px;
