@@ -1,5 +1,5 @@
 # FOMC 정책금리 목표 (%, 그 달 말 기준) · 당시 연준 의장
-# Source: 연준 openmarket.htm + openmarket_archive.htm · 변경 110건
+# Source: 연준 openmarket.htm + openmarket_archive.htm · 변경 111건
 # 의장은 aboutthefed/bios/board/boardmembership.htm 에서 확인했다(2026-08-29).
 # 2008-12 이전은 단일 목표라 하단=상단이다. 그 뒤로 범위가 됐다.
 # Range: 1990-07 ~ 2026-12 | scripts/fed_official.py
@@ -441,4 +441,4 @@ date,목표하단,목표상단,의장
 2026-09,3.75,4.00,케빈 워시
 2026-10,3.75,4.00,케빈 워시
 2026-11,3.75,4.00,케빈 워시
-2026-12,3.75,4.00,케빈 워시
+2026-12,4.00,4.25,케빈 워시
