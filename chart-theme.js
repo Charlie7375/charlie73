@@ -329,6 +329,55 @@ function regroup(g, self){
   });
 }
 
+/* ── 칸 나누기 (2026-12-11) — options.ctSplit 을 준 차트에서 보조 세로축(y1·y2…)의 계열을 떼어 칸을 따로 만든다.
+   'above'(기본) 는 보조 축 칸이 위, 'below' 는 아래다. 가로축 글자는 맨 아래 칸에만 남는다.
+   생성기는 차트를 예전처럼 1개만 만든다 — 캔버스·설정·플러그인을 여기서 복제한다.
+   ⚠ 나눈 칸은 말풍선을 끈다(읽기 줄이 묶음 전체 값을 읽는다).
+   ⚠ 생성기가 차트에 직접 건 플러그인(표시·띠)은 원래 칸에만 남긴다 — 주 축 값으로 자리를 잡는 표시가 다른 칸에 엉뚱하게 찍힌다.
+     띠처럼 모든 칸에 그려야 하는 것은 options.ctSplitKeep 을 준다.
+   ⚠ 페이지가 chart.data.datasets[k] 를 번호로 고치는 차트(기간 버튼 등)는 번호가 바뀌므로 켜기 전에 확인한다. */
+var GID = 0;
+function split(item, cfg){
+  var o = cfg.options;
+  if (!o || !o.ctSplit || cfg.__split || !document.createElement) return null;
+  var cv = (item && item.canvas) ? item.canvas : (typeof item === 'string' ? document.getElementById(item) : item);
+  var box = cv && cv.parentNode;
+  if (!box || !box.parentNode || !box.parentNode.insertBefore) return null;
+  var sc = o.scales || {}, ds = (cfg.data && cfg.data.datasets) || [], used = {};
+  ds.forEach(function(d){ used[d.yAxisID || 'y'] = 1; });
+  var ys = Object.keys(used).filter(function(k){ return /^y/.test(k); });
+  var main = used.y ? 'y' : ys[0];
+  var others = ys.filter(function(k){ return k !== main; });
+  if (!others.length) return null;
+  cfg.__split = 1;
+  var above = (o.ctSplit !== 'below');
+  var g = 'ct-' + (cv.id || ('g' + (++GID)));
+  var h = box.clientHeight || 360, out = [], ref = above ? box : box.nextSibling;
+  var noTip = function(pl){ return Object.assign({}, pl, {tooltip:{enabled:false}}); };
+  others.forEach(function(k, j){
+    var id = (cv.id || g) + '__' + k, cv2 = document.getElementById(id), b2;
+    if (cv2) { try { var p = _C.getChart(cv2); if (p) p.destroy(); } catch(e) {} }
+    else {
+      b2 = document.createElement('div'); b2.className = box.className || '';
+      b2.style.cssText = 'position:relative;min-height:0;height:' + Math.round(Math.max(150, h * .42)) + 'px;margin:' + (above ? '0 0 10px' : '10px 0 0');
+      cv2 = document.createElement('canvas'); cv2.id = id; cv2.setAttribute('role', 'img');
+      b2.appendChild(cv2); box.parentNode.insertBefore(b2, ref);
+    }
+    var s2 = Object.assign({}, sc[k] || {}, {position:'left', display:true});
+    s2.grid = Object.assign({}, s2.grid, {display:true, drawOnChartArea:true});
+    var sc2 = {y:s2}; Object.keys(sc).forEach(function(x){ if (!/^y/.test(x)) sc2[x] = sc[x]; });
+    var pan = above ? (j === 0 ? 'top' : 'mid') : (j === others.length - 1 ? 'bottom' : 'mid');
+    var o2 = Object.assign({}, o, {ctSplit:false, ctGroup:g, ctPanel:pan, scales:sc2, plugins:noTip(o.plugins)});
+    var d2 = ds.filter(function(d){ return (d.yAxisID || 'y') === k; }).map(function(d){ var c = Object.assign({}, d); c.yAxisID = 'y'; return c; });
+    out.push({cv:cv2, cfg:{type:cfg.type, data:{labels:cfg.data.labels, datasets:d2}, options:o2, plugins:(o.ctSplitKeep ? cfg.plugins : []), __tp0:false, __split:1}});
+  });
+  cfg.data.datasets = ds.filter(function(d){ return (d.yAxisID || 'y') === main; });
+  var sc1 = {}; Object.keys(sc).forEach(function(x){ if (!/^y/.test(x) || x === main) sc1[x] = sc[x]; });
+  o.scales = sc1; o.ctGroup = g; o.ctPanel = above ? 'bottom' : 'top';
+  o.plugins = noTip(o.plugins); cfg.__tp0 = false;
+  return out;
+}
+
 /* ── 생성자 감싸기 ── */
 var LIVE = [];
 function Wrapped(item, cfg){
@@ -343,10 +392,13 @@ function Wrapped(item, cfg){
        Chart.getChart 로 이렇게 하고 있었고, 나머지 35장이 이 한 줄로 함께 낫는다.
      ⚠ 그림체는 건드리지 않는다 — 부수고 다시 만드는 순서만 바로잡는 것이다. */
   try { var prev = _C.getChart(item); if (prev) prev.destroy(); } catch(e) {}
+  var extra = null;
+  try { extra = split(item, cfg); } catch(e) { extra = null; }
   try { tweak(cfg, cwOf(item)); } catch(e) { /* 실패해도 원래 설정 그대로 만든다 */ }
   var c = new _C(item, cfg);
   try { LIVE.push({c:c, cfg:cfg}); } catch(e) {}
   try { if (cfg.options && cfg.options.ctGroup) regroup(cfg.options.ctGroup, c); } catch(e) {}
+  if (extra) extra.forEach(function(x){ try { Wrapped(x.cv, x.cfg); } catch(e) {} });
   return c;
 }
 Object.setPrototypeOf(Wrapped, _C);
