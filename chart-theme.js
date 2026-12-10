@@ -343,6 +343,13 @@ function keepPl(pl, keep){
   if (keep === true) return pl;
   return pl.filter(function(p){ return p && keep.indexOf(p.id) >= 0; });
 }
+/* 표시(dpmarks)는 전역 플러그인이라 모든 칸에서 돈다 — 칸마다 그 축의 표시만 남긴다(2026-12-11 dollar-kospi: 달러의 최고·최저 점이 코스피 칸에도 찍혔다). */
+function marksFor(pl, k){
+  if (!pl || !pl.dpmarks || !pl.dpmarks.M) return pl;
+  var M = {}, src = pl.dpmarks.M;
+  Object.keys(src).forEach(function(l){ var m = src[l]; if (m && (m.ax || 'y') === k) M[l] = Object.assign({}, m, {ax:'y'}); });
+  return Object.assign({}, pl, {dpmarks:Object.assign({}, pl.dpmarks, {M:M})});
+}
 function split(item, cfg){
   var o = cfg.options;
   if (!o || !o.ctSplit || cfg.__split || !document.createElement) return null;
@@ -373,7 +380,7 @@ function split(item, cfg){
     s2.grid = Object.assign({}, s2.grid, {display:true, drawOnChartArea:true});
     var sc2 = {y:s2}; Object.keys(sc).forEach(function(x){ if (!/^y/.test(x)) sc2[x] = sc[x]; });
     var pan = above ? (j === 0 ? 'top' : 'mid') : (j === others.length - 1 ? 'bottom' : 'mid');
-    var o2 = Object.assign({}, o, {ctSplit:false, ctGroup:g, ctPanel:pan, scales:sc2, plugins:noTip(o.plugins)});
+    var o2 = Object.assign({}, o, {ctSplit:false, ctGroup:g, ctPanel:pan, scales:sc2, plugins:marksFor(noTip(o.plugins), k)});
     var d2 = ds.filter(function(d){ return (d.yAxisID || 'y') === k; }).map(function(d){ var c = Object.assign({}, d); c.yAxisID = 'y'; return c; });
     out.push({cv:cv2, cfg:{type:cfg.type, data:{labels:cfg.data.labels, datasets:d2}, options:o2, plugins:keepPl(cfg.plugins, o.ctSplitKeep), __tp0:false, __split:1}});
   });
@@ -381,6 +388,7 @@ function split(item, cfg){
   var sc1 = {}; Object.keys(sc).forEach(function(x){ if (!/^y/.test(x) || x === main) sc1[x] = sc[x]; });
   o.scales = sc1; o.ctGroup = g; o.ctPanel = above ? 'bottom' : 'top';
   o.plugins = noTip(o.plugins); cfg.__tp0 = false;
+  if (main === 'y') o.plugins = marksFor(o.plugins, 'y');
   return out;
 }
 
