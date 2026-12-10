@@ -216,7 +216,7 @@ function tweak(cfg, cw){
   var isLine = (cfg.type || 'line') === 'line';
   var quiet = isLine && !cfg.__tp0 && !o.ctChips && o.indexAxis !== 'y';
   o.plugins.tooltip = Object.assign({}, o.plugins.tooltip, {
-    enabled:!quiet, mode:'index', intersect:false,
+    enabled:(tp0.enabled === false) ? false : !quiet, mode:'index', intersect:false,
     backgroundColor: dark() ? 'rgba(14,17,22,.97)' : 'rgba(255,255,255,.97)',
     titleColor: ink(), bodyColor: ink(),
     borderColor: dark() ? 'rgba(255,255,255,.14)' : 'rgba(15,23,42,.12)',
@@ -369,7 +369,7 @@ _C.register({
       var t = args.event && args.event.type, h = !!ch.__ctHover, idx = (ch.__ctIdx === undefined ? null : ch.__ctIdx);
       if (t === 'mousemove' || t === 'touchstart' || t === 'touchmove' || t === 'click') h = true;
       else if (t === 'mouseout') h = false;
-      if (h && (ch.config.type || 'line') === 'line' && args.inChartArea !== false) {
+      if (h && ((ch.config.type || 'line') === 'line' || (ch.config.options && ch.config.options.ctGroup)) && args.inChartArea !== false) {
         try{
           var els = ch.getElementsAtEventForMode(args.event.native || args.event, 'index', {intersect:false}, false);
           idx = els && els.length ? els[0].index : null;
@@ -388,7 +388,8 @@ _C.register({
   },
   afterDatasetsDraw: function(ch){
     try{
-      if ((ch.config.type || 'line') !== 'line') return;
+      var grp = !!(ch.config.options && ch.config.options.ctGroup);
+      if ((ch.config.type || 'line') !== 'line' && !grp) return;
       var cx = ch.ctx, area = ch.chartArea, put = [];
       var names = !!(ch.config.options && ch.config.options.ctEnd);
       var n = (ch.data.labels || []).length;
@@ -406,6 +407,7 @@ _C.register({
           cx.restore();
         }
       }
+      if ((ch.config.type || 'line') !== 'line') return;      /* 층 패널의 막대 칸 — 안내선만 */
       (ch.data.datasets || []).forEach(function(d, i){
         if (!ch.isDatasetVisible(i) || isBase(d) || d.showLine === false) return;   /* 점 계열엔 끝값을 안 찍는다 (2026-09-09) */
         var meta = ch.getDatasetMeta(i);
