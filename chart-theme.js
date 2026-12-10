@@ -311,7 +311,8 @@ function tweak(cfg, cw){
     lp = Object.assign({}, lp || {});
     pr = Math.max(+lp.right || 0, GPAD[o.ctGroup] || 0);
     GPAD[o.ctGroup] = pr; lp.right = pr;
-    o.layout = Object.assign({}, o.layout, {padding:lp});
+    /* autoPadding 을 끈다 — 점 계열(반지름 5~7)이 있는 칸만 Chart.js 가 여백을 더 넣어 칸끼리 7px 어긋났다(2026-12-11 rcLong). */
+    o.layout = Object.assign({}, o.layout, {padding:lp, autoPadding:false});
   }
 }
 var GPAD = {};
