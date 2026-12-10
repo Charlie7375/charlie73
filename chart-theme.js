@@ -316,6 +316,28 @@ function tweak(cfg, cw){
   }
 }
 var GPAD = {};
+/* 여백을 같게 줘도 그림 영역이 어긋나는 칸이 있다(막대 칸의 기운 눈금 글자 등 — 2026-12-11 deleveraging 8px).
+   만든 뒤에 실제 그림 영역을 재서, 넓은 칸에 그만큼 여백을 더한다. 화면 크기가 바뀌면 다시 잰다. */
+var ALT = {};
+function alignSoon(g){
+  if (!g || typeof setTimeout !== 'function') return;
+  if (ALT[g]) clearTimeout(ALT[g]);
+  ALT[g] = setTimeout(function(){ ALT[g] = 0; try { align(g); } catch(e) {} }, 80);
+}
+function align(g){
+  var cs = LIVE.filter(function(e){ return e.c && e.c.canvas && e.c.chartArea && e.cfg.options && e.cfg.options.ctGroup === g; });
+  if (cs.length < 2) return;
+  var R = Math.min.apply(null, cs.map(function(e){ return e.c.chartArea.right; }));
+  var L = Math.max.apply(null, cs.map(function(e){ return e.c.chartArea.left; }));
+  cs.forEach(function(e){
+    var a = e.c.chartArea, dr = a.right - R, dl = L - a.left;
+    if (dr < 0.5 && dl < 0.5) return;
+    var lay = e.c.options.layout || (e.c.options.layout = {}), p = lay.padding;
+    if (typeof p !== 'object' || !p) p = {top:+p || 0, bottom:+p || 0, left:+p || 0, right:+p || 0};
+    lay.padding = {top:p.top || 0, bottom:p.bottom || 0, left:(+p.left || 0) + Math.max(0, dl), right:(+p.right || 0) + Math.max(0, dr)};
+    e.c.__ctAligning = 1; e.c.update('none'); e.c.__ctAligning = 0;
+  });
+}
 /* 묶음의 오른쪽 여백은 가장 넓은 칸을 따른다. 먼저 만든 칸이 좁으면 그 칸을 다시 만든다. */
 function regroup(g, self){
   LIVE.forEach(function(e){
@@ -351,6 +373,11 @@ function marksFor(pl, k){
   Object.keys(src).forEach(function(l){ var m = src[l]; if (m && (m.ax || 'y') === k) M[l] = Object.assign({}, m, {ax:'y'}); });
   return Object.assign({}, pl, {dpmarks:Object.assign({}, pl.dpmarks, {M:M})});
 }
+/* 보조 칸에는 차트 제목(plugins.title)을 다시 적지 않는다 — 칸마다 같은 제목이 찍혔다(2026-12-11 foreign-share · experts). */
+function noTitle(pl){
+  if (!pl || !pl.title) return pl;
+  return Object.assign({}, pl, {title:Object.assign({}, pl.title, {display:false})});
+}
 function split(item, cfg){
   var o = cfg.options;
   if (!o || !o.ctSplit || cfg.__split || !document.createElement) return null;
@@ -381,7 +408,7 @@ function split(item, cfg){
     s2.grid = Object.assign({}, s2.grid, {display:true, drawOnChartArea:true});
     var sc2 = {y:s2}; Object.keys(sc).forEach(function(x){ if (!/^y/.test(x)) sc2[x] = sc[x]; });
     var pan = above ? (j === 0 ? 'top' : 'mid') : (j === others.length - 1 ? 'bottom' : 'mid');
-    var o2 = Object.assign({}, o, {ctSplit:false, ctGroup:g, ctPanel:pan, scales:sc2, plugins:marksFor(noTip(o.plugins), k)});
+    var o2 = Object.assign({}, o, {ctSplit:false, ctGroup:g, ctPanel:pan, scales:sc2, plugins:noTitle(marksFor(noTip(o.plugins), k))});
     var d2 = ds.filter(function(d){ return (d.yAxisID || 'y') === k; }).map(function(d){ var c = Object.assign({}, d); c.yAxisID = 'y'; return c; });
     out.push({cv:cv2, cfg:{type:cfg.type, data:{labels:cfg.data.labels, datasets:d2}, options:o2, plugins:keepPl(cfg.plugins, o.ctSplitKeep), __tp0:false, __split:1}});
   });
@@ -412,7 +439,7 @@ function Wrapped(item, cfg){
   try { tweak(cfg, cwOf(item)); } catch(e) { /* 실패해도 원래 설정 그대로 만든다 */ }
   var c = new _C(item, cfg);
   try { LIVE.push({c:c, cfg:cfg}); } catch(e) {}
-  try { if (cfg.options && cfg.options.ctGroup) regroup(cfg.options.ctGroup, c); } catch(e) {}
+  try { if (cfg.options && cfg.options.ctGroup) { regroup(cfg.options.ctGroup, c); alignSoon(cfg.options.ctGroup); } } catch(e) {}
   if (extra) extra.forEach(function(x){ try { Wrapped(x.cv, x.cfg); } catch(e) {} });
   return c;
 }
@@ -431,6 +458,7 @@ window.Chart = Wrapped;
 try{
 _C.register({
   id: 'charttheme-endlabel',
+  resize: function(ch){ var g = ch.options && ch.options.ctGroup; if (g && !ch.__ctAligning) alignSoon(g); },
   afterEvent: function(ch, args){
     try{
       var t = args.event && args.event.type, h = !!ch.__ctHover, idx = (ch.__ctIdx === undefined ? null : ch.__ctIdx);
@@ -711,6 +739,7 @@ function repaint(){
       e.cfg.options.animation = false;
       e.c = new _C(cv, e.cfg);
       e.cfg.options.animation = keep;      /* 다음 생성 때는 원래대로 */
+      if (e.cfg.options.ctGroup) alignSoon(e.cfg.options.ctGroup);
     }catch(err){}
   });
   paint();
