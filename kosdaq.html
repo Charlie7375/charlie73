@@ -961,49 +961,79 @@ html body > footer{max-width:calc(var(--w-col) - 64px);width:calc(100% - 64px);
     if(!window.__qbTheme){window.__qbTheme=1;window.__qbRegister&&window.__qbRegister();}
     if(made){made.dispose();made=null;}
     var ch=echarts.init(el,dark()?'charlie-dark':'charlie');
-    var sub=dark()?'#9a9aa0':'#6e6e73';
+    var sub=dark()?'#9a9aa0':'#6e6e73', ink=dark()?'#E8E6E1':'#0f172a', surf=dark()?'#0E1116':'#ffffff';
+    /* ★ 2026-12-11 상수님 «사분면도 고치자» — 점이 뭉쳐 한 덩어리로 보이던 것을 푼다.
+       ⓐ 진하기 = 날짜. 오래된 날은 옅게, 최근은 진하게(순위의 제곱). 겹쳐도 아래 점이 비친다.
+       ⓑ 번지는 그림자를 걷고 바탕색 가는 테두리로 점을 하나씩 뗀다.
+       ⓒ 네 귀퉁이에 사분면 이름과 날 수 — 범례를 왕복하지 않고 읽는다.
+       ⓓ 최근 5거래일을 가는 선으로 잇는다 — «오늘»이 어디서 왔는지.
+       정본 3요소(방사형 그라디언트 · 차례로 나타나기 · 거래대금 비례 크기)와 색은 그대로다. */
+    var all=[], cnt={1:0,2:0,3:0,4:0};
+    S.forEach(function(s){ if(s.today) return; s.data.forEach(function(d){ all.push(d); }); });
+    all.sort(function(a,b){ return a[3]<b[3]?-1:(a[3]>b[3]?1:0); });
+    var rank={}; all.forEach(function(d,i){ rank[d[3]]=all.length>1?i/(all.length-1):1;
+      cnt[d[0]>=0?(d[1]>=0?1:4):(d[1]>=0?2:3)]++; });
+    var trail=all.slice(-5).map(function(d){ return [d[0],d[1]]; });
+    function corner(q,pos,sub2){ var g={type:'group',silent:true,z:1,children:[
+        {type:'text',style:{text:q+'사분면  '+cnt[q]+'일',font:'800 12px Inter, "Noto Sans KR", sans-serif',fill:QC[q]||sub,
+          textAlign:pos.right!==undefined?'right':'left'}},
+        {type:'text',top:17,style:{text:sub2,font:'11px Inter, "Noto Sans KR", sans-serif',fill:sub,
+          textAlign:pos.right!==undefined?'right':'left'}}]};
+      for(var k in pos) g[k]=pos[k]; return g; }
+    var QC={}; S.forEach(function(s){ var m=/^(?:★ )?([1-4])사분면/.exec(s.name); if(m) QC[m[1]]=s.color; });
+    var nar=el.clientWidth<520;
     ch.setOption({animation:true,animationDuration:700,
-      tooltip:{trigger:'item',formatter:function(p){var d=p.data;
+      graphic:nar?[]:[
+        corner(2,{left:88,top:30},'하락 · 개인 순매수'), corner(1,{right:34,top:30},'상승 · 개인 순매수'),
+        corner(3,{left:88,bottom:104},'하락 · 개인 순매도'), corner(4,{right:34,bottom:104},'상승 · 개인 순매도')],
+      tooltip:{trigger:'item',formatter:function(p){var d=p.value;
         return '<b>'+d[3]+'</b><br>'+p.seriesName
              +'<br>등락률 <b>'+d[0].toFixed(2)+'%</b>'
              +'<br>개인 순매수 <b>'+(d[1]>0?'+':'')+num(d[1],DP)+'</b>'+U
              +'<br>거래대금 '+(d[2]>0?num(d[2],0)+'억':'아직 없음');}},
       legend:{bottom:0,itemWidth:11,itemHeight:11,icon:'circle',
+        data:S.map(function(s){return s.name;}),
         textStyle:{fontSize:11.5}},
-      grid:{left:76,right:24,top:22,bottom:62},
+      grid:{left:nar?62:76,right:nar?14:24,top:22,bottom:nar?132:62},   /* 좁은 화면은 범례가 4줄이다 — 가로축을 덮지 않게 */
       xAxis:{type:'value',name:'하루 등락률 (%)',nameLocation:'middle',nameGap:28,
         nameTextStyle:{color:sub,fontSize:11.5},
         axisLabel:{color:sub,formatter:'{value}%'},
         splitLine:{lineStyle:{type:'dashed'}}},
-      yAxis:{type:'value',name:'개인 순매수 ('+U+')',nameLocation:'middle',nameGap:56,
+      yAxis:{type:'value',name:'개인 순매수 ('+U+')',nameLocation:'middle',nameGap:nar?46:56,
         nameTextStyle:{color:sub,fontSize:11.5},
         axisLabel:{color:sub,formatter:function(v){return num(v,0);}},
         splitLine:{lineStyle:{type:'dashed'}}},
       series:S.map(function(s){
-        return {name:s.name,type:'scatter',data:s.data,z:s.z||2,
+        if(s.today) s=Object.assign({},s,{color:ink});
+        return {name:s.name,type:'scatter',z:s.z||2,
+          data:s.data.map(function(d){ var r=rank[d[3]]; if(r===undefined) r=1;
+            return {value:d,itemStyle:{opacity:(s.today||s.ring)?(s.today?1:.92):(.2+.6*r*r)}}; }),
           /* ③ 크기 = 거래대금의 제곱근 */
-          symbolSize:function(d){return 7+Math.sqrt(d[2]/mx)*36;},
+          symbolSize:function(d){var r=(nar?4:6)+Math.sqrt(d[2]/mx)*(nar?20:30); return s.today?Math.max(13,r):r;},
           itemStyle:{
             /* ① 방사형 그라디언트 — 가운데가 밝고 가장자리가 진하다 */
             color:new echarts.graphic.RadialGradient(.4,.3,1,[
               {offset:0,color:s.color+'cc'},{offset:1,color:s.color}]),
             /* ★ 오늘 점은 테두리를 굵게 — 150개 중에서 눈에 바로 들어와야 한다 */
-            borderColor:s.ring?s.color:'transparent',borderWidth:s.today?3.2:(s.ring?1.6:0),
-            shadowBlur:s.today?18:(s.dim?4:11),shadowColor:s.color+(s.today?'88':'55'),
-            opacity:s.dim?0.42:(s.today?1:0.86)},
+            borderColor:s.today?surf:(s.ring?ink:surf),borderWidth:s.today?2:(s.ring?1.4:1),
+            shadowBlur:0},
           label:s.tag?{show:true,position:s.today?'top':'right',distance:s.today?10:6,
-            formatter:function(p){var t=p.data[3].slice(5).replace('-','/');
+            formatter:function(p){var t=p.value[3].slice(5).replace('-','/');
               return s.today?('오늘 '+t):t;},
             fontSize:s.today?12:10.5,fontWeight:s.today?800:700,
-            color:s.color,
-            backgroundColor:s.today?'rgba(255,255,255,.86)':'transparent',
+            color:s.today?ink:s.color,
+            backgroundColor:s.today?(dark()?'rgba(14,17,22,.82)':'rgba(255,255,255,.86)'):'transparent',
             padding:s.today?[3,6]:0,borderRadius:s.today?5:0}:{show:false},
+          labelLayout:s.tag&&!s.today?{moveOverlap:'shiftY'}:undefined,
           /* 0선 십자 */
           markLine:s.cross?{silent:true,symbol:'none',animation:false,
             lineStyle:{color:sub,type:'solid',width:1,opacity:.55},
             label:{show:false},data:[{xAxis:0},{yAxis:0}]}:null,
           /* ② 왼쪽부터 차례로 */
-          animationDelay:function(i){return i*6;}};})});
+          animationDelay:function(i){return i*6;}};}).concat(trail.length>1?[{
+          /* ⓓ 최근 5거래일 궤적 */
+          type:'line',data:trail,z:8,silent:true,symbol:'none',animation:false,
+          lineStyle:{color:ink,width:1.2,opacity:.7},tooltip:{show:false}}]:[])});
     made=ch;
   }
   build();
@@ -1013,7 +1043,8 @@ html body > footer{max-width:calc(var(--w-col) - 64px);width:calc(100% - 64px);
 })();
 </script><figcaption><span class="freq d">일간</span>2026년 전 거래일.
 테두리가 있고 날짜가 붙은 주황 버블이 금액이 문턱을 넘은 3사분면이고,
-흐린 주황은 금액이 문턱 아래인 3사분면이다. 문턱은 그 시장 일간 개인 순매수
+테두리 없는 주황은 금액이 문턱 아래인 3사분면이다. 색이 진할수록 최근 날이고,
+가는 선은 최근 5거래일을 이은 것이다. 문턱은 그 시장 일간 개인 순매수
 절대값의 중앙값이다. 개인 순매수(억원)는 한국거래소 시장 집계 금액이고, 버블 크기는 금융투자협회 거래대금이다. 거래대금이 아직 들어오지 않은 최근 날은 가장 작은 버블로 찍힌다.
 착상: KB증권 이그전의 「개인 수급과 코스피 등락률」. 데이터·계산은 자체.
 </figcaption></figure>
