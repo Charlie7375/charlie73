@@ -334,9 +334,15 @@ function regroup(g, self){
    생성기는 차트를 예전처럼 1개만 만든다 — 캔버스·설정·플러그인을 여기서 복제한다.
    ⚠ 나눈 칸은 말풍선을 끈다(읽기 줄이 묶음 전체 값을 읽는다).
    ⚠ 생성기가 차트에 직접 건 플러그인(표시·띠)은 원래 칸에만 남긴다 — 주 축 값으로 자리를 잡는 표시가 다른 칸에 엉뚱하게 찍힌다.
-     띠처럼 모든 칸에 그려야 하는 것은 options.ctSplitKeep 을 준다.
+     띠처럼 모든 칸에 그려야 하는 것은 options.ctSplitKeep 에 플러그인 id 를 준다(['eraBands']).
    ⚠ 페이지가 chart.data.datasets[k] 를 번호로 고치는 차트(기간 버튼 등)는 번호가 바뀌므로 켜기 전에 확인한다. */
 var GID = 0;
+/* ctSplitKeep — true 면 전부, 배열이면 그 id 의 플러그인만 보조 칸에도 건다(예: ['eraBands'] 국면 띠). */
+function keepPl(pl, keep){
+  if (!pl || !keep) return [];
+  if (keep === true) return pl;
+  return pl.filter(function(p){ return p && keep.indexOf(p.id) >= 0; });
+}
 function split(item, cfg){
   var o = cfg.options;
   if (!o || !o.ctSplit || cfg.__split || !document.createElement) return null;
@@ -369,7 +375,7 @@ function split(item, cfg){
     var pan = above ? (j === 0 ? 'top' : 'mid') : (j === others.length - 1 ? 'bottom' : 'mid');
     var o2 = Object.assign({}, o, {ctSplit:false, ctGroup:g, ctPanel:pan, scales:sc2, plugins:noTip(o.plugins)});
     var d2 = ds.filter(function(d){ return (d.yAxisID || 'y') === k; }).map(function(d){ var c = Object.assign({}, d); c.yAxisID = 'y'; return c; });
-    out.push({cv:cv2, cfg:{type:cfg.type, data:{labels:cfg.data.labels, datasets:d2}, options:o2, plugins:(o.ctSplitKeep ? cfg.plugins : []), __tp0:false, __split:1}});
+    out.push({cv:cv2, cfg:{type:cfg.type, data:{labels:cfg.data.labels, datasets:d2}, options:o2, plugins:keepPl(cfg.plugins, o.ctSplitKeep), __tp0:false, __split:1}});
   });
   cfg.data.datasets = ds.filter(function(d){ return (d.yAxisID || 'y') === main; });
   var sc1 = {}; Object.keys(sc).forEach(function(x){ if (!/^y/.test(x) || x === main) sc1[x] = sc[x]; });
