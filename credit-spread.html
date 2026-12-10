@@ -546,6 +546,8 @@ html body .site-srch>a.srch-nav:hover{color:var(--text);background:color-mix(in 
 .kb-cap{font-weight:700;margin:20px 0 6px}
 .pclaim .kb-t{font-weight:800;margin-top:12px}
 
+
+
 .kbp{margin:14px 0}
 .kbp>.s{font-weight:700;font-size:.92em;color:var(--text-secondary,#6e6e73);margin:0 0 3px}
 .kbp>div>p{margin:0 0 8px}
@@ -904,7 +906,7 @@ table.cs tr.cool td{background:rgba(17,97,196,.07)}
 <header class="phead">
 <div class="eyebrow">아카이브 · 신용스프레드와 코스피</div>
 <h1>신용스프레드는 낮은 선을 처음 넘을 때 경고였고 천정에서 꺾일 때 바닥이었다</h1>
-<p class="pauth">2026-12-10 갱신 · 2000-10 ~ 2026-12 · 315개월 · 금융투자협회 채권시가평가기준수익률 ·
+<p class="pauth">2026-12-11 갱신 · 2000-10 ~ 2026-12 · 315개월 · 금융투자협회 채권시가평가기준수익률 ·
 주간 갱신(매주 금요일 장마감 후)</p>
 <!--TOC:BEGIN--><div class="ptoc"><div class="h">이 글의 차례</div><ol><li><a href="#26년의-대부분은-0-4-p에서-0-8-p-사이였다">26년의 대부분은 0.4%p에서 0.8%p 사이였다</a></li><li><a href="#낮은-문턱을-처음-넘을-때는-경고였고-높은-문턱을-넘을-때는-바닥이었다">낮은 문턱을 처음 넘을 때는 경고였고 높은 문턱을 넘을 때는 바닥이었다</a></li><li><a href="#천정에서-돌아-하락할-때가-코스피-바닥이었다">천정에서 돌아 하락할 때가 코스피 바닥이었다</a></li><li><a href="#스프레드가-높을-때-매수한-뒤의-수익률이-높았다">스프레드가 높을 때 매수한 뒤의 수익률이 높았다</a></li><li><a href="#코스피가-하락을-시작하는-스프레드-값은-없다">코스피가 하락을 시작하는 스프레드 값은 없다</a></li><li><a href="#2021년-긴축-국면에서는-스프레드가-얼마일-때-매수했나가-성적을-좌우했">2021년 긴축 국면에서는 스프레드가 얼마일 때 매수했나가 성적을 좌우했다</a></li><li><a href="#2026년-급락은-스프레드가-움직이지-않았다는-점에서-앞의-공황들과-다르">2026년 급락은 스프레드가 움직이지 않았다는 점에서 앞의 공황들과 다르다</a></li><li><a href="#그래서-0-5-p에서-주시하고-0-6-p를-넘으면-경고로-천정이-꺾일-때">그래서 0.5%p에서 주시하고 0.6%p를 넘으면 경고로, 천정이 꺾일 때를 바닥으로 읽는다</a></li><li><a href="#이-글의-한계">이 글의 한계</a></li><li><a href="#이-글의-용어">이 글의 용어</a></li><li><a href="#apx">원문 상세표</a></li></ol></div><!--TOC:END--></header>
 <!-- ⚠ 위 넷은 한 세트다. header.phead + .eyebrow + h1 + p.pauth 를 check_header 가 매일 본다. -->
@@ -996,10 +998,10 @@ if(typeof window.CSI!=='number') window.CSI=0;
     {label:'신용스프레드 (%p)',data:SP.slice(_i0,_i1+1),yAxisID:'y',
      borderColor:P.sp,backgroundColor:csHexA(P.sp,0.10),
      borderWidth:3.0,tension:.3,pointRadius:0,pointHoverRadius:6,fill:true,order:1},
-    {label:'코스피 (로그, 우축)',data:KS.slice(_i0,_i1+1),yAxisID:'y1',
+    {label:'코스피 (로그)',data:KS.slice(_i0,_i1+1),yAxisID:'y1',
      borderColor:P.ks,backgroundColor:'transparent',
      borderWidth:2.2,tension:.3,pointRadius:0,pointHoverRadius:5,fill:false,order:2}]},
-   options:{responsive:true,maintainAspectRatio:false,
+   options:{responsive:true,maintainAspectRatio:false,ctSplit:'below',
     layout:{padding:{top:30,right:10,bottom:4,left:4}},
     animation:{duration:900,easing:'easeOutQuart'},
     interaction:{mode:'index',intersect:false},
@@ -1030,7 +1032,7 @@ if(typeof window.CSI!=='number') window.CSI=0;
         grid:{display:false}}}}});
 }]);})();
 </script><p class="panel-cap rngnote" style="margin-top:12px">2000년 10월부터 전 구간이다. 가로 점선 2개는 하락을 예고하는 선이 아니다. 1.2%p는 과거 매수 구간의 기준, 0.7%p는 처음 넘는지를 지켜보는 기준이다.</p><div class="srcline"><span class="lbl">출처</span><span>금융투자협회 채권시가평가기준수익률 · 회사채(무보증3년) AA− − 국고채 3년</span><a href="https://freesis.kofia.or.kr" target="_blank" rel="noopener">금융투자협회 FreeSIS &#8599;</a></div></div>
-<figcaption><span class="freq m">월간</span>빨강이 신용스프레드(좌축), 파랑이 코스피(우축·로그).
+<figcaption><span class="freq m">월간</span>빨강이 신용스프레드(위 칸), 파랑이 코스피(아래 칸·로그).
 회색 띠가 주요 하락 구간이다. 가로 점선 2개는 하락을 예고하는 선이 아니다.
 1.2%p는 「높을 때 매수한 뒤의 수익률이 높았다」 절의 기준이다(그 위에서 매수한 경우 12개월 중앙값 31.4%).
 0.7%p는 「하락을 시작하는 값은 없다」 절에서 지켜보는 기준이다(장기간 아래 머물다 처음 넘은 사건이 4번).</figcaption></figure>
@@ -1154,7 +1156,7 @@ var LAB=["0.2~0.4", "0.4~0.6", "0.6~0.8", "0.8~1.2", "1.2 이상"], DS=[{"label"
   
   return new Chart(ctx,{type:'bar',
    data:{labels:LAB,datasets:DS},
-   options:{responsive:true,maintainAspectRatio:false,
+   options:{responsive:true,maintainAspectRatio:false,ctSplit:'below',
     layout:{padding:{top:24,right:10,bottom:4,left:4}},
     animation:{duration:900,easing:'easeOutQuart'},
     interaction:{mode:'index',intersect:false},
@@ -1210,7 +1212,7 @@ var LAB=["닷컴 붕괴", "카드사태", "금융위기", "유럽 재정위기",
       c.fillText(t,xs.right-9,yv); c.restore();}};
   return new Chart(ctx,{type:'bar',plugins:[XP],
    data:{labels:LAB,datasets:DS},
-   options:{responsive:true,maintainAspectRatio:false,
+   options:{responsive:true,maintainAspectRatio:false,ctSplit:'below',
     layout:{padding:{top:24,right:10,bottom:4,left:4}},
     animation:{duration:900,easing:'easeOutQuart'},
     interaction:{mode:'index',intersect:false},
@@ -1293,7 +1295,7 @@ var LAB=["닷컴 붕괴", "카드사태", "금융위기", "유럽 재정위기",
 <figure class="fig"><div class="cbox" style="position:relative;height:clamp(360px,46vw,480px)"><canvas id="fig4"></canvas></div>
 <script>
 (function(){
-var LAB=["2021-06", "2021-07", "2021-08", "2021-09", "2021-10", "2021-11", "2021-12", "2022-01", "2022-02", "2022-03", "2022-04", "2022-05", "2022-06", "2022-07", "2022-08", "2022-09", "2022-10", "2022-11", "2022-12", "2023-01", "2023-02", "2023-03", "2023-04", "2023-05", "2023-06", "2023-07", "2023-08", "2023-09", "2023-10", "2023-11", "2023-12"], DS=[{"label": "산 뒤 12개월", "data": [-29.2, -23.4, -22.7, -29.8, -22.8, -12.9, -24.9, -8.9, -10.6, -10.2, -7.2, -4.1, 9.9, 7.4, 3.4, 14.4, -0.7, 2.5, 18.7, 3.0, 9.5, 10.9, 7.6, 2.3, 9.1, 5.2, 4.1, 5.2, 12.2, -3.1, -9.6], "_c": "ks"}, {"label": "산 뒤 24개월", "data": [-22.2, -17.8, -20.1, -19.7, -23.3, -10.7, -10.8, -6.2, -2.1, -0.4, -0.1, -1.8, 19.9, 13.0, 7.7, 20.3, 11.4, -0.7, 7.3, 3.8, 5.0, 0.2, 2.2, 4.7, 19.8, 23.3, 24.6, 38.9, 80.3, 54.9, 58.7], "_c": "gray", "_a": 0.55}, {"label": "신용스프레드 (우축)", "type": "line", "yAxisID": "y1", "data": [0.52, 0.43, 0.43, 0.45, 0.46, 0.57, 0.62, 0.57, 0.62, 0.69, 0.73, 0.78, 0.81, 0.96, 0.97, 1.07, 1.39, 1.76, 1.51, 1.01, 0.69, 0.8, 0.81, 0.8, 0.81, 0.79, 0.76, 0.77, 0.82, 0.74, 0.74], "_c": "sp", "order": 0}];
+var LAB=["2021-06", "2021-07", "2021-08", "2021-09", "2021-10", "2021-11", "2021-12", "2022-01", "2022-02", "2022-03", "2022-04", "2022-05", "2022-06", "2022-07", "2022-08", "2022-09", "2022-10", "2022-11", "2022-12", "2023-01", "2023-02", "2023-03", "2023-04", "2023-05", "2023-06", "2023-07", "2023-08", "2023-09", "2023-10", "2023-11", "2023-12"], DS=[{"label": "산 뒤 12개월", "data": [-29.2, -23.4, -22.7, -29.8, -22.8, -12.9, -24.9, -8.9, -10.6, -10.2, -7.2, -4.1, 9.9, 7.4, 3.4, 14.4, -0.7, 2.5, 18.7, 3.0, 9.5, 10.9, 7.6, 2.3, 9.1, 5.2, 4.1, 5.2, 12.2, -3.1, -9.6], "_c": "ks"}, {"label": "산 뒤 24개월", "data": [-22.2, -17.8, -20.1, -19.7, -23.3, -10.7, -10.8, -6.2, -2.1, -0.4, -0.1, -1.8, 19.9, 13.0, 7.7, 20.3, 11.4, -0.7, 7.3, 3.8, 5.0, 0.2, 2.2, 4.7, 19.8, 23.3, 24.6, 38.9, 80.3, 54.9, 58.7], "_c": "gray", "_a": 0.55}, {"label": "신용스프레드", "type": "line", "yAxisID": "y1", "data": [0.52, 0.43, 0.43, 0.45, 0.46, 0.57, 0.62, 0.57, 0.62, 0.69, 0.73, 0.78, 0.81, 0.96, 0.97, 1.07, 1.39, 1.76, 1.51, 1.01, 0.69, 0.8, 0.81, 0.8, 0.81, 0.79, 0.76, 0.77, 0.82, 0.74, 0.74], "_c": "sp", "order": 0}];
 (window.__csq=window.__csq||[]).push(['fig4', function(ctx){
   var P=csPal();
   DS.forEach(function(d){
@@ -1306,7 +1308,7 @@ var LAB=["2021-06", "2021-07", "2021-08", "2021-09", "2021-10", "2021-11", "2021
   
   return new Chart(ctx,{type:'bar',
    data:{labels:LAB,datasets:DS},
-   options:{responsive:true,maintainAspectRatio:false,
+   options:{responsive:true,maintainAspectRatio:false,ctSplit:'below',
     layout:{padding:{top:24,right:10,bottom:4,left:4}},
     animation:{duration:900,easing:'easeOutQuart'},
     interaction:{mode:'index',intersect:false},
@@ -1327,7 +1329,7 @@ var LAB=["2021-06", "2021-07", "2021-08", "2021-09", "2021-10", "2021-11", "2021
 }]);})();
 </script>
 <figcaption><span class="freq m">월간</span>파랑·회색 막대 = 그 달에 매수했다면 1년·2년 뒤 코스피 성적.
-빨간 선 = 그때 신용스프레드(우축). 빨간 선이 0.8을 넘는 구간에서 막대의 부호가 바뀐다.</figcaption></figure>
+빨간 선 = 그때 신용스프레드(아래 칸). 빨간 선이 0.8을 넘는 구간에서 막대의 부호가 바뀐다.</figcaption></figure>
 
 <p class="kb-cap">표 8. 2021~2023년 매수 시점별 성적: 0.8%p를 넘은 뒤 부호가 바뀌었다</p>
 <div class="tblwrap"><table class="cs"><thead><tr><th>매수 시점</th><th class="n">스프레드</th>
@@ -1357,7 +1359,7 @@ var LAB=["2021-06", "2021-07", "2021-08", "2021-09", "2021-10", "2021-11", "2021
 <figure class="fig"><div class="cbox" style="position:relative;height:clamp(340px,44vw,460px)"><canvas id="fig3"></canvas></div>
 <script>
 (function(){
-var LAB=["닷컴 붕괴", "카드사태", "금융위기", "유럽 재정위기", "차이나 쇼크", "미중 무역전쟁", "코로나", "긴축·인플레", "2026 급락"], DS=[{"label": "코스피 고점→저점 (%)", "data": [-22.4, -36.4, -48.5, -19.3, -10.1, -23.3, -17.2, -34.6, -22.2], "_c": "ks"}, {"label": "신용스프레드 확대 (%p, 우축)", "yAxisID": "y1", "data": [0.0, 0.52, 3.72, 0.07, 0.25, 0.12, 0.81, 0.87, 0.05], "_c": "sp"}];
+var LAB=["닷컴 붕괴", "카드사태", "금융위기", "유럽 재정위기", "차이나 쇼크", "미중 무역전쟁", "코로나", "긴축·인플레", "2026 급락"], DS=[{"label": "코스피 고점→저점 (%)", "data": [-22.4, -36.4, -48.5, -19.3, -10.1, -23.3, -17.2, -34.6, -22.2], "_c": "ks"}, {"label": "신용스프레드 확대 (%p)", "yAxisID": "y1", "data": [0.0, 0.52, 3.72, 0.07, 0.25, 0.12, 0.81, 0.87, 0.05], "_c": "sp"}];
 (window.__csq=window.__csq||[]).push(['fig3', function(ctx){
   var P=csPal();
   DS.forEach(function(d){
@@ -1370,7 +1372,7 @@ var LAB=["닷컴 붕괴", "카드사태", "금융위기", "유럽 재정위기",
   
   return new Chart(ctx,{type:'bar',
    data:{labels:LAB,datasets:DS},
-   options:{responsive:true,maintainAspectRatio:false,
+   options:{responsive:true,maintainAspectRatio:false,ctSplit:'below',
     layout:{padding:{top:24,right:10,bottom:4,left:4}},
     animation:{duration:900,easing:'easeOutQuart'},
     interaction:{mode:'index',intersect:false},
@@ -1390,7 +1392,7 @@ var LAB=["닷컴 붕괴", "카드사태", "금융위기", "유럽 재정위기",
              ticks:{color:P2.tsec,font:{family:'Inter',size:12}},grid:{display:false}}};})())}});
 }]);})();
 </script>
-<figcaption><span class="freq m">월간</span>왼쪽 막대가 코스피의 고점에서 저점까지 하락폭(좌축)이다. 오른쪽 막대가 같은 구간의 스프레드 확대폭(우축)이다.</figcaption></figure>
+<figcaption><span class="freq m">월간</span>위 칸 막대가 코스피의 고점에서 저점까지 하락폭이다. 아래 칸 막대가 같은 구간의 스프레드 확대폭이다.</figcaption></figure>
 
 <p class="kb-cap">표 9. 공황마다 코스피 하락폭과 같은 구간의 스프레드 변화</p>
 <div class="tblwrap"><table class="cs"><thead><tr><th>사건</th><th class="n">코스피 고점→저점</th>
