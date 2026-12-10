@@ -558,6 +558,18 @@ html body .site-srch>a.srch-nav:hover{color:var(--text);background:color-mix(in 
 .mk-wx-v{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .mk-wx-c{font-size:12px;font-weight:700;color:var(--text3)} .mk-wx-c.up{color:var(--up)} .mk-wx-c.dn{color:var(--dn)}
 .mk-wx-d{font-size:11px;color:var(--text3)}
+.mk-h3{font-size:14px;font-weight:800;margin:14px 0 8px;color:var(--text2)} .mk-h3 span{font-size:12px;font-weight:500;color:var(--text3);margin-left:6px}
+.mk-ss-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mk-ss{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:11px 13px;transition:border-color .15s}
+a.mk-ss:hover{border-color:var(--accent)}
+.mk-ss.warn{border-color:color-mix(in srgb,var(--risk) 45%,var(--border))}
+.mk-ss.warn .mk-ss-v{color:var(--risk)}
+.mk-ss.na .mk-ss-v{color:var(--text3)}
+.mk-ss-l{font-size:12.5px;color:var(--text2);font-weight:700}
+.mk-ss-v{font-size:22px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:1px 0 3px}
+.mk-ss-s{font-size:12.5px;color:var(--text2);line-height:1.5}
+.mk-ss-r{font-size:12.5px;line-height:1.5;margin-top:6px;padding-top:6px;border-top:1px dashed var(--border)}
+.mk-ss-d{font-size:11px;color:var(--text3);margin-top:4px}
 .mk-chg{list-style:none;margin:0;padding:0}
 .mk-box .mk-chg li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:13.5px}
 .mk-box .mk-chg li:last-child{border:0} .mk-box .mk-chg span{color:var(--text2)} .mk-box .mk-chg b{font-variant-numeric:tabular-nums}
@@ -588,8 +600,8 @@ html body .site-srch>a.srch-nav:hover{color:var(--text);background:color-mix(in 
 .mk-cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:13px}
 .mk-cats a{border:1px solid var(--border);border-radius:8px;padding:5px 10px;color:var(--text2)}
 .mk-cats a b{color:var(--text)} .mk-cats a.all{border-color:var(--accent);color:var(--accent2);font-weight:700}
-@media (max-width:900px){.mk-idx-grid{grid-template-columns:1fr 1fr}.mk-wx-row{grid-template-columns:repeat(4,1fr)}.mk-verdict{grid-template-columns:1fr}}
-@media (max-width:640px){.mk{padding:6px 14px 30px}.mk-h1{font-size:24px}.mk-sig,.mk-row3,.mk-two,.mk-heads{grid-template-columns:1fr}
+@media (max-width:900px){.mk-ss-grid{grid-template-columns:1fr 1fr}.mk-idx-grid{grid-template-columns:1fr 1fr}.mk-wx-row{grid-template-columns:repeat(4,1fr)}.mk-verdict{grid-template-columns:1fr}}
+@media (max-width:640px){.mk{padding:6px 14px 30px}.mk-h1{font-size:24px}.mk-sig,.mk-row3,.mk-two,.mk-heads,.mk-ss-grid{grid-template-columns:1fr}
  .mk-wx-row{grid-template-columns:repeat(3,1fr);gap:6px}.mk-wx{padding:8px 9px}.mk-wx-v{font-size:16px} .mk-kpis{grid-template-columns:1fr}.mk-kpis a{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:10px} .mk-kpis a > small{grid-column:1/3}.mk-kpis b{font-size:18px}.mk-lead-t{font-size:21px}.mk-idx-v{font-size:21px}}
 @media (max-width:420px){.mk-idx-grid{grid-template-columns:1fr}}
 
@@ -623,7 +635,7 @@ html body .site-srch>a.srch-nav:hover{color:var(--text);background:color-mix(in 
 <!-- HOME:BEGIN -->
 <div class="mk">
 <div class="mk-mast">
-  <div class="mk-eyebrow">오늘의 시장 · 장 마감 뒤 갱신</div>
+  <div class="mk-eyebrow">오늘의 시장 · 마지막 거래일 기준</div>
   <h1 class="mk-h1">2026년 12월 10일(목)</h1>
 </div>
 <a class="mk-verdict wait" href="bottom-top.html">
@@ -649,8 +661,12 @@ html body .site-srch>a.srch-nav:hover{color:var(--text);background:color-mix(in 
     <a href="supply.html"><span>외인·기관 쌍끌이</span><b>2<small>/23종목</small></b><small>삼성전자 등 2종목 · 12−10</small></a>
     <a href="sentiment-daily.html"><span>신용융자</span><b>24.9조</b><small>반대매매 206억 · 12/9</small></a></div></section>
 </div>
-<h2 class="mk-h2">바깥 날씨 <span>미국 금리 · 환율 · 변동성</span></h2>
+<h2 class="mk-h2">바깥 날씨 <span>오늘의 날씨와 계절</span></h2>
+<h3 class="mk-h3">오늘의 날씨 <span>일별 · 미국 금리 · 환율 · 변동성</span></h3>
 <div class="mk-wx-row"><a class="mk-wx" href="d-dgs10.html"><span class="mk-wx-l">미 10년물 금리</span><span class="mk-wx-v">4.92%</span><span class="mk-wx-c dn">−0.09%p</span><span class="mk-wx-d">12/9</span></a><a class="mk-wx" href="d-usdkrw.html"><span class="mk-wx-l">원/달러</span><span class="mk-wx-v">1,321.2</span><span class="mk-wx-c up">+1.3</span><span class="mk-wx-d">12/10</span></a><a class="mk-wx" href="d-vix.html"><span class="mk-wx-l">VIX</span><span class="mk-wx-v">20.73</span><span class="mk-wx-c dn">−1.10</span><span class="mk-wx-d">12/9</span></a><a class="mk-wx" href="d-vkospi.html"><span class="mk-wx-l">VKOSPI</span><span class="mk-wx-v">47.80</span><span class="mk-wx-c dn">−3.07</span><span class="mk-wx-d">12/10</span></a><a class="mk-wx" href="d-move.html"><span class="mk-wx-l">MOVE</span><span class="mk-wx-v">88.74</span><span class="mk-wx-c dn">−4.77</span><span class="mk-wx-d">12/9</span></a><a class="mk-wx" href="d-hy-oas.html"><span class="mk-wx-l">하이일드 스프레드</span><span class="mk-wx-v">3.60%</span><span class="mk-wx-c dn">−0.03%p</span><span class="mk-wx-d">12/8</span></a><a class="mk-wx" href="d-wti.html"><span class="mk-wx-l">WTI</span><span class="mk-wx-v">$84.21</span><span class="mk-wx-c up">+0.63</span><span class="mk-wx-d">12/8</span></a></div>
+<h3 class="mk-h3">계절 <span>월별 · 거시 아카이브의 지금</span></h3>
+<div class="mk-ss-grid"><a class="mk-ss " href="fed-kospi.html"><span class="mk-ss-l">시대 · 금리</span><span class="mk-ss-v">인플레 시대</span><span class="mk-ss-s">2020년 7월부터 장기 금리 상승 국면</span><span class="mk-ss-s">연준 인하 뒤 첫 인상 2026년 9월 16일</span><span class="mk-ss-r">인플레 시대에는 연준 인상 시작 뒤 주가 수익률이 낮았다.</span><span class="mk-ss-d">2026-09-16 기준</span></a><a class="mk-ss " href="inflation-playbook.html"><span class="mk-ss-l">물가</span><span class="mk-ss-v">3.74%</span><span class="mk-ss-s">미 CPI 전년 대비 · 2026년 9월</span><span class="mk-ss-s">4% 문턱 아래</span><span class="mk-ss-r">'4% 초과 · 가속' 국면의 주식 수익률이 가장 낮았다.</span><span class="mk-ss-d">2026-09 기준</span></a><a class="mk-ss warn" href="credit-spread.html"><span class="mk-ss-l">신용</span><span class="mk-ss-v">0.69%p</span><span class="mk-ss-s">한국 회사채 AA−와 국고 3년 금리차 · 백분위 60%</span><span class="mk-ss-s">경고선 0.6%p 위</span><span class="mk-ss-s">미국 하이일드 OAS 1996년 이후 낮은 쪽 29.3% · 6개월 저점 대비 +1.00%p</span><span class="mk-ss-r">한국은 0.6%p를 넘은 뒤 1년 수익률이 가장 낮았다.</span><span class="mk-ss-d">2026-12 · 미국 2026-12-10 기준</span></a><a class="mk-ss " href="cli-kospi.html"><span class="mk-ss-l">경기선행지수</span><span class="mk-ss-v">100.98</span><span class="mk-ss-s">OECD 한국 · 2026년 11월</span><span class="mk-ss-s">443개월 중 상위 20.8% · 지난달보다 하락</span><span class="mk-ss-r">정점 8번 가운데 7번은 그 뒤 0~9개월에 코스피 공황이 왔다.</span><span class="mk-ss-d">2026-11 기준</span></a><a class="mk-ss " href="export-kospi.html"><span class="mk-ss-l">수출</span><span class="mk-ss-v">100.2%</span><span class="mk-ss-s">관세청 전년비 · 2026년 11월 잠정</span><span class="mk-ss-s">천장 40% 위</span><span class="mk-ss-r">바닥 −20%는 매수 신호였다. 천장 40%는 매도 신호가 아니었다.</span><span class="mk-ss-d">2026-11 기준</span></a><a class="mk-ss " href="memory-price.html"><span class="mk-ss-l">메모리</span><span class="mk-ss-v">+219%</span><span class="mk-ss-s">D램 수출물가 전년 대비 · 2026년 10월</span><span class="mk-ss-s">삼성전자 2026년 6월 정점 대비 −44%</span><span class="mk-ss-r">값은 국면을 확인하는 데 쓰고 매매 시점은 주가에서 읽는다.</span><span class="mk-ss-d">2026-10 기준</span></a></div>
+<p class="mk-cap">계절 칸의 숫자는 각 아카이브 글의 '지금' 절에서 옮겼다. 기준선과 읽는 법도 그 글의 결론이다. 주황 테두리는 글이 정한 문턱을 넘은 칸이다. 이 지표들은 대부분 코스피보다 먼저 움직이지 않았다. 그래서 예보가 아니라 지금의 위치로 읽는다.</p>
 <div class="mk-two">
   <section class="mk-box"><h3>어제와 달라진 것 <span class="mk-sub">12-09 → 12-10</span></h3><ul class="mk-chg"><li><span>외인·기관 쌍끌이</span>4종목 → 2종목</li><li><span>오디션 플러스</span>253종목 → 257종목</li><li><span>외국인 5일 수급</span>−2.9조 → −4.0조</li><li><span>신고가 − 신저가</span>−25 → −33</li></ul></section>
   <section class="mk-box"><h3>오늘 나온 말</h3><ul class="mk-say"><li><a href="minervini-x.html"><span class="mk-who">마크 미너비니 · 12/8</span>시장에서 달라진 것은 종목 이름뿐이다.</a></li><li><a href="minervini-x.html"><span class="mk-who">마크 미너비니 · 12/8</span>돌파가 아직 힘을 받지 못했다. 공격적으로 나설 때가 아니다.</a></li><li><a href="minervini-x.html"><span class="mk-who">마크 미너비니 · 12/7</span>돌파 다음에 일어나는 일이 진짜 단서다. 매매는 온오프가 아니라 적응의 연속이다.</a></li><li><a href="experts.html"><span class="mk-who">증시각도기 · 12/10</span>12월 11일 금요일! 50만 이벤트한다</a></li><li><a href="experts.html"><span class="mk-who">박세익 · 12/10</span>약세장에서 방어주 역할 하는 필수소비재 주식, 삼양 vs 에이피알 비교 분석 | 박세익 전무 &amp; 체슬리투자자문 [모닝브리프 / 26.12.10.목]</a></li></ul></section>
