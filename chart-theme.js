@@ -297,7 +297,7 @@ function tweak(cfg, cw){
     var aw = (cw && cw < 520) ? 54 : (o.ctAxisW || 76);
     Object.keys(o.scales).forEach(function(k){
       var s = o.scales[k];
-      if (/^y/.test(k) && s.position !== 'right') {
+      if (/^y/.test(k) && s.position !== 'right' && s.display !== false) {   /* 숨은 축(yBand)은 폭을 잡지 않는다 */
         s.afterFit = function(a){ a.width = aw; };
         if (cw && cw < 520 && s.title) s.title = Object.assign({}, s.title, {display:false});
         if (o.ctZero) s.grid = Object.assign({}, s.grid, {
@@ -395,6 +395,20 @@ function split(item, cfg){
   var g = 'ct-' + (cv.id || ('g' + (++GID)));
   var h = box.clientHeight || 360, out = [], ref = above ? box : box.nextSibling;
   var noTip = function(pl){ return Object.assign({}, pl, {tooltip:{enabled:false}}); };
+  /* 배경 띠 계열(ctBand:true) — 시대·공황 구간을 «가득 채운 계열»로 그리는 그림은 칸을 나누면
+     띠가 한 칸에만 남는다. 다른 칸에는 숨은 축 yBand 에 사본을 깔아 모든 칸에 같은 띠가 보이게 한다.
+     사본은 범례에서 뺀다(같은 이름이 칸마다 되풀이된다). */
+  var bset = ds.filter(function(d){ return d.ctBand; });
+  var bandCopies = function(k){ return bset.filter(function(d){ return (d.yAxisID || 'y') !== k; }).map(function(d){
+    var c = Object.assign({}, d); c.yAxisID = 'yBand'; c.ctBandCopy = 1; return c; }); };
+  var bandScale = function(){ var mx = 1, mn = 0; bset.forEach(function(d){
+      (d.data || []).forEach(function(v){ if (typeof v === 'number' && v > mx) mx = v; });
+      if (d.fill && typeof d.fill === 'object' && typeof d.fill.value === 'number' && d.fill.value < mn) mn = d.fill.value; });
+    return {display:false, position:'left', min:mn, max:mx, grid:{display:false}}; };
+  var noCopyLegend = function(pl){ var lg = Object.assign({}, (pl && pl.legend) || {}), lb = Object.assign({}, lg.labels || {}), f0 = lb.filter;
+    lb.filter = function(it, data){ var d = data && data.datasets && data.datasets[it.datasetIndex];
+      return !(d && d.ctBandCopy) && (f0 ? f0(it, data) : true); };
+    lg.labels = lb; return Object.assign({}, pl, {legend:lg}); };
   others.forEach(function(k, j){
     var id = (cv.id || g) + '__' + k, cv2 = document.getElementById(id), b2;
     if (cv2) { try { var p = _C.getChart(cv2); if (p) p.destroy(); } catch(e) {} }
@@ -408,14 +422,19 @@ function split(item, cfg){
     s2.grid = Object.assign({}, s2.grid, {display:true, drawOnChartArea:true});
     var sc2 = {y:s2}; Object.keys(sc).forEach(function(x){ if (!/^y/.test(x)) sc2[x] = sc[x]; });
     var pan = above ? (j === 0 ? 'top' : 'mid') : (j === others.length - 1 ? 'bottom' : 'mid');
+    var bc = bandCopies(k); if (bc.length) sc2.yBand = bandScale();
     var o2 = Object.assign({}, o, {ctSplit:false, ctGroup:g, ctPanel:pan, scales:sc2, plugins:noTitle(marksFor(noTip(o.plugins), k))});
-    var d2 = ds.filter(function(d){ return (d.yAxisID || 'y') === k; }).map(function(d){ var c = Object.assign({}, d); c.yAxisID = 'y'; return c; });
+    if (bc.length) o2.plugins = noCopyLegend(o2.plugins);
+    var d2 = bc.concat(ds.filter(function(d){ return (d.yAxisID || 'y') === k; }).map(function(d){ var c = Object.assign({}, d); c.yAxisID = 'y'; return c; }));
     out.push({cv:cv2, cfg:{type:cfg.type, data:{labels:cfg.data.labels, datasets:d2}, options:o2, plugins:keepPl(cfg.plugins, o.ctSplitKeep), __tp0:false, __split:1}});
   });
-  cfg.data.datasets = ds.filter(function(d){ return (d.yAxisID || 'y') === main; });
+  var bc0 = bandCopies(main);
+  cfg.data.datasets = bc0.concat(ds.filter(function(d){ return (d.yAxisID || 'y') === main; }));
   var sc1 = {}; Object.keys(sc).forEach(function(x){ if (!/^y/.test(x) || x === main) sc1[x] = sc[x]; });
+  if (bc0.length) sc1.yBand = bandScale();
   o.scales = sc1; o.ctGroup = g; o.ctPanel = above ? 'bottom' : 'top';
   o.plugins = noTip(o.plugins); cfg.__tp0 = false;
+  if (bc0.length) o.plugins = noCopyLegend(o.plugins);
   if (main === 'y') o.plugins = marksFor(o.plugins, 'y');
   return out;
 }
@@ -618,7 +637,7 @@ function tiles(ch){
          그건 딱지 하나로 대신할 색이 없다 — 첫 칸 색을 쓰면 거짓말이 된다. 회색으로 둔다. */
       var col = key((typeof d.borderColor === 'string') ? d.borderColor
                   : (typeof d.backgroundColor === 'string') ? d.backgroundColor : dim());
-      items.push({l: d.label, v: v, p: p, i: i, on: ch.isDatasetVisible(i), c: col,
+      if (!d.ctBandCopy) items.push({l: d.label, v: v, p: p, i: i, on: ch.isDatasetVisible(i), c: col,
                   band: isBand(d)});
     });
     if (!items.length) return;
