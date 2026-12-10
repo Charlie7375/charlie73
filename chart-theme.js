@@ -287,6 +287,46 @@ function tweak(cfg, cw){
     if (cfg.__lp0 === null) { o.layout = Object.assign({}, o.layout); delete o.layout.padding; }
     else o.layout = Object.assign({}, o.layout, {padding:cfg.__lp0});
   }
+
+  /* ③ 층 패널 (2026-12-11) — 축이 2개인 그림을 위아래 칸으로 나눈 것. 생성기가 칸마다 차트를 1개씩 만들고
+     options.ctGroup(같은 이름끼리 한 묶음) · options.ctPanel('top'|'mid'|'bottom')을 준다.
+     여기서 하는 일은 3가지다 — 왼쪽 축 폭과 오른쪽 여백을 맞춰 가로 위치를 칸끼리 같게 하고,
+     맨 아래 칸에만 가로축 글자를 남기고, 0선을 진하게 긋는다(options.ctZero).
+     마우스 칸은 afterEvent 가 묶음 전체에 전한다. */
+  if (o.ctGroup) {
+    var aw = (cw && cw < 520) ? 54 : (o.ctAxisW || 76);
+    Object.keys(o.scales).forEach(function(k){
+      var s = o.scales[k];
+      if (/^y/.test(k) && s.position !== 'right') {
+        s.afterFit = function(a){ a.width = aw; };
+        if (cw && cw < 520 && s.title) s.title = Object.assign({}, s.title, {display:false});
+        if (o.ctZero) s.grid = Object.assign({}, s.grid, {
+          color: function(c){ return (c.tick && c.tick.value === 0) ? base() : grid(); }});
+      }
+      if (/^x/.test(k) && o.ctPanel && o.ctPanel !== 'bottom')
+        s.ticks = Object.assign({}, s.ticks, {display:false});
+    });
+    var lp = (o.layout && o.layout.padding), pr;
+    if (typeof lp === 'number') lp = {top:lp, bottom:lp, left:lp, right:lp};
+    lp = Object.assign({}, lp || {});
+    pr = Math.max(+lp.right || 0, GPAD[o.ctGroup] || 0);
+    GPAD[o.ctGroup] = pr; lp.right = pr;
+    o.layout = Object.assign({}, o.layout, {padding:lp});
+  }
+}
+var GPAD = {};
+/* 묶음의 오른쪽 여백은 가장 넓은 칸을 따른다. 먼저 만든 칸이 좁으면 그 칸을 다시 만든다. */
+function regroup(g, self){
+  LIVE.forEach(function(e){
+    try{
+      if (e.c === self || !e.cfg.options || e.cfg.options.ctGroup !== g) return;
+      var lp = e.cfg.options.layout && e.cfg.options.layout.padding;
+      if (lp && +lp.right >= GPAD[g]) return;
+      var cv = e.c.canvas, keep = e.cfg.options.animation;
+      e.c.destroy(); tweak(e.cfg, cwOf(cv));
+      e.cfg.options.animation = false; e.c = new _C(cv, e.cfg); e.cfg.options.animation = keep;
+    }catch(err){}
+  });
 }
 
 /* ── 생성자 감싸기 ── */
@@ -306,6 +346,7 @@ function Wrapped(item, cfg){
   try { tweak(cfg, cwOf(item)); } catch(e) { /* 실패해도 원래 설정 그대로 만든다 */ }
   var c = new _C(item, cfg);
   try { LIVE.push({c:c, cfg:cfg}); } catch(e) {}
+  try { if (cfg.options && cfg.options.ctGroup) regroup(cfg.options.ctGroup, c); } catch(e) {}
   return c;
 }
 Object.setPrototypeOf(Wrapped, _C);
@@ -335,7 +376,14 @@ _C.register({
         }catch(e){ idx = null; }
       } else idx = null;
       if (h !== !!ch.__ctHover) { ch.__ctHover = h; args.changed = true; }
-      if (idx !== (ch.__ctIdx === undefined ? null : ch.__ctIdx)) { ch.__ctIdx = idx; args.changed = true; readout(ch, idx); }
+      if (idx !== (ch.__ctIdx === undefined ? null : ch.__ctIdx)) { ch.__ctIdx = idx; args.changed = true; readout(ch, idx);
+        var g = ch.config.options && ch.config.options.ctGroup;
+        if (g) LIVE.forEach(function(e){
+          try{
+            if (e.c === ch || !e.cfg.options || e.cfg.options.ctGroup !== g) return;
+            e.c.__ctIdx = idx; readout(e.c, idx); e.c.draw();
+          }catch(err){}
+        }); }
     }catch(e){}
   },
   afterDatasetsDraw: function(ch){
@@ -504,6 +552,8 @@ function tiles(ch){
                ty !== 'scatter' && ty !== 'bubble';
     var L = ch.data.labels || [], nL = L.length;
     var dateTxt = (vals && ty === 'line' && nL && (typeof L[nL-1] === 'string' || typeof L[nL-1] === 'number')) ? String(L[nL-1]) : '';
+    var _o = (ch.config && ch.config.options) || {};
+    if (_o.ctGroup && _o.ctPanel && _o.ctPanel !== 'top') dateTxt = '';   /* 층 패널 — 날짜는 맨 위 칸에만 */
 
     function chip(it, d){
       var isBar = (ty === 'bar' && d.type !== 'line') || d.type === 'bar' || it.band;
@@ -582,6 +632,7 @@ function repaint(){
   /* ⚠ isConnected === false 일 때만 뺀다. 처음엔 !cv.isConnected 로 걸렀더니 isConnected 가 없는 환경(범례 점검 ⑯-m2 의 가짜 DOM)에서
      차트가 전부 빠져 «범례 없음 88개»로 22:06 사슬이 섰다(2026-10-06). 진짜 브라우저는 isConnected 를 갖는다. */
   LIVE = LIVE.filter(function(e){ var cv = e.c && e.c.canvas; return !!cv && cv.isConnected !== false; });
+  GPAD = {};
   LIVE.forEach(function(e){
     try{
       var cv = e.c.canvas;
